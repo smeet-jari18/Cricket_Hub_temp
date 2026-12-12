@@ -5,6 +5,7 @@ import '../../core/app_theme.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/notification_service.dart';
+import '../ground/ground_list_screen.dart';
 import '../international/international_screen.dart';
 import '../match/create_match_screen.dart';
 import '../menu/menu_screen.dart';
@@ -59,11 +60,13 @@ class _MainShellState extends State<MainShell> {
     return Scaffold(
       body: IndexedStack(index: _index, children: _pages),
       floatingActionButton: _index < 2
-          ? FloatingActionButton.extended(
+          // Round rather than the wide "Create" pill, which sat on top of the
+          // cards behind it on a 360dp phone.
+          ? FloatingActionButton(
               heroTag: 'quickActions',
+              tooltip: l10n.create,
               onPressed: () => _showQuickActions(context),
-              icon: const Icon(Icons.add_rounded),
-              label: Text(l10n.create),
+              child: const Icon(Icons.add_rounded),
             )
           : null,
       bottomNavigationBar: NavigationBar(
@@ -146,6 +149,18 @@ class _MainShellState extends State<MainShell> {
                 onTap: () {
                   Navigator.pop(sheetContext);
                   Navigator.pushNamed(context, CreateTeamScreen.route);
+                },
+              ),
+              const SizedBox(height: 10),
+              _QuickActionTile(
+                icon: Icons.grass_rounded,
+                title: AppLocalizations.of(context).menuGroundBooking,
+                subtitle: AppLocalizations.of(context).menuGroundBookingSub,
+                accent: AppTheme.primaryContainer,
+                iconColor: AppTheme.primary,
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  Navigator.pushNamed(context, GroundListScreen.route);
                 },
               ),
             ],

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/tournament_service.dart';
 import 'tournament_detail_screen.dart';
@@ -31,9 +31,11 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
   DateTime _startDate = DateTime.now().add(const Duration(days: 7));
   DateTime? _endDate;
   bool _saving = false;
+  final _scrollController = ScrollController();
 
   @override
   void dispose() {
+    _scrollController.dispose();
     _nameController.dispose();
     _locationController.dispose();
     _winController.dispose();
@@ -44,13 +46,14 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
   }
 
   Future<void> _pickDate({required bool isEnd}) async {
+    final l10n = AppLocalizations.of(context);
     final initial = isEnd ? (_endDate ?? _startDate) : _startDate;
     final picked = await showDatePicker(
       context: context,
       initialDate: initial,
       firstDate: DateTime.now().subtract(const Duration(days: 1)),
       lastDate: DateTime.now().add(const Duration(days: 730)),
-      helpText: isEnd ? 'Tournament end date' : 'Tournament start date',
+      helpText: isEnd ? l10n.trnPickEnd : l10n.trnPickStart,
     );
     if (picked == null || !mounted) return;
     setState(() {
@@ -65,7 +68,23 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
 
   Future<void> _create() async {
     final l10n = AppLocalizations.of(context);
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) {
+      // The name and location fields sit above the fold; without this the
+      // button at the bottom looked like it did nothing.
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.trnFixErrors)));
+      final nameMissing = _nameController.text.trim().isEmpty ||
+          _locationController.text.trim().isEmpty;
+      if (nameMissing && _scrollController.hasClients) {
+        _scrollController.animateTo(
+          0,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+      return;
+    }
     final uid = context.read<AuthProvider>().firebaseUser?.uid;
     if (uid == null || uid.isEmpty) return;
     if (_endDate != null && _endDate!.isBefore(_startDate)) {
@@ -110,7 +129,6 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final dateFormat = DateFormat('EEE, d MMM yyyy');
     return Scaffold(
       appBar: AppBar(title: Text(l10n.createTournament)),
       body: SafeArea(
@@ -120,6 +138,7 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
             child: Form(
               key: _formKey,
               child: ListView(
+                controller: _scrollController,
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
                 children: [
                   Text(l10n.bring_every_fixture_together,
@@ -153,7 +172,7 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
                               counterText: '',
                             ),
                             validator: (value) => (value ?? '').trim().isEmpty
-                                ? 'Enter a tournament name.'
+                                ? l10n.trnErrName
                                 : null,
                           ),
                           const SizedBox(height: 12),
@@ -168,21 +187,21 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
                               counterText: '',
                             ),
                             validator: (value) => (value ?? '').trim().isEmpty
-                                ? 'Add a location.'
+                                ? l10n.trnErrLocation
                                 : null,
                           ),
                           const SizedBox(height: 8),
                           _DateChoiceTile(
                             label: l10n.starts,
-                            value: dateFormat.format(_startDate),
+                            value: formatLocalized(context, 'EEE, d MMM yyyy', _startDate),
                             onTap: () => _pickDate(isEnd: false),
                           ),
                           const SizedBox(height: 8),
                           _DateChoiceTile(
                             label: l10n.ends_optional,
                             value: _endDate == null
-                                ? 'Add an end date'
-                                : dateFormat.format(_endDate!),
+                                ? l10n.trnAddEndDate
+                                : formatLocalized(context, 'EEE, d MMM yyyy', _endDate!),
                             onTap: () => _pickDate(isEnd: true),
                             onClear: _endDate == null
                                 ? null
@@ -223,8 +242,8 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
                           const SizedBox(height: 6),
                           Text(
                             _format == 'round_robin'
-                                ? 'Every team plays every other team once. Points and NRR decide the table.'
-                                : 'Single-elimination bracket with seeded byes for non-power-of-two team counts.',
+                                ? l10n.trnRoundRobinHelp
+                                : l10n.trnKnockoutHelp,
                             style: Theme.of(context)
                                 .textTheme
                                 .bodySmall
@@ -306,7 +325,7 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
                             ),
                           )
                         : const Icon(Icons.arrow_forward_rounded),
-                    label: Text(_saving ? 'Creating…' : 'Create tournament'),
+                    label: Text(_saving ? l10n.trnCreating : l10n.createTournament),
                   ),
                 ],
               ),
@@ -414,6 +433,7 @@ class _PointsField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Expanded(
       child: TextFormField(
         controller: controller,
@@ -421,7 +441,7 @@ class _PointsField extends StatelessWidget {
         decoration: InputDecoration(labelText: label),
         validator: (value) {
           final number = int.tryParse((value ?? '').trim());
-          if (number == null || number < 0 || number > 20) return '0–20 only';
+          if (number == null || number < 0 || number > 20) return l10n.trnPointsRange;
           return null;
         },
       ),

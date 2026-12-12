@@ -22,7 +22,7 @@ class HomeScreen extends StatelessWidget {
     final matchService = context.read<MatchService>();
     final displayName = auth.appUser?.displayName.trim();
     final firstName = (displayName == null || displayName.isEmpty)
-        ? 'Player'
+        ? l10n.menuPlayer
         : displayName.split(RegExp(r'\s+')).first;
 
     return Scaffold(
@@ -52,10 +52,10 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 18),
                   PlayerHeroBanner(
-                    eyebrow: 'The local game, elevated',
+                    eyebrow: l10n.homeHeroEyebrow,
                     title: l10n.homeHeroTitle,
                     subtitle: l10n.homeHeroSubtitle,
-                    actionLabel: 'Start a match',
+                    actionLabel: l10n.quickStartMatch,
                     onAction: () =>
                         Navigator.pushNamed(context, CreateMatchScreen.route),
                     height: 222,
@@ -125,7 +125,7 @@ class HomeScreen extends StatelessWidget {
                       icon: Icons.calendar_month_outlined,
                       title: l10n.homeNoFixtures,
                       subtitle: l10n.homeNoFixturesSub,
-                      actionLabel: 'Create match',
+                      actionLabel: l10n.homeCreateMatch,
                       onAction: () => Navigator.pushNamed(
                         context,
                         CreateMatchScreen.route,
@@ -169,10 +169,10 @@ class _HomeHeader extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final hour = DateTime.now().hour;
     final greeting = hour < 12
-        ? 'Good morning'
+        ? l10n.homeGreetingMorning
         : hour < 17
-            ? 'Good afternoon'
-            : 'Good evening';
+            ? l10n.homeGreetingAfternoon
+            : l10n.homeGreetingEvening;
 
     return Row(
       children: [

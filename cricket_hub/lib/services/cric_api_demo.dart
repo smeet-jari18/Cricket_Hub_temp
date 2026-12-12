@@ -29,7 +29,7 @@ class CricApiDemo {
       'id': 'demo-live-1',
       'name': 'India vs Australia, 3rd ODI',
       'matchType': 'odi',
-      'status': 'India need 43 runs in 36 balls',
+      'status': 'Australia need 43 runs in 36 balls',
       'venue': 'Wankhede Stadium, Mumbai',
       'date': '2026-10-18',
       'dateTimeGMT': '2026-10-18T08:00:00',

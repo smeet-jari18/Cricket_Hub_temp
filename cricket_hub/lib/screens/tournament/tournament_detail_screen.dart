@@ -1,9 +1,9 @@
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
 import '../../models/match_model.dart';
 import '../../models/team_model.dart';
 import '../../models/tournament_model.dart';
@@ -37,19 +37,24 @@ class TournamentDetailScreen extends StatelessWidget {
           title: StreamBuilder<Tournament?>(
             stream: service.tournamentStream(tournamentId),
             builder: (context, snapshot) => Text(
-              snapshot.data?.name ?? 'Tournament',
+              snapshot.data?.name ?? l10n.trnFallbackName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          bottom: const TabBar(
-            isScrollable: true,
+          // Four equal tabs that shrink their label to fit: the scrollable
+          // bar pushed "Leaders" half off a 360dp screen.
+          bottom: TabBar(
             indicatorColor: AppTheme.primary,
+            labelPadding: const EdgeInsets.symmetric(horizontal: 6),
             tabs: [
-              Tab(text: 'Overview'),
-              Tab(text: 'Fixtures'),
-              Tab(text: 'Points'),
-              Tab(text: 'Leaders'),
+              for (final label in [
+                l10n.bkTabOverview,
+                l10n.trnTabFixtures,
+                l10n.trnTabPoints,
+                l10n.trnTabLeaders,
+              ])
+                Tab(child: FittedBox(fit: BoxFit.scaleDown, child: Text(label))),
             ],
           ),
         ),
@@ -110,7 +115,7 @@ class _OverviewTabState extends State<_OverviewTab> {
     final l10n = AppLocalizations.of(context);
     final uid = context.watch<AuthProvider>().firebaseUser?.uid ?? '';
     final isAdmin = tournament.isAdmin(uid);
-    final dateLabel = _dateRange(tournament);
+    final dateLabel = _dateRange(context, tournament);
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
       children: [
@@ -145,7 +150,7 @@ class _OverviewTabState extends State<_OverviewTab> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      tournament.isKnockout ? 'KNOCKOUT' : 'ROUND ROBIN',
+                      (tournament.isKnockout ? l10n.knockout_2 : l10n.round_robin_2).toUpperCase(),
                       style: const TextStyle(
                         color: Color(0xFFD5F5EE),
                         fontSize: 10,
@@ -223,7 +228,7 @@ class _OverviewTabState extends State<_OverviewTab> {
                       TextButton.icon(
                         onPressed: _savingTeams ? null : _editTeams,
                         icon: const Icon(Icons.edit_outlined, size: 17),
-                        label: Text(tournament.teamIds.isEmpty ? 'Add teams' : 'Edit'),
+                        label: Text(tournament.teamIds.isEmpty ? l10n.trnAddTeams : l10n.trnEditTeams),
                       ),
                   ],
                 ),
@@ -235,7 +240,7 @@ class _OverviewTabState extends State<_OverviewTab> {
                   )
                 else
                   ...tournament.teams.map((team) {
-                    final name = (team['name'] ?? team['team_name'] ?? 'Team') as String;
+                    final name = (team['name'] ?? team['team_name'] ?? l10n.team) as String;
                     final city = (team['city'] ?? '') as String;
                     return ListTile(
                       contentPadding: EdgeInsets.zero,
@@ -264,7 +269,7 @@ class _OverviewTabState extends State<_OverviewTab> {
                             ),
                           )
                         : const Icon(Icons.auto_awesome_rounded),
-                    label: Text(_generating ? 'Building schedule…' : 'Generate fixtures'),
+                    label: Text(_generating ? l10n.trnBuilding : l10n.trnGenerateFixtures),
                   ),
                   if (tournament.teamIds.length < 2)
                     Padding(
@@ -300,17 +305,17 @@ class _OverviewTabState extends State<_OverviewTab> {
                   spacing: 9,
                   runSpacing: 8,
                   children: [
-                    _RulePill('Win', tournament.pointsConfig['win'] ?? 2),
-                    _RulePill('Tie', tournament.pointsConfig['tie'] ?? 1),
-                    _RulePill('Loss', tournament.pointsConfig['loss'] ?? 0),
-                    _RulePill('No result', tournament.pointsConfig['no_result'] ?? 1),
+                    _RulePill(l10n.win, tournament.pointsConfig['win'] ?? 2),
+                    _RulePill(l10n.tie, tournament.pointsConfig['tie'] ?? 1),
+                    _RulePill(l10n.loss, tournament.pointsConfig['loss'] ?? 0),
+                    _RulePill(l10n.no_result, tournament.pointsConfig['no_result'] ?? 1),
                   ],
                 ),
                 const SizedBox(height: 10),
                 Text(
                   tournament.isRoundRobin
-                      ? 'Standings are recalculated on the server from completed scorecards. Net Run Rate uses aggregate runs and legal balls; an all-out innings counts the full overs quota.'
-                      : 'Winners advance automatically through the seeded bracket. A tied knockout fixture waits for the organizer to choose a winner.',
+                      ? l10n.trnRoundRobinRules
+                      : l10n.trnKnockoutRules,
                   style: Theme.of(context)
                       .textTheme
                       .bodySmall
@@ -366,8 +371,8 @@ class _OverviewTabState extends State<_OverviewTab> {
         title: Text(l10n.generate_fixture_schedule),
         content: Text(
           tournament.isKnockout
-              ? 'CricketHub will build a seeded knockout bracket for ${tournament.teamIds.length} teams, including byes where needed. This cannot be edited after generation.'
-              : 'CricketHub will create a single round-robin schedule for ${tournament.teamIds.length} teams. This cannot be edited after generation.',
+              ? l10n.trnGenerateKnockoutBody(tournament.teamIds.length)
+              : l10n.trnGenerateRoundRobinBody(tournament.teamIds.length),
         ),
         actions: [
           TextButton(
@@ -631,7 +636,7 @@ class _FixtureCard extends StatelessWidget {
             backgroundColor: AppTheme.primaryContainer,
             child: Icon(Icons.skip_next_rounded, color: AppTheme.primary),
           ),
-          title: Text(fixture.winnerTeamName ?? fixture.teamAName ?? fixture.teamBName ?? 'Team'),
+          title: Text(fixture.winnerTeamName ?? fixture.teamAName ?? fixture.teamBName ?? l10n.team),
           subtitle: Text(l10n.byeAdvances(fixture.roundName)),
           trailing: const Icon(Icons.check_circle_outline, color: AppTheme.primary),
         ),
@@ -649,7 +654,7 @@ class _FixtureCard extends StatelessWidget {
             child: Text('${fixture.fixtureNumber}',
                 style: const TextStyle(fontWeight: FontWeight.w800)),
           ),
-          title: Text('${fixture.teamAName ?? 'TBD'}  vs  ${fixture.teamBName ?? 'TBD'}'),
+          title: Text('${fixture.teamAName ?? l10n.trnTbd}  vs  ${fixture.teamBName ?? l10n.trnTbd}'),
           subtitle: Text(l10n.waitingForResult(fixture.roundName)),
           trailing: const Icon(Icons.lock_clock_outlined, color: AppTheme.textSecondary),
         ),
@@ -662,7 +667,7 @@ class _FixtureCard extends StatelessWidget {
         if (match == null) {
           return Card(
             child: ListTile(
-              title: Text('${fixture.teamAName ?? 'Team A'}  vs  ${fixture.teamBName ?? 'Team B'}'),
+              title: Text('${fixture.teamAName ?? l10n.trnTeamA}  vs  ${fixture.teamBName ?? l10n.trnTeamB}'),
               subtitle: Text(l10n.loadingFixture(fixture.roundName)),
               trailing: const CircularProgressIndicator(strokeWidth: 2),
             ),
@@ -693,19 +698,22 @@ class _ReadyFixtureCard extends StatelessWidget {
     final isLive = match.isLive;
     final isComplete = match.isCompleted;
     final subtitle = isLive
-        ? '${match.venueRuns}/${match.venueWickets} · ${match.ballsBowled ~/ 6}.${match.ballsBowled % 6} overs · LIVE'
+        ? l10n.trnFixtureLive(
+            '${match.venueRuns}/${match.venueWickets}',
+            '${match.ballsBowled ~/ 6}.${match.ballsBowled % 6}',
+          )
         : isComplete
-            ? (match.resultText.isEmpty ? 'Completed' : match.resultText)
+            ? (match.resultText.isEmpty ? l10n.matchStatusCompleted : match.resultText)
             : match.scheduledAt == null
-                ? '${tournament.totalOvers} overs · Scheduled'
-                : '${DateFormat('d MMM · h:mm a').format(match.scheduledAt!.toLocal())} · ${tournament.totalOvers} overs';
+                ? '${l10n.oversCount(tournament.totalOvers)} · ${l10n.matchStatusScheduled}'
+                : '${formatLocalized(context, 'd MMM · h:mm a', match.scheduledAt!.toLocal())} · ${l10n.oversCount(tournament.totalOvers)}';
     final label = match.isScheduled && canScore
-        ? 'Start match'
+        ? l10n.trnStartMatch
         : isLive
-            ? 'Live score'
+            ? l10n.trnLiveScore
             : isComplete
-                ? 'Scorecard'
-                : 'Details';
+                ? l10n.tabScorecard
+                : l10n.trnDetails;
     final icon = match.isScheduled && canScore
         ? Icons.play_arrow_rounded
         : isLive
@@ -805,7 +813,7 @@ class _TieResolutionCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${fixture.teamAName ?? 'Team A'}  vs  ${fixture.teamBName ?? 'Team B'}',
+            Text('${fixture.teamAName ?? l10n.trnTeamA}  vs  ${fixture.teamBName ?? l10n.trnTeamB}',
                 style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 4),
             Text(l10n.tied_fixture_organizer_decision_required,
@@ -827,8 +835,8 @@ class _TieResolutionCard extends StatelessWidget {
   Future<void> _chooseWinner(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
     final candidates = [
-      if (fixture.teamAId != null) (fixture.teamAId!, fixture.teamAName ?? 'Team A'),
-      if (fixture.teamBId != null) (fixture.teamBId!, fixture.teamBName ?? 'Team B'),
+      if (fixture.teamAId != null) (fixture.teamAId!, fixture.teamAName ?? l10n.trnTeamA),
+      if (fixture.teamBId != null) (fixture.teamBId!, fixture.teamBName ?? l10n.trnTeamB),
     ];
     final winner = await showModalBottomSheet<String>(
       context: context,
@@ -925,7 +933,7 @@ class _PointsTableTab extends StatelessWidget {
                     DataCell(SizedBox(
                       width: 112,
                       child: Text(
-                        (rows[index]['team_name'] ?? 'Team') as String,
+                        (rows[index]['team_name'] ?? l10n.team) as String,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontWeight: FontWeight.w700),
@@ -1070,7 +1078,7 @@ class _LeaderListCard extends StatelessWidget {
                     child: Text('${indexed.key + 1}',
                         style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800)),
                   ),
-                  title: Text((entry['player_name'] ?? 'Player') as String,
+                  title: Text((entry['player_name'] ?? l10n.menuPlayer) as String,
                       style: Theme.of(context).textTheme.titleSmall),
                   subtitle: Text(detail(entry)),
                   trailing: Text(stat(entry),
@@ -1194,12 +1202,13 @@ int _number(Object? value) => value is num ? value.toInt() : int.tryParse('$valu
 
 String _decimal(Object? value) => value is num ? value.toStringAsFixed(2) : '0.00';
 
-String _dateRange(Tournament tournament) {
+String _dateRange(BuildContext context, Tournament tournament) {
   final start = tournament.startAt;
-  if (start == null) return 'Dates TBA';
+  if (start == null) return AppLocalizations.of(context).trnDatesTba;
   final end = tournament.endAt;
-  final formatter = DateFormat('d MMM yyyy');
+  String format(DateTime date) =>
+      formatLocalized(context, 'd MMM yyyy', date.toLocal());
   return end == null || DateUtils.dateOnly(start) == DateUtils.dateOnly(end)
-      ? formatter.format(start.toLocal())
-      : '${formatter.format(start.toLocal())} – ${formatter.format(end.toLocal())}';
+      ? format(start)
+      : '${format(start)} – ${format(end)}';
 }

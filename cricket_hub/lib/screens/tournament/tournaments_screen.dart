@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
 import '../../models/tournament_model.dart';
 import '../../services/tournament_service.dart';
 import 'create_tournament_screen.dart';
@@ -17,7 +17,8 @@ class TournamentsScreen extends StatefulWidget {
 }
 
 class _TournamentsScreenState extends State<TournamentsScreen> {
-  String _filter = 'All';
+  // Filter ids are not shown; the chip labels are translated.
+  String _filter = 'all';
 
   @override
   Widget build(BuildContext context) {
@@ -55,11 +56,11 @@ class _TournamentsScreenState extends State<TournamentsScreen> {
           final all = snapshot.data ?? const <Tournament>[];
           final visible = all.where((tournament) {
             switch (_filter) {
-              case 'Live':
+              case 'live':
                 return tournament.status == 'ongoing';
-              case 'Upcoming':
+              case 'upcoming':
                 return tournament.status == 'draft' || tournament.status == 'upcoming';
-              case 'Completed':
+              case 'completed':
                 return tournament.status == 'completed';
               default:
                 return true;
@@ -83,21 +84,28 @@ class _TournamentsScreenState extends State<TournamentsScreen> {
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
-                  children: ['All', 'Live', 'Upcoming', 'Completed']
-                      .map((filter) => Padding(
+                  children: {
+                    'all': l10n.trnFilterAll,
+                    'live': l10n.trnFilterLive,
+                    'upcoming': l10n.trnFilterUpcoming,
+                    'completed': l10n.trnFilterCompleted,
+                  }
+                      .entries
+                      .map((entry) => (entry.key, entry.value))
+                      .map((item) => Padding(
                             padding: const EdgeInsets.only(right: 8),
                             child: ChoiceChip(
-                              label: Text(filter),
-                              selected: _filter == filter,
+                              label: Text(item.$2),
+                              selected: _filter == item.$1,
                               showCheckmark: false,
                               selectedColor: AppTheme.primary,
                               labelStyle: TextStyle(
-                                color: _filter == filter
+                                color: _filter == item.$1
                                     ? Colors.white
                                     : AppTheme.textPrimary,
                                 fontWeight: FontWeight.w700,
                               ),
-                              onSelected: (_) => setState(() => _filter = filter),
+                              onSelected: (_) => setState(() => _filter = item.$1),
                             ),
                           ))
                       .toList(),
@@ -107,10 +115,8 @@ class _TournamentsScreenState extends State<TournamentsScreen> {
               if (visible.isEmpty)
                 _StateCard(
                   icon: Icons.emoji_events_outlined,
-                  title: all.isEmpty ? 'Start a local tournament' : 'No ${_filter.toLowerCase()} tournaments',
-                  subtitle: all.isEmpty
-                      ? 'Create your competition, add teams and let CricketHub build the schedule.'
-                      : 'Try another filter, or create a new competition.',
+                  title: all.isEmpty ? l10n.trnEmptyTitle : l10n.trnEmptyFilteredTitle,
+                  subtitle: all.isEmpty ? l10n.trnEmptyBody : l10n.trnEmptyFilteredBody,
                   actionLabel: all.isEmpty ? l10n.createTournament : null,
                   onAction: all.isEmpty
                       ? () => Navigator.pushNamed(context, CreateTournamentScreen.route)
@@ -144,10 +150,10 @@ class _TournamentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final status = _status(tournament);
+    final status = _status(l10n, tournament);
     final date = tournament.startAt == null
-        ? 'Date to be confirmed'
-        : DateFormat('d MMM yyyy').format(tournament.startAt!);
+        ? l10n.trnDateTbc
+        : formatLocalized(context, 'd MMM yyyy', tournament.startAt!);
     final isLive = tournament.status == 'ongoing';
     return Card(
       child: InkWell(
@@ -200,7 +206,9 @@ class _TournamentCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${tournament.isKnockout ? 'Knockout' : 'Round robin'}  ·  ${tournament.teamIds.length} teams  ·  ${tournament.totalOvers} overs',
+                      '${tournament.isKnockout ? l10n.knockout_2 : l10n.round_robin_2}'
+                      '  ·  ${l10n.teamsCount(tournament.teamIds.length)}'
+                      '  ·  ${l10n.oversCount(tournament.totalOvers)}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context)
@@ -220,11 +228,11 @@ class _TournamentCard extends StatelessWidget {
     );
   }
 
-  String _status(Tournament tournament) {
-    if (tournament.status == 'ongoing') return 'LIVE';
-    if (tournament.status == 'completed') return 'DONE';
-    if (tournament.fixtureGenerationStatus == 'generated') return 'OPEN';
-    return 'SETUP';
+  String _status(AppLocalizations l10n, Tournament tournament) {
+    if (tournament.status == 'ongoing') return l10n.badgeLive;
+    if (tournament.status == 'completed') return l10n.trnStatusDone;
+    if (tournament.fixtureGenerationStatus == 'generated') return l10n.trnStatusOpen;
+    return l10n.trnStatusSetup;
   }
 }
 

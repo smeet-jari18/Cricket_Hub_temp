@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/label_text.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/admin_service.dart';
@@ -63,9 +64,11 @@ class MenuScreen extends StatelessWidget {
                             style: Theme.of(context).textTheme.titleLarge),
                         const SizedBox(height: 4),
                         Text(
-                          [user?.battingStyle, user?.bowlingStyle]
-                              .where((style) => style != null && style.isNotEmpty)
-                              .join('  ·  '),
+                          playingStyleLine(
+                            l10n,
+                            battingStyle: user?.battingStyle ?? '',
+                            bowlingStyle: user?.bowlingStyle ?? '',
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context)
@@ -98,32 +101,25 @@ class MenuScreen extends StatelessWidget {
                       const SizedBox(width: 8),
                       Text(l10n.menuCareerStats,
                           style: Theme.of(context).textTheme.titleMedium),
-                      const Spacer(),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 9, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: AppTheme.primaryContainer,
-                          borderRadius: BorderRadius.circular(99),
-                        ),
-                        child: Text(
-                          l10n.menuComingSoon,
-                          style: const TextStyle(
-                            color: AppTheme.primary,
-                            fontSize: 9,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                   const SizedBox(height: 14),
+                  // The same server-computed numbers as My Cricket → Career.
                   Row(
                     children: [
-                      _StatPlaceholder(label: l10n.menuRuns),
-                      _StatPlaceholder(label: l10n.menuWickets),
-                      _StatPlaceholder(label: l10n.menuAverage),
+                      _CareerStat(
+                        label: l10n.menuRuns,
+                        value: _statInt(user?.careerStats['runs']),
+                      ),
+                      _CareerStat(
+                        label: l10n.menuWickets,
+                        value: _statInt(user?.careerStats['wickets']),
+                      ),
+                      _CareerStat(
+                        label: l10n.menuAverage,
+                        value: _statDecimal(
+                            user?.careerStats['batting_average']),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 10),
@@ -292,10 +288,17 @@ class MenuScreen extends StatelessWidget {
   }
 }
 
-class _StatPlaceholder extends StatelessWidget {
-  final String label;
+String _statInt(Object? value) =>
+    value is num ? '${value.toInt()}' : '0';
 
-  const _StatPlaceholder({required this.label});
+String _statDecimal(Object? value) =>
+    value is num ? value.toStringAsFixed(2) : '—';
+
+class _CareerStat extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _CareerStat({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -303,8 +306,9 @@ class _StatPlaceholder extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('—',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+          Text(value,
+              style:
+                  const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
           Text(
             label,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(

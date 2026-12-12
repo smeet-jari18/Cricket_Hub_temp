@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/label_text.dart';
 import '../../providers/auth_provider.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -38,12 +39,14 @@ class CareerStatsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(user?.displayName ?? 'Your career',
+                  Text(
+                      (user?.displayName.trim().isNotEmpty ?? false)
+                          ? user!.displayName
+                          : l10n.careerYourCareer,
                       style: Theme.of(context).textTheme.titleLarge),
                   const SizedBox(height: 3),
                   Text(
-                    '${user?.battingStyle.isNotEmpty == true ? user!.battingStyle : 'Player'}'
-                    '${user?.bowlingStyle.isNotEmpty == true ? '  ·  ${user!.bowlingStyle}' : ''}',
+                    _styleLine(l10n, user?.battingStyle ?? '', user?.bowlingStyle ?? ''),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context)
@@ -64,7 +67,7 @@ class CareerStatsScreen extends StatelessWidget {
               child: _HeroStatCard(
                 label: l10n.matches,
                 value: '$matches',
-                supporting: 'Career appearances',
+                supporting: l10n.careerAppearances,
                 icon: Icons.sports_cricket_rounded,
                 color: AppTheme.primary,
               ),
@@ -124,9 +127,7 @@ class CareerStatsScreen extends StatelessWidget {
                   const SizedBox(width: 11),
                   Expanded(
                     child: Text(
-                      matches == 0
-                          ? 'Your career card updates automatically after a completed match records your player profile.'
-                          : 'No recent match details are available yet.',
+                      matches == 0 ? l10n.careerEmptyBody : l10n.careerNoRecent,
                       style: Theme.of(context)
                           .textTheme
                           .bodySmall
@@ -147,18 +148,49 @@ class CareerStatsScreen extends StatelessWidget {
                       child: Icon(Icons.sports_cricket, color: AppTheme.primary, size: 19),
                     ),
                     title: Text(
-                      (entry['opponent'] ?? 'Match') as String,
+                      _opponentText(l10n, entry['opponent']),
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
                     subtitle: Text(
-                      '${_value(entry, 'runs')} runs · ${_value(entry, 'wickets')} wickets · ${(entry['result'] ?? 'Played') as String}',
+                      l10n.careerRecentLine(
+                        _value(entry, 'runs'),
+                        _value(entry, 'wickets'),
+                        _resultText(l10n, entry['result']),
+                      ),
                     ),
-                    trailing: const Icon(Icons.chevron_right_rounded, color: AppTheme.textSecondary),
                   ),
                 ),
               )),
       ],
     );
+  }
+}
+
+String _styleLine(AppLocalizations l10n, String batting, String bowling) {
+  final line = playingStyleLine(l10n, battingStyle: batting, bowlingStyle: bowling);
+  return line.isEmpty ? l10n.menuPlayer : line;
+}
+
+/// The server stores "vs Team name" (or "Match") in English.
+String _opponentText(AppLocalizations l10n, Object? raw) {
+  final value = raw is String ? raw.trim() : '';
+  if (value.isEmpty || value == 'Match') return l10n.careerMatchFallback;
+  if (value.startsWith('vs ')) return l10n.careerVsTeam(value.substring(3));
+  return value;
+}
+
+String _resultText(AppLocalizations l10n, Object? raw) {
+  switch (raw is String ? raw : '') {
+    case 'Won':
+      return l10n.careerResultWon;
+    case 'Lost':
+      return l10n.careerResultLost;
+    case 'Tied':
+      return l10n.careerResultTied;
+    case 'No result':
+      return l10n.no_result;
+    default:
+      return l10n.careerResultPlayed;
   }
 }
 

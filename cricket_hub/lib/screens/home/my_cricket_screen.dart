@@ -27,11 +27,17 @@ class MyCricketScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.navMyCricket),
-          bottom: const TabBar(
+          bottom: TabBar(
             indicatorColor: AppTheme.primary,
             tabs: [
-              Tab(icon: Icon(Icons.groups_outlined), text: 'Teams'),
-              Tab(icon: Icon(Icons.insights_outlined), text: 'Career'),
+              Tab(
+                icon: const Icon(Icons.groups_outlined),
+                text: l10n.myCricketTabTeams,
+              ),
+              Tab(
+                icon: const Icon(Icons.insights_outlined),
+                text: l10n.myCricketTabCareer,
+              ),
             ],
           ),
         ),
@@ -171,16 +177,33 @@ class _TeamCard extends StatelessWidget {
                     tooltip: l10n.removePlayer,
                     icon: const Icon(Icons.close_rounded,
                         size: 18, color: AppTheme.textSecondary),
-                    onPressed: () => context
-                        .read<TeamService>()
-                        .removePlayerFromRoster(team.id, player),
+                    onPressed: () => _removePlayer(context, player),
                   ),
                 )),
           const SizedBox(height: 8),
-          _AddPlayerField(teamId: team.id),
+          _AddPlayerField(teamId: team.id, roster: team.roster),
         ],
       ),
     );
+  }
+
+  /// Removing is one tap, so the snackbar offers a way back.
+  void _removePlayer(BuildContext context, String player) {
+    final l10n = AppLocalizations.of(context);
+    final service = context.read<TeamService>();
+    final messenger = ScaffoldMessenger.of(context);
+    service.removePlayerFromRoster(team.id, player);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.squadRemoved(player)),
+          action: SnackBarAction(
+            label: l10n.undo,
+            onPressed: () => service.addPlayerToRoster(team.id, player),
+          ),
+        ),
+      );
   }
 }
 
@@ -234,8 +257,9 @@ class _EmptyTeams extends StatelessWidget {
 
 class _AddPlayerField extends StatefulWidget {
   final String teamId;
+  final List<String> roster;
 
-  const _AddPlayerField({required this.teamId});
+  const _AddPlayerField({required this.teamId, required this.roster});
 
   @override
   State<_AddPlayerField> createState() => _AddPlayerFieldState();
@@ -251,11 +275,28 @@ class _AddPlayerFieldState extends State<_AddPlayerField> {
   }
 
   void _addPlayer() {
-    final name = _controller.text.trim();
-    if (name.isEmpty) return;
+    final l10n = AppLocalizations.of(context);
+    // "Rohit  Sharma" and "rohit sharma" are the same player.
+    final name = _controller.text.trim().replaceAll(RegExp(r'\s+'), ' ');
+    if (name.isEmpty) {
+      _say(l10n.squadErrEmptyName);
+      return;
+    }
+    final taken = widget.roster
+        .any((player) => player.trim().toLowerCase() == name.toLowerCase());
+    if (taken) {
+      _say(l10n.squadErrDuplicate(name));
+      return;
+    }
     context.read<TeamService>().addPlayerToRoster(widget.teamId, name);
     _controller.clear();
     FocusScope.of(context).unfocus();
+  }
+
+  void _say(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
