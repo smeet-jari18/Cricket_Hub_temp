@@ -35,10 +35,12 @@ the dot.
 
 Launcher style
 --------------
-`STYLE = "original"` keeps the artwork exactly as designed: teal ring on a
-white tile. `STYLE = "on_teal"` draws the same ring in white on the brand teal
-(#006B5C) — more contrast on a light wallpaper and at 48px. Both are generated
-from the same file; switching is one line.
+`STYLE = "on_teal"` (the one in use) draws the ring in white on the brand teal
+(#006B5C): a white tile disappears on a light wallpaper and the thin teal ring
+gets faint at 48px. `STYLE = "original"` keeps the artwork exactly as designed,
+teal ring on a white tile. Both are generated from the same file; switching is
+one line, or `--style original` for a one-off. The splash screens always use
+the original artwork on white.
 """
 from __future__ import annotations
 
@@ -65,7 +67,7 @@ WHITE = (255, 255, 255)
 DEEP = (0, 107, 92)      # AppTheme.primary
 TEAL_HUE = 173.0
 
-STYLE = "original"       # "original" or "on_teal"
+STYLE = "on_teal"        # "original" or "on_teal"
 
 # Android legacy launcher icons (pre-API 26), in px.
 LEGACY = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}

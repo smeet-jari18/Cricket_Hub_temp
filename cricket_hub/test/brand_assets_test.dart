@@ -59,6 +59,36 @@ void main() {
     }
   });
 
+  test('the adaptive icon is visible on its own background', () async {
+    // The foreground is transparent artwork drawn over a colour from XML. A
+    // white ring over a white background (or teal over teal) is a blank icon,
+    // and nothing else would notice.
+    final xml = File('android/app/src/main/res/values/ic_launcher_background.xml')
+        .readAsStringSync();
+    final hex = RegExp(r'ic_launcher_background">#([0-9A-Fa-f]{6})<')
+        .firstMatch(xml)
+        ?.group(1);
+    expect(hex, isNotNull, reason: 'ic_launcher_background colour not found');
+    final background = int.parse(hex!, radix: 16);
+    final r = background >> 16, g = (background >> 8) & 0xFF, b = background & 0xFF;
+
+    final pixels = await _rgba(File(
+        'android/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png'));
+    var inked = 0, lost = 0;
+    for (var i = 0; i < pixels.lengthInBytes; i += 4) {
+      if (pixels.getUint8(i + 3) < 200) continue;
+      inked++;
+      if ((pixels.getUint8(i) - r).abs() < 40 &&
+          (pixels.getUint8(i + 1) - g).abs() < 40 &&
+          (pixels.getUint8(i + 2) - b).abs() < 40) {
+        lost++;
+      }
+    }
+    expect(inked, greaterThan(1000));
+    expect(lost / inked, lessThan(0.2),
+        reason: 'the mark is the same colour as #$hex behind it');
+  });
+
   test('the Android 12 splash icon fits the circle the system shows', () async {
     // Android 12+ shows a circle two thirds the width of the splash icon and
     // drops everything outside it.
@@ -79,7 +109,7 @@ void main() {
     // W3C: only a centred circle 80% of the icon wide is guaranteed visible.
     for (final size in [192, 512]) {
       final path = 'web/icons/Icon-maskable-$size.png';
-      expect(await _reachFromCentre(File(path), onWhite: true),
+      expect(await _reachFromCentre(File(path), onTile: true),
           lessThanOrEqualTo(0.8),
           reason: '$path: the mark reaches outside the maskable safe zone');
     }
@@ -153,8 +183,9 @@ Future<ByteData> _rgba(File file) async {
 
 /// How far the artwork reaches from the centre of a square icon, as a
 /// fraction of its width measured across (1.0 = touches the edge mid-side).
-/// With [onWhite] the icon is opaque and anything not white is artwork.
-Future<double> _reachFromCentre(File file, {bool onWhite = false}) async {
+/// With [onTile] the icon is opaque, so anything that differs from the tile
+/// colour (taken from the corner pixel) is artwork.
+Future<double> _reachFromCentre(File file, {bool onTile = false}) async {
   final pixels = await _rgba(file);
   final side = math.sqrt(pixels.lengthInBytes / 4).round();
   final centre = side / 2;
@@ -162,10 +193,10 @@ Future<double> _reachFromCentre(File file, {bool onWhite = false}) async {
   for (var y = 0; y < side; y++) {
     for (var x = 0; x < side; x++) {
       final i = (y * side + x) * 4;
-      final inked = onWhite
-          ? pixels.getUint8(i) < 235 ||
-              pixels.getUint8(i + 1) < 235 ||
-              pixels.getUint8(i + 2) < 235
+      final inked = onTile
+          ? (pixels.getUint8(i) - pixels.getUint8(0)).abs() > 20 ||
+              (pixels.getUint8(i + 1) - pixels.getUint8(1)).abs() > 20 ||
+              (pixels.getUint8(i + 2) - pixels.getUint8(2)).abs() > 20
           : pixels.getUint8(i + 3) > 24;
       if (!inked) continue;
       final dx = x + 0.5 - centre, dy = y + 0.5 - centre;
