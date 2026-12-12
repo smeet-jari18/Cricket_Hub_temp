@@ -37,6 +37,8 @@ class _FakeAuth extends ChangeNotifier implements AuthProvider {
   @override
   String? get errorMessage => null;
   @override
+  AuthError? get errorCode => null;
+  @override
   bool get isLoggedIn => true;
   @override
   bool get isReady => true;

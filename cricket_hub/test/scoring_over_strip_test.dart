@@ -57,7 +57,8 @@ void main() {
     test('the next over only contains its own balls', () {
       final e = _engine();
       _over(e, [1, 1, 1, 1, 1, 1]);
-      e.setBowler('Servo'); // the "next bowler" dialog
+      // A different bowler: nobody bowls two overs in a row.
+      e.setBowler('Bowler2'); // the "next bowler" dialog
       e.recordRuns(4);
 
       expect(e.state.thisOverBalls, ['4'],

@@ -57,7 +57,7 @@ void main() {
     await tester.pumpWidget(_app(InternationalScreen(service: _service())));
     await tester.pumpAndSettle();
 
-    expect(find.text('Live scores need a CricAPI key'), findsOneWidget);
+    expect(find.text('International scores are coming soon'), findsOneWidget);
     expect(find.text('Show demo matches'), findsOneWidget);
     // No network was attempted and no spinner is stuck on screen.
     expect(find.byType(CircularProgressIndicator), findsNothing);
