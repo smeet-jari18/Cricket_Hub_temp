@@ -12,11 +12,10 @@
   "menuProfileTitle": "आपकी प्रोफ़ाइल",
   "menuSeason": "आपका सीज़न",
   "menuCareerStats": "करियर आँकड़े",
-  "menuComingSoon": "जल्द आ रहा है",
   "menuRuns": "रन",
   "menuWickets": "विकेट",
   "menuAverage": "औसत",
-  "menuCareerBody": "आपका मैच इतिहास और लीडरबोर्ड यहाँ दिखेंगे।",
+  "menuCareerBody": "हर पूरे हुए मैच के बाद अपने-आप अपडेट होता है।",
   "menuExplore": "खोजें",
   "menuGroundBooking": "ग्राउंड बुकिंग",
   "menuGroundBookingSub": "अपने अगले मैच के लिए जगह खोजें",
@@ -26,11 +25,11 @@
   "menuMyBookingsSub": "आपके स्लॉट और QR कोड",
   "menuInternational": "अंतरराष्ट्रीय स्कोर",
   "menuInternationalSub": "पूरी क्रिकेट दुनिया पर नज़र",
-  "menuForOwners": "मालिकों के लिए",
+  "menuForOwners": "ग्राउंड मालिकों और अंपायरों के लिए",
   "menuOwnerPanel": "ग्राउंड मालिक पैनल",
-  "menuOwnerPanelSub": "ग्राउंड सूचीबद्ध करें, दिन संभालें, भुगतान देखें",
+  "menuOwnerPanelSub": "ग्राउंड आपका है? लिस्ट करें और बुकिंग सँभालें",
   "menuUmpireDashboard": "अंपायर डैशबोर्ड",
-  "menuUmpireDashboardSub": "आपकी लिस्टिंग, दरें और उपलब्धता",
+  "menuUmpireDashboardSub": "अंपायर हैं? अपनी लिस्टिंग और रेट सेट करें",
   "menuLanguage": "भाषा",
   "menuLanguageSub": "English, हिन्दी, தமிழ்",
   "menuLogout": "लॉग आउट",
@@ -51,9 +50,9 @@
   "intlEmptyLive": "अभी कोई मैच लाइव नहीं है।",
   "intlEmptyUpcoming": "कोई आगामी मैच सूचीबद्ध नहीं है।",
   "intlEmptyRecent": "अभी कोई हालिया नतीजा नहीं है।",
-  "intlDemoBanner": "डेमो डेटा — लाइव स्कोर के लिए CricAPI key जोड़ें।",
-  "intlNoKeyTitle": "लाइव स्कोर के लिए CricAPI key चाहिए",
-  "intlNoKeyBody": "असली अंतरराष्ट्रीय मैचों के लिए ऐप को --dart-define=CRICAPI_KEY=your_key के साथ चलाएँ, या डेमो डेटा से स्क्रीन देखें।",
+  "intlDemoBanner": "डेमो डेटा — ये नमूना मैच हैं, लाइव स्कोर नहीं।",
+  "intlNoKeyTitle": "अंतरराष्ट्रीय स्कोर जल्द आ रहे हैं",
+  "intlNoKeyBody": "इस वर्ज़न में लाइव अंतरराष्ट्रीय स्कोर अभी चालू नहीं हैं। तब तक डेमो मैचों के साथ स्क्रीन देख सकते हैं।",
   "intlLoadDemo": "डेमो मैच दिखाएँ",
   "intlErrNetwork": "CricAPI तक नहीं पहुँच सके। कनेक्शन जाँचें।",
   "intlErrInvalidKey": "CricAPI ने key अस्वीकार कर दी। CRICAPI_KEY जाँचें।",
@@ -154,7 +153,7 @@
   "profileNameHint": "जैसे राहुल शर्मा",
   "profileBattingStyle": "बल्लेबाज़ी शैली",
   "profileBowlingStyle": "गेंदबाज़ी शैली",
-  "oversCount": "{count} ओवर",
+  "oversCount": "{count, plural, =1{1 ओवर} other{{count} ओवर}}",
   "@oversCount": {
     "placeholders": {
       "count": {
@@ -191,7 +190,6 @@
   "no_teams_available": "कोई टीम उपलब्ध नहीं",
   "preparing_match": "मैच तैयार हो रहा है…",
   "select_a_team": "टीम चुनें",
-  "add_to_calendar": "कैलेंडर में जोड़ें",
   "address": "पता",
   "admins_only": "केवल एडमिन",
   "afternoon": "दोपहर",
@@ -215,7 +213,6 @@
   "booking": "बुकिंग",
   "booking_confirmed": "बुकिंग पक्की हो गई",
   "booking_cancelled": "बुकिंग रद्द हो गई।",
-  "booking_confirmed_2": "बुकिंग पक्की",
   "booking_details": "बुकिंग विवरण",
   "booking_is_processing": "बुकिंग प्रोसेस हो रही है",
   "booking_requests": "बुकिंग अनुरोध",
@@ -258,7 +255,6 @@
   "day": "प्रति दिन ₹",
   "decline": "अस्वीकार करें",
   "decline_this_request": "यह अनुरोध अस्वीकार करें?",
-  "directions": "दिशाएँ",
   "distance_city_centre": "दूरी (शहर केंद्र)",
   "economy": "इकॉनमी",
   "earnings": "कमाई",
@@ -282,8 +278,7 @@
   "full_day_rate_0_not_offered": "पूरे दिन का रेट ₹ (0 = उपलब्ध नहीं)",
   "generate": "बनाएँ",
   "generate_fixture_schedule": "फ़िक्स्चर शेड्यूल बनाएँ?",
-  "get_directions": "रास्ता देखें",
-  "give_your_side_a_name_and": "टीम को नाम और होम सिटी दें। अगले कदम में खिलाड़ी जोड़ सकते हैं।",
+  "give_your_side_a_name_and": "अपनी टीम को नाम और शहर दें। खिलाड़ी बाद में My Cricket → टीमें से जोड़ें।",
   "got_it": "समझ गया",
   "ground_name": "ग्राउंड का नाम",
   "ground_owner": "ग्राउंड मालिक",
@@ -347,7 +342,6 @@
   "not_valid": "मान्य नहीं",
   "not_yet": "अभी नहीं",
   "notes": "नोट्स",
-  "ok": "ठीक",
   "orange_cap": "ऑरेंज कैप",
   "overs": "ओवर",
   "one_last_call": "आख़िरी फ़ैसला",
@@ -496,14 +490,6 @@
       }
     }
   },
-  "errCouldNotCancel": "रद्द नहीं हो सका: {error}",
-  "@errCouldNotCancel": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "errCouldNotPostReview": "समीक्षा पोस्ट नहीं हो सकी: {error}",
   "@errCouldNotPostReview": {
     "placeholders": {
@@ -628,7 +614,7 @@
   "@adminQueueHelp": {
     "placeholders": {}
   },
-  "cancellationPolicyConsent": "\"Pay & Book\" दबाकर आप रद्दीकरण नीति से सहमत होते हैं (24 घंटे पहले तक पूरा रिफ़ंड, 12 घंटे पहले तक 50%, उसके बाद कोई रिफ़ंड नहीं)।",
+  "cancellationPolicyConsent": "यह बुकिंग पक्की करके आप रद्द करने की नीति से सहमत होते हैं: स्लॉट से 24 घंटे पहले तक पूरा रिफ़ंड, 12 घंटे पहले तक 50%, उसके बाद कोई रिफ़ंड नहीं। रिफ़ंड केवल ऑनलाइन चुकाए गए पैसे पर लागू होता है।",
   "@cancellationPolicyConsent": {
     "placeholders": {}
   },
@@ -730,7 +716,7 @@
       }
     }
   },
-  "teamsSavedCount": "{count} टीमें सहेजी गईं।",
+  "teamsSavedCount": "{count, plural, =1{1 टीम सहेजी गई।} other{{count} टीमें सहेजी गईं।}}",
   "@teamsSavedCount": {
     "placeholders": {
       "count": {
@@ -738,7 +724,7 @@
       }
     }
   },
-  "scheduleReadyCount": "शेड्यूल तैयार · {count} फ़िक्स्चर बने।",
+  "scheduleReadyCount": "शेड्यूल तैयार · {count, plural, =1{1 फ़िक्स्चर बना} other{{count} फ़िक्स्चर बने}}।",
   "@scheduleReadyCount": {
     "placeholders": {
       "count": {
@@ -757,7 +743,7 @@
       }
     }
   },
-  "cityAndPlayers": "{city} · {count} खिलाड़ी",
+  "cityAndPlayers": "{city} · {count, plural, =0{कोई खिलाड़ी नहीं} =1{1 खिलाड़ी} other{{count} खिलाड़ी}}",
   "@cityAndPlayers": {
     "placeholders": {
       "city": {
@@ -919,7 +905,7 @@
       }
     }
   },
-  "umpireExpMatches": "{years} वर्ष · {matches} मैच",
+  "umpireExpMatches": "{years} वर्ष · {matches, plural, =1{1 मैच} other{{matches} मैच}}",
   "@umpireExpMatches": {
     "placeholders": {
       "years": {
@@ -952,7 +938,7 @@
       }
     }
   },
-  "countMatches": "{count} मैच",
+  "countMatches": "{count, plural, =1{1 मैच} other{{count} मैच}}",
   "@countMatches": {
     "placeholders": {
       "count": {
@@ -1063,5 +1049,747 @@
   "quickActionsBody": "मैच शुरू करें, टीम बनाएँ, या ग्राउंड खोजें।",
   "quickStartMatch": "मैच शुरू करें",
   "quickStartMatchSub": "टीमें, टॉस और लाइव स्कोरिंग",
-  "quickCreateTeamSub": "खिलाड़ी जोड़ें और टीम शुरू करें"
+  "quickCreateTeamSub": "खिलाड़ी जोड़ें और टीम शुरू करें",
+  "backToHome": "होम पर वापस जाएँ",
+  "scoringLeaveTitle": "स्कोरिंग छोड़ें?",
+  "scoringLeaveBody": "अब तक की हर गेंद इस फ़ोन पर सेव है। बाद में जारी रखने के लिए रोकें, या मैच पूरा नहीं होगा तो उसे रद्द करें।",
+  "scoringAbandon": "मैच रद्द करें",
+  "scoringPauseLeave": "रोकें और बाहर जाएँ",
+  "scoringKeepScoring": "स्कोरिंग जारी रखें",
+  "scoringAbandonConfirmTitle": "यह मैच रद्द करें?",
+  "scoringAbandonConfirmBody": "मैच बिना नतीजे के बंद हो जाएगा। इसे वापस नहीं किया जा सकता।",
+  "matchAbandonedSnack": "मैच रद्द कर दिया गया।",
+  "errCouldNotAbandon": "मैच रद्द नहीं हो सका: {error}",
+  "@errCouldNotAbandon": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "scoringEnterBatterName": "बल्लेबाज़ का नाम लिखें",
+  "scoringBatterDuplicate": "\"{name}\" पहले से बल्लेबाज़ी कर रहा है या आउट हो चुका है",
+  "@scoringBatterDuplicate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scoringBowlerConsecutive": "{name} ने पिछला ओवर डाला है। दूसरा गेंदबाज़ चुनें।",
+  "@scoringBowlerConsecutive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scoringEnterBowlerName": "गेंदबाज़ का नाम लिखें",
+  "scoringOpenersSame": "दोनों ओपनर अलग-अलग खिलाड़ी होने चाहिए",
+  "scoringFirstInningsComplete": "पहली पारी पूरी",
+  "scoringMatchComplete": "मैच पूरा",
+  "scoringInningsLine": "{team}: {overs} ओवर में {runs}/{wickets}।",
+  "@scoringInningsLine": {
+    "placeholders": {
+      "team": {
+        "type": "String"
+      },
+      "runs": {
+        "type": "int"
+      },
+      "wickets": {
+        "type": "int"
+      },
+      "overs": {
+        "type": "String"
+      }
+    }
+  },
+  "scoringSetTargetBody": "दूसरी पारी शुरू करें। लक्ष्य: {target}।",
+  "@scoringSetTargetBody": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "scoringPublishResultBody": "फ़ाइनल स्कोरकार्ड सेव करें और नतीजा प्रकाशित करें।",
+  "scoringStartSecondInnings": "दूसरी पारी शुरू करें",
+  "scoringSaveFinish": "सेव करें और समाप्त करें",
+  "scoringWideTitle": "वाइड - अतिरिक्त कितने रन दौड़े?",
+  "scoringNoBallTitle": "नो-बॉल - बल्ले से कितने रन?",
+  "scoringByeTitle": "बाई - कितने रन?",
+  "scoringLegByeTitle": "लेग बाई - कितने रन?",
+  "wicketBowled": "बोल्ड",
+  "wicketCaught": "कैच आउट",
+  "wicketLbw": "एलबीडब्ल्यू",
+  "wicketRunOut": "रन आउट",
+  "wicketStumped": "स्टंप्ड",
+  "wicketHitWicket": "हिट विकेट",
+  "scoringWhoIsOut": "कौन रन आउट हुआ?",
+  "scoringStrikerLabel": "स्ट्राइकर",
+  "scoringNonStrikerLabel": "नॉन-स्ट्राइकर",
+  "scoringOversCrr": "{overs} ओवर  ·  CRR {crr}",
+  "@scoringOversCrr": {
+    "placeholders": {
+      "overs": {
+        "type": "String"
+      },
+      "crr": {
+        "type": "String"
+      }
+    }
+  },
+  "scoringBowlerFigures": "{overs} ओवर  ·  {runs, plural, =1{1 रन} other{{runs} रन}}  ·  {wickets, plural, =1{1 विकेट} other{{wickets} विकेट}}",
+  "@scoringBowlerFigures": {
+    "placeholders": {
+      "overs": {
+        "type": "String"
+      },
+      "runs": {
+        "type": "int"
+      },
+      "wickets": {
+        "type": "int"
+      }
+    }
+  },
+  "tabSummary": "सारांश",
+  "tabScorecard": "स्कोरकार्ड",
+  "tabCommentary": "कमेंट्री",
+  "badgeLive": "लाइव",
+  "badgeFinal": "समाप्त",
+  "badgeAbandoned": "रद्द",
+  "badgeUpcoming": "आगामी",
+  "matchAlertsOffTooltip": "मैच अलर्ट बंद करें",
+  "matchAlertsOnTooltip": "मैच अलर्ट चालू करें",
+  "matchAlertsOffSnack": "मैच अलर्ट बंद कर दिए गए।",
+  "matchAlertsOnSnack": "मैच शुरू होने या विकेट गिरने पर आपको सूचना मिलेगी।",
+  "updatingLive": "लाइव अपडेट हो रहा है",
+  "followForAlerts": "अलर्ट के लिए फ़ॉलो करें",
+  "oversMatchLabel": "{count} ओवर का मैच",
+  "@oversMatchLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "oversOfTotal": "{overs} / {total} ओवर",
+  "@oversOfTotal": {
+    "placeholders": {
+      "overs": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "oversLong": "{overs} ओवर",
+  "@oversLong": {
+    "placeholders": {
+      "overs": {
+        "type": "String"
+      }
+    }
+  },
+  "resultAbandoned": "मैच रद्द - कोई नतीजा नहीं",
+  "noBattingFigures": "बल्लेबाज़ी के आँकड़े नहीं",
+  "scorerBarTitle": "आप इस मैच के स्कोरर हैं",
+  "scorerBarResumeBody": "स्कोरकार्ड इस फ़ोन पर सेव है। पिछली गेंद से आगे जारी रखें।",
+  "scorerBarNoSnapshotBody": "सेव किया हुआ स्कोरकार्ड इस फ़ोन पर नहीं है। जिस फ़ोन से स्कोरिंग हो रही थी उसी पर जारी रखें, या मैच रद्द करें ताकि वह लाइव न दिखे।",
+  "scoringResume": "स्कोरिंग जारी रखें",
+  "teamFallback": "टीम",
+  "batterFallback": "बल्लेबाज़",
+  "bowlerFallback": "गेंदबाज़",
+  "authErrProfileLoad": "आपकी प्रोफ़ाइल लोड नहीं हो सकी। कृपया फिर कोशिश करें।",
+  "authErrSession": "आपका साइन-इन सेशन वापस नहीं आ सका।",
+  "authErrOtpSend": "कोड नहीं भेजा जा सका। कृपया फिर कोशिश करें।",
+  "authErrOtpWrong": "कोड ग़लत है या उसकी समय-सीमा निकल गई। कृपया फिर कोशिश करें।",
+  "authErrGoogle": "Google साइन-इन नहीं हो सका। इंटरनेट जाँचकर फिर कोशिश करें।",
+  "authErrProfileSave": "आपकी प्रोफ़ाइल सेव नहीं हो सकी। कृपया फिर कोशिश करें।",
+  "loginSendingCode": "कोड भेजा जा रहा है…",
+  "loginContinuePhone": "फ़ोन नंबर से आगे बढ़ें",
+  "otpVerifying": "जाँच हो रही है…",
+  "otpVerifyContinue": "वेरिफ़ाई करके आगे बढ़ें",
+  "otpResend": "कोड दोबारा भेजें",
+  "otpResendIn": "{seconds} सेकंड में कोड दोबारा भेजें",
+  "@otpResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpResent": "नया कोड भेज दिया गया है।",
+  "routeFallbackTitle": "यह पेज सीधे नहीं खुल सकता",
+  "routeFallbackBody": "शायद पेज रीफ़्रेश हुआ है। होम पर जाकर इसे वहीं से दोबारा खोलें।",
+  "bkSlotTimeOver": "समय निकल गया",
+  "bkSlotAlreadyBooked": "पहले से बुक है",
+  "bkRatePerHour": "₹{rate} / घंटा",
+  "@bkRatePerHour": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "bkGroundBlockedDate": "ग्राउंड मालिक ने यह तारीख़ बंद रखी है।",
+  "bkGroundNoHours": "इस ग्राउंड के खुलने का समय अभी तय नहीं है।",
+  "bkSlotsMustBeAdjacent": "स्लॉट लगातार होने चाहिए, इसलिए आपका चुनाव अब इसी स्लॉट से शुरू हुआ है।",
+  "bkOrderSummary": "ऑर्डर का सार",
+  "bkPaymentMethod": "भुगतान का तरीका",
+  "bkPayOnline": "ऑनलाइन (UPI / कार्ड / नेटबैंकिंग)",
+  "bkPayOnlineSub": "Razorpay सुरक्षित भुगतान",
+  "bkPayCash": "ग्राउंड पर नकद",
+  "bkPayCashSub": "ग्राउंड पर भुगतान करें। मालिक के नकद की पुष्टि करने तक स्लॉट आपके लिए सुरक्षित रहेगा।",
+  "bkOnlineAppOnly": "केवल Android / iOS ऐप में उपलब्ध",
+  "bkAddNote": "नोट जोड़ें",
+  "bkNoteHint": "जैसे \"टूर्नामेंट सेमी-फ़ाइनल, लगभग 25 खिलाड़ी\"",
+  "bkDate": "तारीख़",
+  "bkTime": "समय",
+  "bkDuration": "अवधि",
+  "bkHours": "{count, plural, =1{1 घंटा} other{{count} घंटे}}",
+  "@bkHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bkHoursMinutes": "{hours} घं {minutes} मि",
+  "@bkHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "bkTotalToPay": "कुल भुगतान",
+  "bkGroundCharges": "{hours} × ₹{rate}/घंटा",
+  "@bkGroundCharges": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "bkFeeIncluded": "इस कीमत में {pct}% प्लेटफ़ॉर्म शुल्क ({fee}) पहले से शामिल है। अलग से कुछ नहीं जुड़ेगा।",
+  "@bkFeeIncluded": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "bkConfirmCash": "बुकिंग पक्की करें · ग्राउंड पर नकद दें",
+  "bkPayAndBook": "भुगतान करें और बुक करें · {amount}",
+  "@bkPayAndBook": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bkSignInToBook": "बुक करने के लिए कृपया साइन इन करें।",
+  "bkPaymentNotCompleted": "भुगतान पूरा नहीं हुआ। कृपया फिर से कोशिश करें।",
+  "bkErrSlotTaken": "वह समय अभी-अभी किसी और ने ले लिया। कृपया दूसरा स्लॉट चुनें।",
+  "bkErrSlotChanged": "यह अब इस रूप में बुक नहीं हो सकता — समय निकल गया है, तारीख़ बंद है या कीमत बदल गई है। वापस जाकर फिर से चुनें।",
+  "bkErrNotFound": "यह लिस्टिंग अब उपलब्ध नहीं है।",
+  "bkErrGeneric": "बुकिंग पूरी नहीं हो सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।",
+  "bkRazorpayDescription": "{name} पर ग्राउंड बुकिंग",
+  "@bkRazorpayDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bkGround": "ग्राउंड",
+  "bkAmountDue": "देय राशि",
+  "bkTotalPaid": "कुल चुकाया",
+  "bkPlatformFee": "प्लेटफ़ॉर्म शुल्क",
+  "bkOwnerPayout": "मालिक को भुगतान",
+  "bkUmpirePayout": "अंपायर को भुगतान",
+  "bkMethod": "तरीका",
+  "bkMethodCashUmpire": "अंपायर को नकद",
+  "bkMethodOnline": "ऑनलाइन (Razorpay)",
+  "bkPayment": "भुगतान",
+  "bkOrganizer": "आयोजक",
+  "bkNote": "नोट",
+  "bkAmount": "राशि",
+  "bkStatus": "स्थिति",
+  "bkStatusHeld": "भुगतान का इंतज़ार",
+  "bkStatusPendingPayment": "नकद भुगतान बाकी",
+  "bkStatusCancelled": "रद्द",
+  "bkStatusNoShow": "नहीं पहुँचे",
+  "bkStatusDeclined": "अस्वीकृत",
+  "bkPayNotPaid": "अभी भुगतान नहीं हुआ",
+  "bkPayPaid": "भुगतान हो गया",
+  "bkPayFailed": "भुगतान विफल",
+  "bkPayRefunded": "रिफ़ंड हो गया",
+  "bkRefundNone": "कोई रिफ़ंड नहीं",
+  "bkRefundRequested": "रिफ़ंड जारी है",
+  "bkRefundFailed": "रिफ़ंड विफल — सहायता से संपर्क करें",
+  "bkCancelRefundFull": "आपने {amount} ऑनलाइन चुकाए थे। आपको पूरी राशि वापस मिलेगी।",
+  "@bkCancelRefundFull": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bkCancelRefundPartial": "स्लॉट 24 घंटे से कम समय में शुरू होता है, इसलिए आपको {amount} (50%) वापस मिलेंगे।",
+  "@bkCancelRefundPartial": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bkCancelRefundNone": "स्लॉट 12 घंटे से कम समय में शुरू होता है, इसलिए चुकाई गई राशि वापस नहीं होगी।",
+  "bkCancelNothingPaid": "इस बुकिंग के लिए कुछ भी नहीं चुकाया गया है, इसलिए रिफ़ंड की कोई बात नहीं। स्लॉट खाली कर दिया जाएगा।",
+  "bkRateUmpire": "इस अंपायर को रेट करें",
+  "bkRateGround": "इस ग्राउंड को रेट करें",
+  "bkConfirming": "पुष्टि हो रही है…",
+  "bkCashReceivedConfirm": "नकद मिल गया — बुकिंग पक्की करें",
+  "bkClosing": "बंद हो रहा है…",
+  "bkMatchPlayedClose": "मैच हो गया — बुकिंग बंद करें",
+  "bkCancelling": "रद्द हो रहा है…",
+  "bkSlotReserved": "स्लॉट सुरक्षित",
+  "bkSuccessCash": "आपका स्लॉट सुरक्षित है। ग्राउंड पर नकद भुगतान करें।",
+  "bkSuccessQr": "यह QR कोड ग्राउंड पर दिखाएँ।",
+  "bkViewBooking": "बुकिंग देखें",
+  "bkCopyDetails": "विवरण कॉपी करें",
+  "bkDetailsCopied": "विवरण कॉपी हो गया।",
+  "bkTabMine": "मेरी बुकिंग",
+  "bkTabIncoming": "प्राप्त",
+  "bkEmptyMineTitle": "अभी कोई बुकिंग नहीं",
+  "bkEmptyMineBody": "मेन्यू से ग्राउंड देखें और अपना पहला स्लॉट बुक करें।",
+  "bkEmptyIncomingTitle": "कोई आने वाली बुकिंग नहीं",
+  "bkEmptyIncomingBody": "आपके ग्राउंड पर या अंपायर के रूप में आपके लिए की गई बुकिंग यहाँ दिखेंगी।",
+  "bkUmpireNoRate": "इस अंपायर ने इस समय के लिए कोई दर तय नहीं की है।",
+  "bkPayInCash": "नकद में दें",
+  "bkBookingBusy": "बुक हो रहा है…",
+  "bkBookForCash": "{amount} में बुक करें · नकद दें",
+  "@bkBookForCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bkWindowPassed": "आज शुरू हो चुका है",
+  "bkWindowHourly": "{label} ({hours} घं × ₹{rate})",
+  "@bkWindowHourly": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "bkWindowDayRate": "{label} (दिन की दर)",
+  "@bkWindowDayRate": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "bkCouldNotLoadGround": "यह ग्राउंड लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।",
+  "bkTabOverview": "जानकारी",
+  "bkTabCalendar": "कैलेंडर",
+  "bkTabReviews": "रिव्यू",
+  "bkReviewCount": "{count, plural, =1{(1 रिव्यू)} other{({count} रिव्यू)}}",
+  "@bkReviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bkRatingsNoText": "{count, plural, =1{1 रेटिंग दर्ज है, लिखित रिव्यू नहीं।} other{{count} रेटिंग दर्ज हैं, लिखित रिव्यू नहीं।}}",
+  "@bkRatingsNoText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bkReviewsAfterBooking": "बुकिंग पूरी होने के बाद रिव्यू यहाँ दिखते हैं।",
+  "bkCopyAddress": "पता कॉपी करें",
+  "bkAddressCopied": "पता कॉपी हो गया। इसे अपने मैप ऐप में पेस्ट करें।",
+  "bkGroundDetailsCopied": "ग्राउंड का विवरण कॉपी हो गया। शेयर करने के लिए किसी भी चैट में पेस्ट करें।",
+  "bkPayCashReceived": "नकद मिल गया",
+  "bkPayCashDue": "ग्राउंड पर नकद देना बाकी",
+  "bkPayNotNeeded": "कुछ देना नहीं है",
+  "homeGreetingMorning": "सुप्रभात",
+  "homeGreetingAfternoon": "नमस्कार",
+  "homeGreetingEvening": "शुभ संध्या",
+  "homeHeroEyebrow": "लोकल क्रिकेट, नए अंदाज़ में",
+  "homeCreateMatch": "मैच बनाएँ",
+  "myCricketTabTeams": "टीमें",
+  "myCricketTabCareer": "करियर",
+  "careerYourCareer": "आपका करियर",
+  "careerAppearances": "करियर के कुल मैच",
+  "careerEmptyBody": "जिस पूरे हुए मैच के स्कोरकार्ड में आप हों, उसके बाद आपका करियर कार्ड अपने-आप अपडेट होता है।",
+  "careerNoRecent": "हाल के मैचों का ब्योरा अभी नहीं है।",
+  "careerRecentLine": "{runs, plural, =1{1 रन} other{{runs} रन}} · {wickets, plural, =1{1 विकेट} other{{wickets} विकेट}} · {result}",
+  "@careerRecentLine": {
+    "placeholders": {
+      "runs": {
+        "type": "int"
+      },
+      "wickets": {
+        "type": "int"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "careerMatchFallback": "मैच",
+  "careerVsTeam": "बनाम {team}",
+  "@careerVsTeam": {
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "careerResultWon": "जीते",
+  "careerResultLost": "हारे",
+  "careerResultTied": "टाई",
+  "careerResultPlayed": "खेला",
+  "styleRightHandBat": "दाएँ हाथ के बल्लेबाज़",
+  "styleLeftHandBat": "बाएँ हाथ के बल्लेबाज़",
+  "styleBowlNone": "गेंदबाज़ी नहीं करता/करती",
+  "styleRightArmFast": "दाएँ हाथ से तेज़",
+  "styleRightArmMedium": "दाएँ हाथ से मध्यम",
+  "styleRightArmOffSpin": "दाएँ हाथ से ऑफ़-स्पिन",
+  "styleLeftArmFast": "बाएँ हाथ से तेज़",
+  "styleLeftArmMedium": "बाएँ हाथ से मध्यम",
+  "styleLeftArmOrthodox": "बाएँ हाथ से ऑर्थोडॉक्स",
+  "styleLeftArmChinaman": "बाएँ हाथ से कलाई स्पिन",
+  "profileSaving": "प्रोफ़ाइल सेव हो रही है…",
+  "profileStartPlaying": "खेलना शुरू करें",
+  "squadErrEmptyName": "पहले खिलाड़ी का नाम लिखें।",
+  "squadErrDuplicate": "{name} पहले से इस टीम में है।",
+  "@squadErrDuplicate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "squadRemoved": "{name} को टीम से हटाया गया।",
+  "@squadRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamCreating": "टीम बन रही है…",
+  "reviewThisGround": "यह ग्राउंड",
+  "reviewThisUmpire": "यह अंपायर",
+  "reviewTapStar": "स्टार पर टैप करें",
+  "reviewPosting": "पोस्ट हो रहा है…",
+  "reviewPost": "रिव्यू पोस्ट करें",
+  "reviewPoor": "ख़राब",
+  "reviewBelowAverage": "औसत से कम",
+  "reviewDecent": "ठीक-ठाक",
+  "reviewGood": "अच्छा",
+  "reviewExcellent": "बेहतरीन",
+  "glSortRating": "रेटिंग",
+  "glSortPrice": "कीमत",
+  "glSortDistance": "दूरी",
+  "glMaxPriceChip": "≤ ₹{price}/घंटा",
+  "@glMaxPriceChip": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "glFromRate": "₹{rate}/घंटा से",
+  "@glFromRate": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "glFilterMaxPrice": "अधिकतम कीमत (₹/घंटा)",
+  "pitchTurf": "टर्फ़",
+  "pitchMatting": "मैटिंग",
+  "pitchConcrete": "कंक्रीट",
+  "amenityFloodlights": "फ़्लडलाइट",
+  "amenityPavilion": "पवेलियन",
+  "amenityParking": "पार्किंग",
+  "amenityChangeRoom": "चेंजिंग रूम",
+  "amenityCafeteria": "कैफ़ेटेरिया",
+  "amenityDrinkingWater": "पीने का पानी",
+  "tossStarting": "पारी शुरू हो रही है…",
+  "tossStartScoring": "स्कोरिंग शुरू करें",
+  "scNotOut": "नाबाद",
+  "scOut": "आउट",
+  "scBatterHeading": "बल्लेबाज़",
+  "scBowlerHeading": "गेंदबाज़",
+  "scEconHeading": "इकॉ",
+  "trnFilterAll": "सभी",
+  "trnFilterLive": "लाइव",
+  "trnFilterUpcoming": "आने वाले",
+  "trnFilterCompleted": "पूरे हुए",
+  "trnEmptyTitle": "लोकल टूर्नामेंट शुरू करें",
+  "trnEmptyFilteredTitle": "इस फ़िल्टर में कोई टूर्नामेंट नहीं",
+  "trnEmptyBody": "अपना टूर्नामेंट बनाएँ, टीमें जोड़ें और शेड्यूल CricketHub को बनाने दें।",
+  "trnEmptyFilteredBody": "दूसरा फ़िल्टर आज़माएँ या नया टूर्नामेंट बनाएँ।",
+  "trnDateTbc": "तारीख़ तय होनी बाकी",
+  "trnStatusDone": "पूरा",
+  "trnStatusOpen": "चालू",
+  "trnStatusSetup": "सेटअप",
+  "trnPickStart": "टूर्नामेंट शुरू होने की तारीख़",
+  "trnPickEnd": "टूर्नामेंट ख़त्म होने की तारीख़",
+  "trnErrName": "टूर्नामेंट का नाम लिखें।",
+  "trnErrLocation": "जगह लिखें।",
+  "trnAddEndDate": "आख़िरी तारीख़ जोड़ें",
+  "trnRoundRobinHelp": "हर टीम बाकी हर टीम से एक बार खेलती है। तालिका पॉइंट्स और NRR से तय होती है।",
+  "trnKnockoutHelp": "एक हार और टीम बाहर। टीमें 4, 8, 16… न हों तो ऊपर की सीड टीमों को बाई मिलती है।",
+  "trnCreating": "बन रहा है…",
+  "trnPointsRange": "सिर्फ़ 0–20",
+  "trnFixErrors": "लाल निशान वाले फ़ील्ड ठीक करें।",
+  "trnFallbackName": "टूर्नामेंट",
+  "trnTabFixtures": "मैच",
+  "trnTabPoints": "पॉइंट्स",
+  "trnTabLeaders": "टॉप खिलाड़ी",
+  "trnAddTeams": "टीमें जोड़ें",
+  "trnEditTeams": "बदलें",
+  "trnBuilding": "शेड्यूल बन रहा है…",
+  "trnGenerateFixtures": "फ़िक्स्चर बनाएँ",
+  "trnRoundRobinRules": "तालिका सर्वर पर पूरे हुए स्कोरकार्ड से बनती है। नेट रन रेट कुल रन और वैध गेंदों से निकलता है; ऑल-आउट पारी पूरे ओवर की गिनी जाती है।",
+  "trnKnockoutRules": "जीतने वाली टीम अपने-आप आगे बढ़ती है। नॉकआउट मैच टाई हो तो आयोजक तय करता है कौन आगे जाएगा।",
+  "trnGenerateKnockoutBody": "CricketHub {count} टीमों का नॉकआउट ब्रैकेट बनाएगा, ज़रूरत हो तो बाई के साथ। बाद में इसे बदला नहीं जा सकता।",
+  "@trnGenerateKnockoutBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trnGenerateRoundRobinBody": "CricketHub {count} टीमों का राउंड-रॉबिन शेड्यूल बनाएगा। बाद में इसे बदला नहीं जा सकता।",
+  "@trnGenerateRoundRobinBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trnTbd": "तय नहीं",
+  "trnTeamA": "टीम A",
+  "trnTeamB": "टीम B",
+  "trnFixtureLive": "{score} · {overs} ओवर · लाइव",
+  "@trnFixtureLive": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "overs": {
+        "type": "String"
+      }
+    }
+  },
+  "trnStartMatch": "मैच शुरू करें",
+  "trnLiveScore": "लाइव स्कोर",
+  "trnDetails": "ब्योरा",
+  "trnDatesTba": "तारीख़ें जल्द",
+  "umpYearsUmpiring": "अंपायरिंग के साल",
+  "umpMatchesOfficiated": "कराए गए मैच",
+  "umpBookThis": "इस अंपायर को बुक करें",
+  "umpNotAvailable": "बुकिंग के लिए उपलब्ध नहीं",
+  "umpPerHour": "प्रति घंटा",
+  "umpPerDay": "प्रति दिन",
+  "umpLoadError": "अंपायर लोड नहीं हो सके",
+  "umpEmptyCity": "{city} में अभी कोई अंपायर नहीं",
+  "@umpEmptyCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "umpEmptyBody": "वेरिफ़ाइड अंपायर ऑनबोर्डिंग पूरी होते ही यहाँ दिखेंगे।",
+  "dayToday": "आज",
+  "dayTomorrow": "कल",
+  "commonSaving": "सेव हो रहा है…",
+  "commonSaveChanges": "बदलाव सेव करें",
+  "commonWorking": "काम जारी है…",
+  "commonNext": "आगे",
+  "commonCouldNotLoad": "लोड नहीं हो सका",
+  "extraBye": "बाई",
+  "extraLegBye": "लेग बाई",
+  "lstStatusDraft": "ड्राफ़्ट",
+  "lstStatusPending": "जाँच में",
+  "lstStatusActive": "लाइव",
+  "lstStatusPaused": "रुका हुआ",
+  "lstStatusBanned": "ब्लॉक",
+  "umpAvailable": "उपलब्ध",
+  "umpUnavailable": "उपलब्ध नहीं",
+  "umpAwaitingCash": "नकद का इंतज़ार",
+  "umpConfirmedSection": "कन्फ़र्म",
+  "umpMatchesLabel": "मैच",
+  "frmNameRequired": "नाम ज़रूरी है।",
+  "frmUnder60": "60 अक्षरों से कम रखें।",
+  "frmUnder80": "80 अक्षरों से कम रखें।",
+  "frmUnder200": "200 अक्षरों से कम रखें।",
+  "frmWholeNumber": "पूरा अंक लिखें।",
+  "frmYearsRange": "0 से 60 साल के बीच।",
+  "frmHourlyPositive": "घंटे का रेट 0 से ज़्यादा हो।",
+  "frmTooHigh": "यह बहुत ज़्यादा लग रहा है।",
+  "frmNotNegative": "माइनस में नहीं हो सकता।",
+  "frmGroundNameRequired": "ग्राउंड का नाम ज़रूरी है।",
+  "frmMin3": "कम से कम 3 अक्षर।",
+  "frmAddressRequired": "पता ज़रूरी है।",
+  "frmWholeRupees": "रुपये पूरे अंक में लिखें।",
+  "frmMoreThanZero": "0 से ज़्यादा होना चाहिए।",
+  "frmCloseAfterOpen": "बंद होने का समय खुलने के बाद का हो।",
+  "frmRoomForSlot": "कम से कम एक {minutes} मिनट के स्लॉट की जगह रखें।",
+  "@frmRoomForSlot": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "frmPhotoTooBig": "फ़ोटो {mb}MB की है — सीमा 5MB है।",
+  "@frmPhotoTooBig": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "frmOnlyImages": "सिर्फ़ तस्वीरें अपलोड हो सकती हैं।",
+  "owDateReopened": "तारीख़ फिर खोल दी गई।",
+  "owDateBlocked": "तारीख़ ब्लॉक कर दी गई।",
+  "owBlockedByOwner": "मालिक ने ब्लॉक किया",
+  "owBlocked": "ब्लॉक",
+  "owOpenNoBookings": "खुला · अभी कोई बुकिंग नहीं",
+  "owOpenBooked": "खुला · {count} बुक",
+  "@owOpenBooked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "owErrHours": "बंद होने का समय खुलने के बाद हो और एक स्लॉट की जगह रहे।",
+  "owErrRates": "घंटे के रेट शून्य से ज़्यादा हों।",
+  "owSubmittedNoPhotos": "ग्राउंड भेज दिया गया, पर फ़ोटो अपलोड नहीं हुईं। उन्हें Edit ground से जोड़ें।",
+  "owSubmitted": "ग्राउंड भेज दिया गया — एडमिन जल्द जाँच करेगा।",
+  "owCouldNotSave": "सेव नहीं हो सका। इंटरनेट जाँचकर दोबारा कोशिश करें।",
+  "owSubmitForVerification": "जाँच के लिए भेजें",
+  "owMaxPhotos": "आप ज़्यादा से ज़्यादा {count} फ़ोटो जोड़ सकते हैं।",
+  "@owMaxPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "owGalleryError": "गैलरी नहीं खुल सकी।",
+  "owStepBasics": "बुनियादी जानकारी",
+  "owCityRequired": "शहर ज़रूरी है",
+  "owFullAddress": "पूरा पता लिखें",
+  "owStepPricing": "कीमत और समय",
+  "owStepPitch": "पिच और सुविधाएँ",
+  "owStepReview": "जाँचें और भेजें",
+  "owName": "नाम",
+  "owWeekday": "सोम–शुक्र",
+  "owWeekend": "शनि–रवि",
+  "owHours": "समय",
+  "owPitch": "पिच",
+  "owNone": "कोई नहीं",
+  "owNoPayouts": "अभी कोई पेआउट नहीं",
+  "owNoPayoutsBody": "कन्फ़र्म बुकिंग होने पर आपका साप्ताहिक हिसाब हर सोमवार यहाँ दिखेगा।",
+  "owPaid": "चुकाया",
+  "owPending": "बाकी",
+  "owBookings": "बुकिंग",
+  "owGross": "कुल",
+  "owFee": "फ़ीस",
+  "owNet": "नेट",
+  "owSavedNoCover": "सेव हो गया, पर नई कवर फ़ोटो अपलोड नहीं हुई।",
+  "owGroundUpdated": "ग्राउंड अपडेट हो गया।",
+  "owCoverPhoto": "कवर फ़ोटो",
+  "owChangeCover": "कवर बदलें",
+  "owNewCoverPicked": "नई कवर चुनी गई",
+  "owPricing": "कीमत",
+  "owOpeningHours": "खुलने का समय",
+  "owQrHelp": "बुकिंग तभी कन्फ़र्म होगी जब कोड सही हो और आपके किसी ग्राउंड का हो।",
+  "admTabGrounds": "ग्राउंड",
+  "admGroundsEmptyBody": "ग्राउंड मालिकों के नए आवेदन यहाँ दिखेंगे।",
+  "admUmpiresEmptyBody": "नई अंपायर प्रोफ़ाइलें जाँच के लिए यहाँ दिखेंगी।",
+  "admGroundLive": "{name} लाइव हो गया।",
+  "@admGroundLive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "admGroundSentBack": "{name} मालिक को वापस भेजा गया।",
+  "@admGroundSentBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "admUmpireLive": "{name} अब बुकिंग ले सकते हैं।",
+  "@admUmpireLive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "admUmpireSentBack": "{name} को सुधार के लिए वापस भेजा गया।",
+  "@admUmpireSentBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "admApprovePublish": "मंज़ूर करें और पब्लिश करें",
+  "admApproveUmpire": "अंपायर को मंज़ूरी दें",
+  "admWeekendRate": "₹{rate}/घंटा वीकेंड",
+  "@admWeekendRate": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "frmFileEmpty": "यह फ़ाइल खाली है।",
+  "authErrInvalidPhone": "यह मोबाइल नंबर सही नहीं है। जाँचकर दोबारा कोशिश करें।",
+  "authErrTooMany": "बहुत ज़्यादा कोशिशें हो गईं। कुछ मिनट रुककर दोबारा कोशिश करें।",
+  "authErrNetwork": "इंटरनेट कनेक्शन नहीं है। नेटवर्क जाँचकर दोबारा कोशिश करें।",
+  "scoringBowlerNameHint": "गेंदबाज़ का नाम"
 }

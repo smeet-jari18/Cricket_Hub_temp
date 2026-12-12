@@ -45,9 +45,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get menuCareerStats => 'करियर आँकड़े';
 
   @override
-  String get menuComingSoon => 'जल्द आ रहा है';
-
-  @override
   String get menuRuns => 'रन';
 
   @override
@@ -57,7 +54,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get menuAverage => 'औसत';
 
   @override
-  String get menuCareerBody => 'आपका मैच इतिहास और लीडरबोर्ड यहाँ दिखेंगे।';
+  String get menuCareerBody => 'हर पूरे हुए मैच के बाद अपने-आप अपडेट होता है।';
 
   @override
   String get menuExplore => 'खोजें';
@@ -87,20 +84,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get menuInternationalSub => 'पूरी क्रिकेट दुनिया पर नज़र';
 
   @override
-  String get menuForOwners => 'मालिकों के लिए';
+  String get menuForOwners => 'ग्राउंड मालिकों और अंपायरों के लिए';
 
   @override
   String get menuOwnerPanel => 'ग्राउंड मालिक पैनल';
 
   @override
   String get menuOwnerPanelSub =>
-      'ग्राउंड सूचीबद्ध करें, दिन संभालें, भुगतान देखें';
+      'ग्राउंड आपका है? लिस्ट करें और बुकिंग सँभालें';
 
   @override
   String get menuUmpireDashboard => 'अंपायर डैशबोर्ड';
 
   @override
-  String get menuUmpireDashboardSub => 'आपकी लिस्टिंग, दरें और उपलब्धता';
+  String get menuUmpireDashboardSub =>
+      'अंपायर हैं? अपनी लिस्टिंग और रेट सेट करें';
 
   @override
   String get menuLanguage => 'भाषा';
@@ -164,15 +162,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get intlEmptyRecent => 'अभी कोई हालिया नतीजा नहीं है।';
 
   @override
-  String get intlDemoBanner =>
-      'डेमो डेटा — लाइव स्कोर के लिए CricAPI key जोड़ें।';
+  String get intlDemoBanner => 'डेमो डेटा — ये नमूना मैच हैं, लाइव स्कोर नहीं।';
 
   @override
-  String get intlNoKeyTitle => 'लाइव स्कोर के लिए CricAPI key चाहिए';
+  String get intlNoKeyTitle => 'अंतरराष्ट्रीय स्कोर जल्द आ रहे हैं';
 
   @override
   String get intlNoKeyBody =>
-      'असली अंतरराष्ट्रीय मैचों के लिए ऐप को --dart-define=CRICAPI_KEY=your_key के साथ चलाएँ, या डेमो डेटा से स्क्रीन देखें।';
+      'इस वर्ज़न में लाइव अंतरराष्ट्रीय स्कोर अभी चालू नहीं हैं। तब तक डेमो मैचों के साथ स्क्रीन देख सकते हैं।';
 
   @override
   String get intlLoadDemo => 'डेमो मैच दिखाएँ';
@@ -486,7 +483,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String oversCount(int count) {
-    return '$count ओवर';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ओवर',
+      one: '1 ओवर',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -562,9 +565,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get select_a_team => 'टीम चुनें';
 
   @override
-  String get add_to_calendar => 'कैलेंडर में जोड़ें';
-
-  @override
   String get address => 'पता';
 
   @override
@@ -634,9 +634,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get booking_cancelled => 'बुकिंग रद्द हो गई।';
-
-  @override
-  String get booking_confirmed_2 => 'बुकिंग पक्की';
 
   @override
   String get booking_details => 'बुकिंग विवरण';
@@ -774,9 +771,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get decline_this_request => 'यह अनुरोध अस्वीकार करें?';
 
   @override
-  String get directions => 'दिशाएँ';
-
-  @override
   String get distance_city_centre => 'दूरी (शहर केंद्र)';
 
   @override
@@ -850,11 +844,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get generate_fixture_schedule => 'फ़िक्स्चर शेड्यूल बनाएँ?';
 
   @override
-  String get get_directions => 'रास्ता देखें';
-
-  @override
   String get give_your_side_a_name_and =>
-      'टीम को नाम और होम सिटी दें। अगले कदम में खिलाड़ी जोड़ सकते हैं।';
+      'अपनी टीम को नाम और शहर दें। खिलाड़ी बाद में My Cricket → टीमें से जोड़ें।';
 
   @override
   String get got_it => 'समझ गया';
@@ -1054,9 +1045,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notes => 'नोट्स';
-
-  @override
-  String get ok => 'ठीक';
 
   @override
   String get orange_cap => 'ऑरेंज कैप';
@@ -1471,11 +1459,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String errCouldNotCancel(String error) {
-    return 'रद्द नहीं हो सका: $error';
-  }
-
-  @override
   String errCouldNotPostReview(String error) {
     return 'समीक्षा पोस्ट नहीं हो सकी: $error';
   }
@@ -1556,7 +1539,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cancellationPolicyConsent =>
-      '\"Pay & Book\" दबाकर आप रद्दीकरण नीति से सहमत होते हैं (24 घंटे पहले तक पूरा रिफ़ंड, 12 घंटे पहले तक 50%, उसके बाद कोई रिफ़ंड नहीं)।';
+      'यह बुकिंग पक्की करके आप रद्द करने की नीति से सहमत होते हैं: स्लॉट से 24 घंटे पहले तक पूरा रिफ़ंड, 12 घंटे पहले तक 50%, उसके बाद कोई रिफ़ंड नहीं। रिफ़ंड केवल ऑनलाइन चुकाए गए पैसे पर लागू होता है।';
 
   @override
   String get ownerCashConfirmHelp =>
@@ -1634,12 +1617,24 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String teamsSavedCount(int count) {
-    return '$count टीमें सहेजी गईं।';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count टीमें सहेजी गईं।',
+      one: '1 टीम सहेजी गई।',
+    );
+    return '$_temp0';
   }
 
   @override
   String scheduleReadyCount(int count) {
-    return 'शेड्यूल तैयार · $count फ़िक्स्चर बने।';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़िक्स्चर बने',
+      one: '1 फ़िक्स्चर बना',
+    );
+    return 'शेड्यूल तैयार · $_temp0।';
   }
 
   @override
@@ -1649,7 +1644,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String cityAndPlayers(String city, int count) {
-    return '$city · $count खिलाड़ी';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खिलाड़ी',
+      one: '1 खिलाड़ी',
+      zero: 'कोई खिलाड़ी नहीं',
+    );
+    return '$city · $_temp0';
   }
 
   @override
@@ -1739,7 +1741,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String umpireExpMatches(int years, int matches) {
-    return '$years वर्ष · $matches मैच';
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches मैच',
+      one: '1 मैच',
+    );
+    return '$years वर्ष · $_temp0';
   }
 
   @override
@@ -1754,7 +1762,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String countMatches(int count) {
-    return '$count मैच';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count मैच',
+      one: '1 मैच',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1867,4 +1881,1345 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get quickCreateTeamSub => 'खिलाड़ी जोड़ें और टीम शुरू करें';
+
+  @override
+  String get backToHome => 'होम पर वापस जाएँ';
+
+  @override
+  String get scoringLeaveTitle => 'स्कोरिंग छोड़ें?';
+
+  @override
+  String get scoringLeaveBody =>
+      'अब तक की हर गेंद इस फ़ोन पर सेव है। बाद में जारी रखने के लिए रोकें, या मैच पूरा नहीं होगा तो उसे रद्द करें।';
+
+  @override
+  String get scoringAbandon => 'मैच रद्द करें';
+
+  @override
+  String get scoringPauseLeave => 'रोकें और बाहर जाएँ';
+
+  @override
+  String get scoringKeepScoring => 'स्कोरिंग जारी रखें';
+
+  @override
+  String get scoringAbandonConfirmTitle => 'यह मैच रद्द करें?';
+
+  @override
+  String get scoringAbandonConfirmBody =>
+      'मैच बिना नतीजे के बंद हो जाएगा। इसे वापस नहीं किया जा सकता।';
+
+  @override
+  String get matchAbandonedSnack => 'मैच रद्द कर दिया गया।';
+
+  @override
+  String errCouldNotAbandon(String error) {
+    return 'मैच रद्द नहीं हो सका: $error';
+  }
+
+  @override
+  String get scoringEnterBatterName => 'बल्लेबाज़ का नाम लिखें';
+
+  @override
+  String scoringBatterDuplicate(String name) {
+    return '\"$name\" पहले से बल्लेबाज़ी कर रहा है या आउट हो चुका है';
+  }
+
+  @override
+  String scoringBowlerConsecutive(String name) {
+    return '$name ने पिछला ओवर डाला है। दूसरा गेंदबाज़ चुनें।';
+  }
+
+  @override
+  String get scoringEnterBowlerName => 'गेंदबाज़ का नाम लिखें';
+
+  @override
+  String get scoringOpenersSame => 'दोनों ओपनर अलग-अलग खिलाड़ी होने चाहिए';
+
+  @override
+  String get scoringFirstInningsComplete => 'पहली पारी पूरी';
+
+  @override
+  String get scoringMatchComplete => 'मैच पूरा';
+
+  @override
+  String scoringInningsLine(String team, int runs, int wickets, String overs) {
+    return '$team: $overs ओवर में $runs/$wickets।';
+  }
+
+  @override
+  String scoringSetTargetBody(int target) {
+    return 'दूसरी पारी शुरू करें। लक्ष्य: $target।';
+  }
+
+  @override
+  String get scoringPublishResultBody =>
+      'फ़ाइनल स्कोरकार्ड सेव करें और नतीजा प्रकाशित करें।';
+
+  @override
+  String get scoringStartSecondInnings => 'दूसरी पारी शुरू करें';
+
+  @override
+  String get scoringSaveFinish => 'सेव करें और समाप्त करें';
+
+  @override
+  String get scoringWideTitle => 'वाइड - अतिरिक्त कितने रन दौड़े?';
+
+  @override
+  String get scoringNoBallTitle => 'नो-बॉल - बल्ले से कितने रन?';
+
+  @override
+  String get scoringByeTitle => 'बाई - कितने रन?';
+
+  @override
+  String get scoringLegByeTitle => 'लेग बाई - कितने रन?';
+
+  @override
+  String get wicketBowled => 'बोल्ड';
+
+  @override
+  String get wicketCaught => 'कैच आउट';
+
+  @override
+  String get wicketLbw => 'एलबीडब्ल्यू';
+
+  @override
+  String get wicketRunOut => 'रन आउट';
+
+  @override
+  String get wicketStumped => 'स्टंप्ड';
+
+  @override
+  String get wicketHitWicket => 'हिट विकेट';
+
+  @override
+  String get scoringWhoIsOut => 'कौन रन आउट हुआ?';
+
+  @override
+  String get scoringStrikerLabel => 'स्ट्राइकर';
+
+  @override
+  String get scoringNonStrikerLabel => 'नॉन-स्ट्राइकर';
+
+  @override
+  String scoringOversCrr(String overs, String crr) {
+    return '$overs ओवर  ·  CRR $crr';
+  }
+
+  @override
+  String scoringBowlerFigures(String overs, int runs, int wickets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      runs,
+      locale: localeName,
+      other: '$runs रन',
+      one: '1 रन',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      wickets,
+      locale: localeName,
+      other: '$wickets विकेट',
+      one: '1 विकेट',
+    );
+    return '$overs ओवर  ·  $_temp0  ·  $_temp1';
+  }
+
+  @override
+  String get tabSummary => 'सारांश';
+
+  @override
+  String get tabScorecard => 'स्कोरकार्ड';
+
+  @override
+  String get tabCommentary => 'कमेंट्री';
+
+  @override
+  String get badgeLive => 'लाइव';
+
+  @override
+  String get badgeFinal => 'समाप्त';
+
+  @override
+  String get badgeAbandoned => 'रद्द';
+
+  @override
+  String get badgeUpcoming => 'आगामी';
+
+  @override
+  String get matchAlertsOffTooltip => 'मैच अलर्ट बंद करें';
+
+  @override
+  String get matchAlertsOnTooltip => 'मैच अलर्ट चालू करें';
+
+  @override
+  String get matchAlertsOffSnack => 'मैच अलर्ट बंद कर दिए गए।';
+
+  @override
+  String get matchAlertsOnSnack =>
+      'मैच शुरू होने या विकेट गिरने पर आपको सूचना मिलेगी।';
+
+  @override
+  String get updatingLive => 'लाइव अपडेट हो रहा है';
+
+  @override
+  String get followForAlerts => 'अलर्ट के लिए फ़ॉलो करें';
+
+  @override
+  String oversMatchLabel(int count) {
+    return '$count ओवर का मैच';
+  }
+
+  @override
+  String oversOfTotal(String overs, int total) {
+    return '$overs / $total ओवर';
+  }
+
+  @override
+  String oversLong(String overs) {
+    return '$overs ओवर';
+  }
+
+  @override
+  String get resultAbandoned => 'मैच रद्द - कोई नतीजा नहीं';
+
+  @override
+  String get noBattingFigures => 'बल्लेबाज़ी के आँकड़े नहीं';
+
+  @override
+  String get scorerBarTitle => 'आप इस मैच के स्कोरर हैं';
+
+  @override
+  String get scorerBarResumeBody =>
+      'स्कोरकार्ड इस फ़ोन पर सेव है। पिछली गेंद से आगे जारी रखें।';
+
+  @override
+  String get scorerBarNoSnapshotBody =>
+      'सेव किया हुआ स्कोरकार्ड इस फ़ोन पर नहीं है। जिस फ़ोन से स्कोरिंग हो रही थी उसी पर जारी रखें, या मैच रद्द करें ताकि वह लाइव न दिखे।';
+
+  @override
+  String get scoringResume => 'स्कोरिंग जारी रखें';
+
+  @override
+  String get teamFallback => 'टीम';
+
+  @override
+  String get batterFallback => 'बल्लेबाज़';
+
+  @override
+  String get bowlerFallback => 'गेंदबाज़';
+
+  @override
+  String get authErrProfileLoad =>
+      'आपकी प्रोफ़ाइल लोड नहीं हो सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get authErrSession => 'आपका साइन-इन सेशन वापस नहीं आ सका।';
+
+  @override
+  String get authErrOtpSend => 'कोड नहीं भेजा जा सका। कृपया फिर कोशिश करें।';
+
+  @override
+  String get authErrOtpWrong =>
+      'कोड ग़लत है या उसकी समय-सीमा निकल गई। कृपया फिर कोशिश करें।';
+
+  @override
+  String get authErrGoogle =>
+      'Google साइन-इन नहीं हो सका। इंटरनेट जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get authErrProfileSave =>
+      'आपकी प्रोफ़ाइल सेव नहीं हो सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get loginSendingCode => 'कोड भेजा जा रहा है…';
+
+  @override
+  String get loginContinuePhone => 'फ़ोन नंबर से आगे बढ़ें';
+
+  @override
+  String get otpVerifying => 'जाँच हो रही है…';
+
+  @override
+  String get otpVerifyContinue => 'वेरिफ़ाई करके आगे बढ़ें';
+
+  @override
+  String get otpResend => 'कोड दोबारा भेजें';
+
+  @override
+  String otpResendIn(int seconds) {
+    return '$seconds सेकंड में कोड दोबारा भेजें';
+  }
+
+  @override
+  String get otpResent => 'नया कोड भेज दिया गया है।';
+
+  @override
+  String get routeFallbackTitle => 'यह पेज सीधे नहीं खुल सकता';
+
+  @override
+  String get routeFallbackBody =>
+      'शायद पेज रीफ़्रेश हुआ है। होम पर जाकर इसे वहीं से दोबारा खोलें।';
+
+  @override
+  String get bkSlotTimeOver => 'समय निकल गया';
+
+  @override
+  String get bkSlotAlreadyBooked => 'पहले से बुक है';
+
+  @override
+  String bkRatePerHour(int rate) {
+    return '₹$rate / घंटा';
+  }
+
+  @override
+  String get bkGroundBlockedDate => 'ग्राउंड मालिक ने यह तारीख़ बंद रखी है।';
+
+  @override
+  String get bkGroundNoHours => 'इस ग्राउंड के खुलने का समय अभी तय नहीं है।';
+
+  @override
+  String get bkSlotsMustBeAdjacent =>
+      'स्लॉट लगातार होने चाहिए, इसलिए आपका चुनाव अब इसी स्लॉट से शुरू हुआ है।';
+
+  @override
+  String get bkOrderSummary => 'ऑर्डर का सार';
+
+  @override
+  String get bkPaymentMethod => 'भुगतान का तरीका';
+
+  @override
+  String get bkPayOnline => 'ऑनलाइन (UPI / कार्ड / नेटबैंकिंग)';
+
+  @override
+  String get bkPayOnlineSub => 'Razorpay सुरक्षित भुगतान';
+
+  @override
+  String get bkPayCash => 'ग्राउंड पर नकद';
+
+  @override
+  String get bkPayCashSub =>
+      'ग्राउंड पर भुगतान करें। मालिक के नकद की पुष्टि करने तक स्लॉट आपके लिए सुरक्षित रहेगा।';
+
+  @override
+  String get bkOnlineAppOnly => 'केवल Android / iOS ऐप में उपलब्ध';
+
+  @override
+  String get bkAddNote => 'नोट जोड़ें';
+
+  @override
+  String get bkNoteHint => 'जैसे \"टूर्नामेंट सेमी-फ़ाइनल, लगभग 25 खिलाड़ी\"';
+
+  @override
+  String get bkDate => 'तारीख़';
+
+  @override
+  String get bkTime => 'समय';
+
+  @override
+  String get bkDuration => 'अवधि';
+
+  @override
+  String bkHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count घंटे',
+      one: '1 घंटा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bkHoursMinutes(int hours, int minutes) {
+    return '$hours घं $minutes मि';
+  }
+
+  @override
+  String get bkTotalToPay => 'कुल भुगतान';
+
+  @override
+  String bkGroundCharges(String hours, int rate) {
+    return '$hours × ₹$rate/घंटा';
+  }
+
+  @override
+  String bkFeeIncluded(int pct, String fee) {
+    return 'इस कीमत में $pct% प्लेटफ़ॉर्म शुल्क ($fee) पहले से शामिल है। अलग से कुछ नहीं जुड़ेगा।';
+  }
+
+  @override
+  String get bkConfirmCash => 'बुकिंग पक्की करें · ग्राउंड पर नकद दें';
+
+  @override
+  String bkPayAndBook(String amount) {
+    return 'भुगतान करें और बुक करें · $amount';
+  }
+
+  @override
+  String get bkSignInToBook => 'बुक करने के लिए कृपया साइन इन करें।';
+
+  @override
+  String get bkPaymentNotCompleted =>
+      'भुगतान पूरा नहीं हुआ। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get bkErrSlotTaken =>
+      'वह समय अभी-अभी किसी और ने ले लिया। कृपया दूसरा स्लॉट चुनें।';
+
+  @override
+  String get bkErrSlotChanged =>
+      'यह अब इस रूप में बुक नहीं हो सकता — समय निकल गया है, तारीख़ बंद है या कीमत बदल गई है। वापस जाकर फिर से चुनें।';
+
+  @override
+  String get bkErrNotFound => 'यह लिस्टिंग अब उपलब्ध नहीं है।';
+
+  @override
+  String get bkErrGeneric =>
+      'बुकिंग पूरी नहीं हो सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+
+  @override
+  String bkRazorpayDescription(String name) {
+    return '$name पर ग्राउंड बुकिंग';
+  }
+
+  @override
+  String get bkGround => 'ग्राउंड';
+
+  @override
+  String get bkAmountDue => 'देय राशि';
+
+  @override
+  String get bkTotalPaid => 'कुल चुकाया';
+
+  @override
+  String get bkPlatformFee => 'प्लेटफ़ॉर्म शुल्क';
+
+  @override
+  String get bkOwnerPayout => 'मालिक को भुगतान';
+
+  @override
+  String get bkUmpirePayout => 'अंपायर को भुगतान';
+
+  @override
+  String get bkMethod => 'तरीका';
+
+  @override
+  String get bkMethodCashUmpire => 'अंपायर को नकद';
+
+  @override
+  String get bkMethodOnline => 'ऑनलाइन (Razorpay)';
+
+  @override
+  String get bkPayment => 'भुगतान';
+
+  @override
+  String get bkOrganizer => 'आयोजक';
+
+  @override
+  String get bkNote => 'नोट';
+
+  @override
+  String get bkAmount => 'राशि';
+
+  @override
+  String get bkStatus => 'स्थिति';
+
+  @override
+  String get bkStatusHeld => 'भुगतान का इंतज़ार';
+
+  @override
+  String get bkStatusPendingPayment => 'नकद भुगतान बाकी';
+
+  @override
+  String get bkStatusCancelled => 'रद्द';
+
+  @override
+  String get bkStatusNoShow => 'नहीं पहुँचे';
+
+  @override
+  String get bkStatusDeclined => 'अस्वीकृत';
+
+  @override
+  String get bkPayNotPaid => 'अभी भुगतान नहीं हुआ';
+
+  @override
+  String get bkPayPaid => 'भुगतान हो गया';
+
+  @override
+  String get bkPayFailed => 'भुगतान विफल';
+
+  @override
+  String get bkPayRefunded => 'रिफ़ंड हो गया';
+
+  @override
+  String get bkRefundNone => 'कोई रिफ़ंड नहीं';
+
+  @override
+  String get bkRefundRequested => 'रिफ़ंड जारी है';
+
+  @override
+  String get bkRefundFailed => 'रिफ़ंड विफल — सहायता से संपर्क करें';
+
+  @override
+  String bkCancelRefundFull(String amount) {
+    return 'आपने $amount ऑनलाइन चुकाए थे। आपको पूरी राशि वापस मिलेगी।';
+  }
+
+  @override
+  String bkCancelRefundPartial(String amount) {
+    return 'स्लॉट 24 घंटे से कम समय में शुरू होता है, इसलिए आपको $amount (50%) वापस मिलेंगे।';
+  }
+
+  @override
+  String get bkCancelRefundNone =>
+      'स्लॉट 12 घंटे से कम समय में शुरू होता है, इसलिए चुकाई गई राशि वापस नहीं होगी।';
+
+  @override
+  String get bkCancelNothingPaid =>
+      'इस बुकिंग के लिए कुछ भी नहीं चुकाया गया है, इसलिए रिफ़ंड की कोई बात नहीं। स्लॉट खाली कर दिया जाएगा।';
+
+  @override
+  String get bkRateUmpire => 'इस अंपायर को रेट करें';
+
+  @override
+  String get bkRateGround => 'इस ग्राउंड को रेट करें';
+
+  @override
+  String get bkConfirming => 'पुष्टि हो रही है…';
+
+  @override
+  String get bkCashReceivedConfirm => 'नकद मिल गया — बुकिंग पक्की करें';
+
+  @override
+  String get bkClosing => 'बंद हो रहा है…';
+
+  @override
+  String get bkMatchPlayedClose => 'मैच हो गया — बुकिंग बंद करें';
+
+  @override
+  String get bkCancelling => 'रद्द हो रहा है…';
+
+  @override
+  String get bkSlotReserved => 'स्लॉट सुरक्षित';
+
+  @override
+  String get bkSuccessCash =>
+      'आपका स्लॉट सुरक्षित है। ग्राउंड पर नकद भुगतान करें।';
+
+  @override
+  String get bkSuccessQr => 'यह QR कोड ग्राउंड पर दिखाएँ।';
+
+  @override
+  String get bkViewBooking => 'बुकिंग देखें';
+
+  @override
+  String get bkCopyDetails => 'विवरण कॉपी करें';
+
+  @override
+  String get bkDetailsCopied => 'विवरण कॉपी हो गया।';
+
+  @override
+  String get bkTabMine => 'मेरी बुकिंग';
+
+  @override
+  String get bkTabIncoming => 'प्राप्त';
+
+  @override
+  String get bkEmptyMineTitle => 'अभी कोई बुकिंग नहीं';
+
+  @override
+  String get bkEmptyMineBody =>
+      'मेन्यू से ग्राउंड देखें और अपना पहला स्लॉट बुक करें।';
+
+  @override
+  String get bkEmptyIncomingTitle => 'कोई आने वाली बुकिंग नहीं';
+
+  @override
+  String get bkEmptyIncomingBody =>
+      'आपके ग्राउंड पर या अंपायर के रूप में आपके लिए की गई बुकिंग यहाँ दिखेंगी।';
+
+  @override
+  String get bkUmpireNoRate =>
+      'इस अंपायर ने इस समय के लिए कोई दर तय नहीं की है।';
+
+  @override
+  String get bkPayInCash => 'नकद में दें';
+
+  @override
+  String get bkBookingBusy => 'बुक हो रहा है…';
+
+  @override
+  String bkBookForCash(String amount) {
+    return '$amount में बुक करें · नकद दें';
+  }
+
+  @override
+  String get bkWindowPassed => 'आज शुरू हो चुका है';
+
+  @override
+  String bkWindowHourly(String label, int hours, int rate) {
+    return '$label ($hours घं × ₹$rate)';
+  }
+
+  @override
+  String bkWindowDayRate(String label) {
+    return '$label (दिन की दर)';
+  }
+
+  @override
+  String get bkCouldNotLoadGround =>
+      'यह ग्राउंड लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
+
+  @override
+  String get bkTabOverview => 'जानकारी';
+
+  @override
+  String get bkTabCalendar => 'कैलेंडर';
+
+  @override
+  String get bkTabReviews => 'रिव्यू';
+
+  @override
+  String bkReviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '($count रिव्यू)',
+      one: '(1 रिव्यू)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bkRatingsNoText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count रेटिंग दर्ज हैं, लिखित रिव्यू नहीं।',
+      one: '1 रेटिंग दर्ज है, लिखित रिव्यू नहीं।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkReviewsAfterBooking =>
+      'बुकिंग पूरी होने के बाद रिव्यू यहाँ दिखते हैं।';
+
+  @override
+  String get bkCopyAddress => 'पता कॉपी करें';
+
+  @override
+  String get bkAddressCopied =>
+      'पता कॉपी हो गया। इसे अपने मैप ऐप में पेस्ट करें।';
+
+  @override
+  String get bkGroundDetailsCopied =>
+      'ग्राउंड का विवरण कॉपी हो गया। शेयर करने के लिए किसी भी चैट में पेस्ट करें।';
+
+  @override
+  String get bkPayCashReceived => 'नकद मिल गया';
+
+  @override
+  String get bkPayCashDue => 'ग्राउंड पर नकद देना बाकी';
+
+  @override
+  String get bkPayNotNeeded => 'कुछ देना नहीं है';
+
+  @override
+  String get homeGreetingMorning => 'सुप्रभात';
+
+  @override
+  String get homeGreetingAfternoon => 'नमस्कार';
+
+  @override
+  String get homeGreetingEvening => 'शुभ संध्या';
+
+  @override
+  String get homeHeroEyebrow => 'लोकल क्रिकेट, नए अंदाज़ में';
+
+  @override
+  String get homeCreateMatch => 'मैच बनाएँ';
+
+  @override
+  String get myCricketTabTeams => 'टीमें';
+
+  @override
+  String get myCricketTabCareer => 'करियर';
+
+  @override
+  String get careerYourCareer => 'आपका करियर';
+
+  @override
+  String get careerAppearances => 'करियर के कुल मैच';
+
+  @override
+  String get careerEmptyBody =>
+      'जिस पूरे हुए मैच के स्कोरकार्ड में आप हों, उसके बाद आपका करियर कार्ड अपने-आप अपडेट होता है।';
+
+  @override
+  String get careerNoRecent => 'हाल के मैचों का ब्योरा अभी नहीं है।';
+
+  @override
+  String careerRecentLine(int runs, int wickets, String result) {
+    String _temp0 = intl.Intl.pluralLogic(
+      runs,
+      locale: localeName,
+      other: '$runs रन',
+      one: '1 रन',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      wickets,
+      locale: localeName,
+      other: '$wickets विकेट',
+      one: '1 विकेट',
+    );
+    return '$_temp0 · $_temp1 · $result';
+  }
+
+  @override
+  String get careerMatchFallback => 'मैच';
+
+  @override
+  String careerVsTeam(String team) {
+    return 'बनाम $team';
+  }
+
+  @override
+  String get careerResultWon => 'जीते';
+
+  @override
+  String get careerResultLost => 'हारे';
+
+  @override
+  String get careerResultTied => 'टाई';
+
+  @override
+  String get careerResultPlayed => 'खेला';
+
+  @override
+  String get styleRightHandBat => 'दाएँ हाथ के बल्लेबाज़';
+
+  @override
+  String get styleLeftHandBat => 'बाएँ हाथ के बल्लेबाज़';
+
+  @override
+  String get styleBowlNone => 'गेंदबाज़ी नहीं करता/करती';
+
+  @override
+  String get styleRightArmFast => 'दाएँ हाथ से तेज़';
+
+  @override
+  String get styleRightArmMedium => 'दाएँ हाथ से मध्यम';
+
+  @override
+  String get styleRightArmOffSpin => 'दाएँ हाथ से ऑफ़-स्पिन';
+
+  @override
+  String get styleLeftArmFast => 'बाएँ हाथ से तेज़';
+
+  @override
+  String get styleLeftArmMedium => 'बाएँ हाथ से मध्यम';
+
+  @override
+  String get styleLeftArmOrthodox => 'बाएँ हाथ से ऑर्थोडॉक्स';
+
+  @override
+  String get styleLeftArmChinaman => 'बाएँ हाथ से कलाई स्पिन';
+
+  @override
+  String get profileSaving => 'प्रोफ़ाइल सेव हो रही है…';
+
+  @override
+  String get profileStartPlaying => 'खेलना शुरू करें';
+
+  @override
+  String get squadErrEmptyName => 'पहले खिलाड़ी का नाम लिखें।';
+
+  @override
+  String squadErrDuplicate(String name) {
+    return '$name पहले से इस टीम में है।';
+  }
+
+  @override
+  String squadRemoved(String name) {
+    return '$name को टीम से हटाया गया।';
+  }
+
+  @override
+  String get teamCreating => 'टीम बन रही है…';
+
+  @override
+  String get reviewThisGround => 'यह ग्राउंड';
+
+  @override
+  String get reviewThisUmpire => 'यह अंपायर';
+
+  @override
+  String get reviewTapStar => 'स्टार पर टैप करें';
+
+  @override
+  String get reviewPosting => 'पोस्ट हो रहा है…';
+
+  @override
+  String get reviewPost => 'रिव्यू पोस्ट करें';
+
+  @override
+  String get reviewPoor => 'ख़राब';
+
+  @override
+  String get reviewBelowAverage => 'औसत से कम';
+
+  @override
+  String get reviewDecent => 'ठीक-ठाक';
+
+  @override
+  String get reviewGood => 'अच्छा';
+
+  @override
+  String get reviewExcellent => 'बेहतरीन';
+
+  @override
+  String get glSortRating => 'रेटिंग';
+
+  @override
+  String get glSortPrice => 'कीमत';
+
+  @override
+  String get glSortDistance => 'दूरी';
+
+  @override
+  String glMaxPriceChip(int price) {
+    return '≤ ₹$price/घंटा';
+  }
+
+  @override
+  String glFromRate(int rate) {
+    return '₹$rate/घंटा से';
+  }
+
+  @override
+  String get glFilterMaxPrice => 'अधिकतम कीमत (₹/घंटा)';
+
+  @override
+  String get pitchTurf => 'टर्फ़';
+
+  @override
+  String get pitchMatting => 'मैटिंग';
+
+  @override
+  String get pitchConcrete => 'कंक्रीट';
+
+  @override
+  String get amenityFloodlights => 'फ़्लडलाइट';
+
+  @override
+  String get amenityPavilion => 'पवेलियन';
+
+  @override
+  String get amenityParking => 'पार्किंग';
+
+  @override
+  String get amenityChangeRoom => 'चेंजिंग रूम';
+
+  @override
+  String get amenityCafeteria => 'कैफ़ेटेरिया';
+
+  @override
+  String get amenityDrinkingWater => 'पीने का पानी';
+
+  @override
+  String get tossStarting => 'पारी शुरू हो रही है…';
+
+  @override
+  String get tossStartScoring => 'स्कोरिंग शुरू करें';
+
+  @override
+  String get scNotOut => 'नाबाद';
+
+  @override
+  String get scOut => 'आउट';
+
+  @override
+  String get scBatterHeading => 'बल्लेबाज़';
+
+  @override
+  String get scBowlerHeading => 'गेंदबाज़';
+
+  @override
+  String get scEconHeading => 'इकॉ';
+
+  @override
+  String get trnFilterAll => 'सभी';
+
+  @override
+  String get trnFilterLive => 'लाइव';
+
+  @override
+  String get trnFilterUpcoming => 'आने वाले';
+
+  @override
+  String get trnFilterCompleted => 'पूरे हुए';
+
+  @override
+  String get trnEmptyTitle => 'लोकल टूर्नामेंट शुरू करें';
+
+  @override
+  String get trnEmptyFilteredTitle => 'इस फ़िल्टर में कोई टूर्नामेंट नहीं';
+
+  @override
+  String get trnEmptyBody =>
+      'अपना टूर्नामेंट बनाएँ, टीमें जोड़ें और शेड्यूल CricketHub को बनाने दें।';
+
+  @override
+  String get trnEmptyFilteredBody =>
+      'दूसरा फ़िल्टर आज़माएँ या नया टूर्नामेंट बनाएँ।';
+
+  @override
+  String get trnDateTbc => 'तारीख़ तय होनी बाकी';
+
+  @override
+  String get trnStatusDone => 'पूरा';
+
+  @override
+  String get trnStatusOpen => 'चालू';
+
+  @override
+  String get trnStatusSetup => 'सेटअप';
+
+  @override
+  String get trnPickStart => 'टूर्नामेंट शुरू होने की तारीख़';
+
+  @override
+  String get trnPickEnd => 'टूर्नामेंट ख़त्म होने की तारीख़';
+
+  @override
+  String get trnErrName => 'टूर्नामेंट का नाम लिखें।';
+
+  @override
+  String get trnErrLocation => 'जगह लिखें।';
+
+  @override
+  String get trnAddEndDate => 'आख़िरी तारीख़ जोड़ें';
+
+  @override
+  String get trnRoundRobinHelp =>
+      'हर टीम बाकी हर टीम से एक बार खेलती है। तालिका पॉइंट्स और NRR से तय होती है।';
+
+  @override
+  String get trnKnockoutHelp =>
+      'एक हार और टीम बाहर। टीमें 4, 8, 16… न हों तो ऊपर की सीड टीमों को बाई मिलती है।';
+
+  @override
+  String get trnCreating => 'बन रहा है…';
+
+  @override
+  String get trnPointsRange => 'सिर्फ़ 0–20';
+
+  @override
+  String get trnFixErrors => 'लाल निशान वाले फ़ील्ड ठीक करें।';
+
+  @override
+  String get trnFallbackName => 'टूर्नामेंट';
+
+  @override
+  String get trnTabFixtures => 'मैच';
+
+  @override
+  String get trnTabPoints => 'पॉइंट्स';
+
+  @override
+  String get trnTabLeaders => 'टॉप खिलाड़ी';
+
+  @override
+  String get trnAddTeams => 'टीमें जोड़ें';
+
+  @override
+  String get trnEditTeams => 'बदलें';
+
+  @override
+  String get trnBuilding => 'शेड्यूल बन रहा है…';
+
+  @override
+  String get trnGenerateFixtures => 'फ़िक्स्चर बनाएँ';
+
+  @override
+  String get trnRoundRobinRules =>
+      'तालिका सर्वर पर पूरे हुए स्कोरकार्ड से बनती है। नेट रन रेट कुल रन और वैध गेंदों से निकलता है; ऑल-आउट पारी पूरे ओवर की गिनी जाती है।';
+
+  @override
+  String get trnKnockoutRules =>
+      'जीतने वाली टीम अपने-आप आगे बढ़ती है। नॉकआउट मैच टाई हो तो आयोजक तय करता है कौन आगे जाएगा।';
+
+  @override
+  String trnGenerateKnockoutBody(int count) {
+    return 'CricketHub $count टीमों का नॉकआउट ब्रैकेट बनाएगा, ज़रूरत हो तो बाई के साथ। बाद में इसे बदला नहीं जा सकता।';
+  }
+
+  @override
+  String trnGenerateRoundRobinBody(int count) {
+    return 'CricketHub $count टीमों का राउंड-रॉबिन शेड्यूल बनाएगा। बाद में इसे बदला नहीं जा सकता।';
+  }
+
+  @override
+  String get trnTbd => 'तय नहीं';
+
+  @override
+  String get trnTeamA => 'टीम A';
+
+  @override
+  String get trnTeamB => 'टीम B';
+
+  @override
+  String trnFixtureLive(String score, String overs) {
+    return '$score · $overs ओवर · लाइव';
+  }
+
+  @override
+  String get trnStartMatch => 'मैच शुरू करें';
+
+  @override
+  String get trnLiveScore => 'लाइव स्कोर';
+
+  @override
+  String get trnDetails => 'ब्योरा';
+
+  @override
+  String get trnDatesTba => 'तारीख़ें जल्द';
+
+  @override
+  String get umpYearsUmpiring => 'अंपायरिंग के साल';
+
+  @override
+  String get umpMatchesOfficiated => 'कराए गए मैच';
+
+  @override
+  String get umpBookThis => 'इस अंपायर को बुक करें';
+
+  @override
+  String get umpNotAvailable => 'बुकिंग के लिए उपलब्ध नहीं';
+
+  @override
+  String get umpPerHour => 'प्रति घंटा';
+
+  @override
+  String get umpPerDay => 'प्रति दिन';
+
+  @override
+  String get umpLoadError => 'अंपायर लोड नहीं हो सके';
+
+  @override
+  String umpEmptyCity(String city) {
+    return '$city में अभी कोई अंपायर नहीं';
+  }
+
+  @override
+  String get umpEmptyBody =>
+      'वेरिफ़ाइड अंपायर ऑनबोर्डिंग पूरी होते ही यहाँ दिखेंगे।';
+
+  @override
+  String get dayToday => 'आज';
+
+  @override
+  String get dayTomorrow => 'कल';
+
+  @override
+  String get commonSaving => 'सेव हो रहा है…';
+
+  @override
+  String get commonSaveChanges => 'बदलाव सेव करें';
+
+  @override
+  String get commonWorking => 'काम जारी है…';
+
+  @override
+  String get commonNext => 'आगे';
+
+  @override
+  String get commonCouldNotLoad => 'लोड नहीं हो सका';
+
+  @override
+  String get extraBye => 'बाई';
+
+  @override
+  String get extraLegBye => 'लेग बाई';
+
+  @override
+  String get lstStatusDraft => 'ड्राफ़्ट';
+
+  @override
+  String get lstStatusPending => 'जाँच में';
+
+  @override
+  String get lstStatusActive => 'लाइव';
+
+  @override
+  String get lstStatusPaused => 'रुका हुआ';
+
+  @override
+  String get lstStatusBanned => 'ब्लॉक';
+
+  @override
+  String get umpAvailable => 'उपलब्ध';
+
+  @override
+  String get umpUnavailable => 'उपलब्ध नहीं';
+
+  @override
+  String get umpAwaitingCash => 'नकद का इंतज़ार';
+
+  @override
+  String get umpConfirmedSection => 'कन्फ़र्म';
+
+  @override
+  String get umpMatchesLabel => 'मैच';
+
+  @override
+  String get frmNameRequired => 'नाम ज़रूरी है।';
+
+  @override
+  String get frmUnder60 => '60 अक्षरों से कम रखें।';
+
+  @override
+  String get frmUnder80 => '80 अक्षरों से कम रखें।';
+
+  @override
+  String get frmUnder200 => '200 अक्षरों से कम रखें।';
+
+  @override
+  String get frmWholeNumber => 'पूरा अंक लिखें।';
+
+  @override
+  String get frmYearsRange => '0 से 60 साल के बीच।';
+
+  @override
+  String get frmHourlyPositive => 'घंटे का रेट 0 से ज़्यादा हो।';
+
+  @override
+  String get frmTooHigh => 'यह बहुत ज़्यादा लग रहा है।';
+
+  @override
+  String get frmNotNegative => 'माइनस में नहीं हो सकता।';
+
+  @override
+  String get frmGroundNameRequired => 'ग्राउंड का नाम ज़रूरी है।';
+
+  @override
+  String get frmMin3 => 'कम से कम 3 अक्षर।';
+
+  @override
+  String get frmAddressRequired => 'पता ज़रूरी है।';
+
+  @override
+  String get frmWholeRupees => 'रुपये पूरे अंक में लिखें।';
+
+  @override
+  String get frmMoreThanZero => '0 से ज़्यादा होना चाहिए।';
+
+  @override
+  String get frmCloseAfterOpen => 'बंद होने का समय खुलने के बाद का हो।';
+
+  @override
+  String frmRoomForSlot(int minutes) {
+    return 'कम से कम एक $minutes मिनट के स्लॉट की जगह रखें।';
+  }
+
+  @override
+  String frmPhotoTooBig(String mb) {
+    return 'फ़ोटो ${mb}MB की है — सीमा 5MB है।';
+  }
+
+  @override
+  String get frmOnlyImages => 'सिर्फ़ तस्वीरें अपलोड हो सकती हैं।';
+
+  @override
+  String get owDateReopened => 'तारीख़ फिर खोल दी गई।';
+
+  @override
+  String get owDateBlocked => 'तारीख़ ब्लॉक कर दी गई।';
+
+  @override
+  String get owBlockedByOwner => 'मालिक ने ब्लॉक किया';
+
+  @override
+  String get owBlocked => 'ब्लॉक';
+
+  @override
+  String get owOpenNoBookings => 'खुला · अभी कोई बुकिंग नहीं';
+
+  @override
+  String owOpenBooked(int count) {
+    return 'खुला · $count बुक';
+  }
+
+  @override
+  String get owErrHours =>
+      'बंद होने का समय खुलने के बाद हो और एक स्लॉट की जगह रहे।';
+
+  @override
+  String get owErrRates => 'घंटे के रेट शून्य से ज़्यादा हों।';
+
+  @override
+  String get owSubmittedNoPhotos =>
+      'ग्राउंड भेज दिया गया, पर फ़ोटो अपलोड नहीं हुईं। उन्हें Edit ground से जोड़ें।';
+
+  @override
+  String get owSubmitted => 'ग्राउंड भेज दिया गया — एडमिन जल्द जाँच करेगा।';
+
+  @override
+  String get owCouldNotSave =>
+      'सेव नहीं हो सका। इंटरनेट जाँचकर दोबारा कोशिश करें।';
+
+  @override
+  String get owSubmitForVerification => 'जाँच के लिए भेजें';
+
+  @override
+  String owMaxPhotos(int count) {
+    return 'आप ज़्यादा से ज़्यादा $count फ़ोटो जोड़ सकते हैं।';
+  }
+
+  @override
+  String get owGalleryError => 'गैलरी नहीं खुल सकी।';
+
+  @override
+  String get owStepBasics => 'बुनियादी जानकारी';
+
+  @override
+  String get owCityRequired => 'शहर ज़रूरी है';
+
+  @override
+  String get owFullAddress => 'पूरा पता लिखें';
+
+  @override
+  String get owStepPricing => 'कीमत और समय';
+
+  @override
+  String get owStepPitch => 'पिच और सुविधाएँ';
+
+  @override
+  String get owStepReview => 'जाँचें और भेजें';
+
+  @override
+  String get owName => 'नाम';
+
+  @override
+  String get owWeekday => 'सोम–शुक्र';
+
+  @override
+  String get owWeekend => 'शनि–रवि';
+
+  @override
+  String get owHours => 'समय';
+
+  @override
+  String get owPitch => 'पिच';
+
+  @override
+  String get owNone => 'कोई नहीं';
+
+  @override
+  String get owNoPayouts => 'अभी कोई पेआउट नहीं';
+
+  @override
+  String get owNoPayoutsBody =>
+      'कन्फ़र्म बुकिंग होने पर आपका साप्ताहिक हिसाब हर सोमवार यहाँ दिखेगा।';
+
+  @override
+  String get owPaid => 'चुकाया';
+
+  @override
+  String get owPending => 'बाकी';
+
+  @override
+  String get owBookings => 'बुकिंग';
+
+  @override
+  String get owGross => 'कुल';
+
+  @override
+  String get owFee => 'फ़ीस';
+
+  @override
+  String get owNet => 'नेट';
+
+  @override
+  String get owSavedNoCover => 'सेव हो गया, पर नई कवर फ़ोटो अपलोड नहीं हुई।';
+
+  @override
+  String get owGroundUpdated => 'ग्राउंड अपडेट हो गया।';
+
+  @override
+  String get owCoverPhoto => 'कवर फ़ोटो';
+
+  @override
+  String get owChangeCover => 'कवर बदलें';
+
+  @override
+  String get owNewCoverPicked => 'नई कवर चुनी गई';
+
+  @override
+  String get owPricing => 'कीमत';
+
+  @override
+  String get owOpeningHours => 'खुलने का समय';
+
+  @override
+  String get owQrHelp =>
+      'बुकिंग तभी कन्फ़र्म होगी जब कोड सही हो और आपके किसी ग्राउंड का हो।';
+
+  @override
+  String get admTabGrounds => 'ग्राउंड';
+
+  @override
+  String get admGroundsEmptyBody => 'ग्राउंड मालिकों के नए आवेदन यहाँ दिखेंगे।';
+
+  @override
+  String get admUmpiresEmptyBody =>
+      'नई अंपायर प्रोफ़ाइलें जाँच के लिए यहाँ दिखेंगी।';
+
+  @override
+  String admGroundLive(String name) {
+    return '$name लाइव हो गया।';
+  }
+
+  @override
+  String admGroundSentBack(String name) {
+    return '$name मालिक को वापस भेजा गया।';
+  }
+
+  @override
+  String admUmpireLive(String name) {
+    return '$name अब बुकिंग ले सकते हैं।';
+  }
+
+  @override
+  String admUmpireSentBack(String name) {
+    return '$name को सुधार के लिए वापस भेजा गया।';
+  }
+
+  @override
+  String get admApprovePublish => 'मंज़ूर करें और पब्लिश करें';
+
+  @override
+  String get admApproveUmpire => 'अंपायर को मंज़ूरी दें';
+
+  @override
+  String admWeekendRate(int rate) {
+    return '₹$rate/घंटा वीकेंड';
+  }
+
+  @override
+  String get frmFileEmpty => 'यह फ़ाइल खाली है।';
+
+  @override
+  String get authErrInvalidPhone =>
+      'यह मोबाइल नंबर सही नहीं है। जाँचकर दोबारा कोशिश करें।';
+
+  @override
+  String get authErrTooMany =>
+      'बहुत ज़्यादा कोशिशें हो गईं। कुछ मिनट रुककर दोबारा कोशिश करें।';
+
+  @override
+  String get authErrNetwork =>
+      'इंटरनेट कनेक्शन नहीं है। नेटवर्क जाँचकर दोबारा कोशिश करें।';
+
+  @override
+  String get scoringBowlerNameHint => 'गेंदबाज़ का नाम';
 }

@@ -45,9 +45,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuCareerStats => 'Career stats';
 
   @override
-  String get menuComingSoon => 'COMING SOON';
-
-  @override
   String get menuRuns => 'RUNS';
 
   @override
@@ -58,7 +55,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menuCareerBody =>
-      'Your match history and leaderboards will live here.';
+      'Updated automatically after every completed match.';
 
   @override
   String get menuExplore => 'Explore';
@@ -88,19 +85,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuInternationalSub => 'Follow the wider cricket world';
 
   @override
-  String get menuForOwners => 'For owners';
+  String get menuForOwners => 'For ground owners & umpires';
 
   @override
   String get menuOwnerPanel => 'Ground owner panel';
 
   @override
-  String get menuOwnerPanelSub => 'List grounds, manage days, see payouts';
+  String get menuOwnerPanelSub => 'Own a ground? List it and manage bookings';
 
   @override
   String get menuUmpireDashboard => 'Umpire dashboard';
 
   @override
-  String get menuUmpireDashboardSub => 'Your listing, rates and availability';
+  String get menuUmpireDashboardSub =>
+      'Are you an umpire? Set up your listing and rates';
 
   @override
   String get menuLanguage => 'Language';
@@ -164,14 +162,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get intlEmptyRecent => 'No recent results yet.';
 
   @override
-  String get intlDemoBanner => 'Demo data — add a CricAPI key for live scores.';
+  String get intlDemoBanner =>
+      'Demo data — these are sample matches, not live scores.';
 
   @override
-  String get intlNoKeyTitle => 'Live scores need a CricAPI key';
+  String get intlNoKeyTitle => 'International scores are coming soon';
 
   @override
   String get intlNoKeyBody =>
-      'Start the app with --dart-define=CRICAPI_KEY=your_key to pull real international matches, or preview the screen with demo data.';
+      'Live international scores are not switched on in this version yet. Until then you can look around with demo matches.';
 
   @override
   String get intlLoadDemo => 'Show demo matches';
@@ -487,7 +486,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String oversCount(int count) {
-    return '$count overs';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overs',
+      one: '1 over',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -563,9 +568,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get select_a_team => 'Select a team';
 
   @override
-  String get add_to_calendar => 'Add to calendar';
-
-  @override
   String get address => 'Address';
 
   @override
@@ -635,9 +637,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get booking_cancelled => 'Booking cancelled.';
-
-  @override
-  String get booking_confirmed_2 => 'Booking confirmed';
 
   @override
   String get booking_details => 'Booking details';
@@ -776,9 +775,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get decline_this_request => 'Decline this request?';
 
   @override
-  String get directions => 'Directions';
-
-  @override
   String get distance_city_centre => 'Distance (city centre)';
 
   @override
@@ -851,11 +847,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get generate_fixture_schedule => 'Generate fixture schedule?';
 
   @override
-  String get get_directions => 'Get directions';
-
-  @override
   String get give_your_side_a_name_and =>
-      'Give your side a name and a home city. You can add players next.';
+      'Give your side a name and a home city. Add players afterwards from My Cricket → Teams.';
 
   @override
   String get got_it => 'Got it';
@@ -1055,9 +1048,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notes => 'Notes';
-
-  @override
-  String get ok => 'OK';
 
   @override
   String get orange_cap => 'ORANGE CAP';
@@ -1471,11 +1461,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String errCouldNotCancel(String error) {
-    return 'Could not cancel: $error';
-  }
-
-  @override
   String errCouldNotPostReview(String error) {
     return 'Could not post review: $error';
   }
@@ -1556,7 +1541,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancellationPolicyConsent =>
-      'By tapping \"Pay & Book\", you agree to the cancellation policy (full refund up to 24h before, 50% up to 12h before, no refund thereafter).';
+      'By confirming this booking you agree to the cancellation policy: full refund up to 24 hours before the slot, 50% up to 12 hours before, no refund after that. Refunds apply only to money paid online.';
 
   @override
   String get ownerCashConfirmHelp =>
@@ -1634,12 +1619,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String teamsSavedCount(int count) {
-    return '$count teams saved.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count teams saved.',
+      one: '1 team saved.',
+    );
+    return '$_temp0';
   }
 
   @override
   String scheduleReadyCount(int count) {
-    return 'Schedule ready · $count fixtures created.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fixtures',
+      one: '1 fixture',
+    );
+    return 'Schedule ready · $_temp0 created.';
   }
 
   @override
@@ -1649,7 +1646,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String cityAndPlayers(String city, int count) {
-    return '$city · $count players';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count players',
+      one: '1 player',
+      zero: 'no players',
+    );
+    return '$city · $_temp0';
   }
 
   @override
@@ -1739,7 +1743,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String umpireExpMatches(int years, int matches) {
-    return '$years yrs · $matches matches';
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years yrs',
+      one: '1 yr',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches matches',
+      one: '1 match',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -1754,7 +1770,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String countMatches(int count) {
-    return '$count matches';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count matches',
+      one: '1 match',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1868,4 +1890,1344 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickCreateTeamSub => 'Add players and start a squad';
+
+  @override
+  String get backToHome => 'Back to home';
+
+  @override
+  String get scoringLeaveTitle => 'Leave scoring?';
+
+  @override
+  String get scoringLeaveBody =>
+      'Every ball so far is saved on this phone. Pause to come back and continue later, or abandon the match if it will not be finished.';
+
+  @override
+  String get scoringAbandon => 'Abandon match';
+
+  @override
+  String get scoringPauseLeave => 'Pause & leave';
+
+  @override
+  String get scoringKeepScoring => 'Keep scoring';
+
+  @override
+  String get scoringAbandonConfirmTitle => 'Abandon this match?';
+
+  @override
+  String get scoringAbandonConfirmBody =>
+      'The match will be closed with no result. This cannot be undone.';
+
+  @override
+  String get matchAbandonedSnack => 'Match abandoned.';
+
+  @override
+  String errCouldNotAbandon(String error) {
+    return 'Could not abandon the match: $error';
+  }
+
+  @override
+  String get scoringEnterBatterName => 'Enter the batter\'s name';
+
+  @override
+  String scoringBatterDuplicate(String name) {
+    return '\"$name\" is already batting or already out';
+  }
+
+  @override
+  String scoringBowlerConsecutive(String name) {
+    return '$name bowled the last over. Pick a different bowler.';
+  }
+
+  @override
+  String get scoringEnterBowlerName => 'Enter the bowler\'s name';
+
+  @override
+  String get scoringOpenersSame => 'The two openers must be different players';
+
+  @override
+  String get scoringFirstInningsComplete => 'First innings complete';
+
+  @override
+  String get scoringMatchComplete => 'Match complete';
+
+  @override
+  String scoringInningsLine(String team, int runs, int wickets, String overs) {
+    return '$team: $runs/$wickets in $overs overs.';
+  }
+
+  @override
+  String scoringSetTargetBody(int target) {
+    return 'Start the second innings. Target: $target.';
+  }
+
+  @override
+  String get scoringPublishResultBody =>
+      'Save the final scorecard and publish the result.';
+
+  @override
+  String get scoringStartSecondInnings => 'Start second innings';
+
+  @override
+  String get scoringSaveFinish => 'Save & finish';
+
+  @override
+  String get scoringWideTitle => 'Wide - extra runs taken?';
+
+  @override
+  String get scoringNoBallTitle => 'No-ball - runs off the bat?';
+
+  @override
+  String get scoringByeTitle => 'Byes - how many runs?';
+
+  @override
+  String get scoringLegByeTitle => 'Leg byes - how many runs?';
+
+  @override
+  String get wicketBowled => 'Bowled';
+
+  @override
+  String get wicketCaught => 'Caught';
+
+  @override
+  String get wicketLbw => 'LBW';
+
+  @override
+  String get wicketRunOut => 'Run out';
+
+  @override
+  String get wicketStumped => 'Stumped';
+
+  @override
+  String get wicketHitWicket => 'Hit wicket';
+
+  @override
+  String get scoringWhoIsOut => 'Who is run out?';
+
+  @override
+  String get scoringStrikerLabel => 'Striker';
+
+  @override
+  String get scoringNonStrikerLabel => 'Non-striker';
+
+  @override
+  String scoringOversCrr(String overs, String crr) {
+    return '$overs overs  ·  CRR $crr';
+  }
+
+  @override
+  String scoringBowlerFigures(String overs, int runs, int wickets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      runs,
+      locale: localeName,
+      other: '$runs runs',
+      one: '1 run',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      wickets,
+      locale: localeName,
+      other: '$wickets wkts',
+      one: '1 wkt',
+    );
+    return '$overs ov  ·  $_temp0  ·  $_temp1';
+  }
+
+  @override
+  String get tabSummary => 'Summary';
+
+  @override
+  String get tabScorecard => 'Scorecard';
+
+  @override
+  String get tabCommentary => 'Commentary';
+
+  @override
+  String get badgeLive => 'LIVE';
+
+  @override
+  String get badgeFinal => 'FINAL';
+
+  @override
+  String get badgeAbandoned => 'ABANDONED';
+
+  @override
+  String get badgeUpcoming => 'UPCOMING';
+
+  @override
+  String get matchAlertsOffTooltip => 'Turn off match alerts';
+
+  @override
+  String get matchAlertsOnTooltip => 'Follow match alerts';
+
+  @override
+  String get matchAlertsOffSnack => 'Match alerts turned off.';
+
+  @override
+  String get matchAlertsOnSnack =>
+      'You\'ll be notified when this match starts or a wicket falls.';
+
+  @override
+  String get updatingLive => 'Updating live';
+
+  @override
+  String get followForAlerts => 'Follow for match alerts';
+
+  @override
+  String oversMatchLabel(int count) {
+    return '$count-over match';
+  }
+
+  @override
+  String oversOfTotal(String overs, int total) {
+    return '$overs / $total ov';
+  }
+
+  @override
+  String oversLong(String overs) {
+    return '$overs overs';
+  }
+
+  @override
+  String get resultAbandoned => 'Match abandoned - no result';
+
+  @override
+  String get noBattingFigures => 'No batting figures';
+
+  @override
+  String get scorerBarTitle => 'You are the scorer of this match';
+
+  @override
+  String get scorerBarResumeBody =>
+      'The scorecard is saved on this phone. Continue from the last ball.';
+
+  @override
+  String get scorerBarNoSnapshotBody =>
+      'The saved scorecard is not on this phone. Continue on the phone that was used for scoring, or abandon the match so it stops showing as live.';
+
+  @override
+  String get scoringResume => 'Resume scoring';
+
+  @override
+  String get teamFallback => 'Team';
+
+  @override
+  String get batterFallback => 'Batter';
+
+  @override
+  String get bowlerFallback => 'Bowler';
+
+  @override
+  String get authErrProfileLoad =>
+      'Could not load your profile. Please try again.';
+
+  @override
+  String get authErrSession => 'Could not restore your sign-in session.';
+
+  @override
+  String get authErrOtpSend => 'Could not send the code. Please try again.';
+
+  @override
+  String get authErrOtpWrong => 'Wrong or expired code. Please try again.';
+
+  @override
+  String get authErrGoogle =>
+      'Google sign-in failed. Check your connection and try again.';
+
+  @override
+  String get authErrProfileSave =>
+      'Could not save your profile. Please try again.';
+
+  @override
+  String get loginSendingCode => 'Sending code…';
+
+  @override
+  String get loginContinuePhone => 'Continue with phone';
+
+  @override
+  String get otpVerifying => 'Verifying…';
+
+  @override
+  String get otpVerifyContinue => 'Verify and continue';
+
+  @override
+  String get otpResend => 'Resend code';
+
+  @override
+  String otpResendIn(int seconds) {
+    return 'Resend code in ${seconds}s';
+  }
+
+  @override
+  String get otpResent => 'A new code has been sent.';
+
+  @override
+  String get routeFallbackTitle => 'This page can\'t be opened on its own';
+
+  @override
+  String get routeFallbackBody =>
+      'It was probably refreshed. Go back to home and open it again from there.';
+
+  @override
+  String get bkSlotTimeOver => 'Time over';
+
+  @override
+  String get bkSlotAlreadyBooked => 'Already booked';
+
+  @override
+  String bkRatePerHour(int rate) {
+    return '₹$rate / hour';
+  }
+
+  @override
+  String get bkGroundBlockedDate => 'The ground owner has blocked this date.';
+
+  @override
+  String get bkGroundNoHours => 'This ground has no opening hours set up yet.';
+
+  @override
+  String get bkSlotsMustBeAdjacent =>
+      'Slots must be back-to-back, so your selection now starts from this slot.';
+
+  @override
+  String get bkOrderSummary => 'Order summary';
+
+  @override
+  String get bkPaymentMethod => 'Payment method';
+
+  @override
+  String get bkPayOnline => 'Online (UPI / Card / NetBanking)';
+
+  @override
+  String get bkPayOnlineSub => 'Razorpay secure checkout';
+
+  @override
+  String get bkPayCash => 'Cash on ground';
+
+  @override
+  String get bkPayCashSub =>
+      'Pay at the venue. The slot stays reserved for you until the owner confirms the cash.';
+
+  @override
+  String get bkOnlineAppOnly => 'Available in the Android / iOS app only';
+
+  @override
+  String get bkAddNote => 'Add a note';
+
+  @override
+  String get bkNoteHint => 'e.g. \"Tournament semi-final, expect 25 players\"';
+
+  @override
+  String get bkDate => 'Date';
+
+  @override
+  String get bkTime => 'Time';
+
+  @override
+  String get bkDuration => 'Duration';
+
+  @override
+  String bkHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bkHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get bkTotalToPay => 'Total to pay';
+
+  @override
+  String bkGroundCharges(String hours, int rate) {
+    return '$hours × ₹$rate/hr';
+  }
+
+  @override
+  String bkFeeIncluded(int pct, String fee) {
+    return 'This price already includes the $pct% platform fee ($fee). Nothing extra is added.';
+  }
+
+  @override
+  String get bkConfirmCash => 'Confirm booking · pay cash at ground';
+
+  @override
+  String bkPayAndBook(String amount) {
+    return 'Pay & book · $amount';
+  }
+
+  @override
+  String get bkSignInToBook => 'Please sign in to book.';
+
+  @override
+  String get bkPaymentNotCompleted =>
+      'The payment was not completed. Please try again.';
+
+  @override
+  String get bkErrSlotTaken =>
+      'Someone else just took that time. Please pick another slot.';
+
+  @override
+  String get bkErrSlotChanged =>
+      'This can no longer be booked as shown — the time has passed, the date is closed or the price changed. Go back and pick it again.';
+
+  @override
+  String get bkErrNotFound => 'This listing is no longer available.';
+
+  @override
+  String get bkErrGeneric =>
+      'Could not complete the booking. Check your connection and try again.';
+
+  @override
+  String bkRazorpayDescription(String name) {
+    return 'Ground booking at $name';
+  }
+
+  @override
+  String get bkGround => 'Ground';
+
+  @override
+  String get bkAmountDue => 'Amount due';
+
+  @override
+  String get bkTotalPaid => 'Total paid';
+
+  @override
+  String get bkPlatformFee => 'Platform fee';
+
+  @override
+  String get bkOwnerPayout => 'Owner payout';
+
+  @override
+  String get bkUmpirePayout => 'Umpire payout';
+
+  @override
+  String get bkMethod => 'Method';
+
+  @override
+  String get bkMethodCashUmpire => 'Cash to umpire';
+
+  @override
+  String get bkMethodOnline => 'Online (Razorpay)';
+
+  @override
+  String get bkPayment => 'Payment';
+
+  @override
+  String get bkOrganizer => 'Organizer';
+
+  @override
+  String get bkNote => 'Note';
+
+  @override
+  String get bkAmount => 'Amount';
+
+  @override
+  String get bkStatus => 'Status';
+
+  @override
+  String get bkStatusHeld => 'Waiting for payment';
+
+  @override
+  String get bkStatusPendingPayment => 'Cash payment pending';
+
+  @override
+  String get bkStatusCancelled => 'Cancelled';
+
+  @override
+  String get bkStatusNoShow => 'No-show';
+
+  @override
+  String get bkStatusDeclined => 'Declined';
+
+  @override
+  String get bkPayNotPaid => 'Not paid yet';
+
+  @override
+  String get bkPayPaid => 'Paid';
+
+  @override
+  String get bkPayFailed => 'Payment failed';
+
+  @override
+  String get bkPayRefunded => 'Refunded';
+
+  @override
+  String get bkRefundNone => 'No refund';
+
+  @override
+  String get bkRefundRequested => 'Refund in progress';
+
+  @override
+  String get bkRefundFailed => 'Refund failed — contact support';
+
+  @override
+  String bkCancelRefundFull(String amount) {
+    return 'You paid $amount online. You will get the full amount back.';
+  }
+
+  @override
+  String bkCancelRefundPartial(String amount) {
+    return 'The slot starts in less than 24 hours, so you will get $amount back (50%).';
+  }
+
+  @override
+  String get bkCancelRefundNone =>
+      'The slot starts in less than 12 hours, so the amount you paid will not be refunded.';
+
+  @override
+  String get bkCancelNothingPaid =>
+      'Nothing has been paid for this booking, so there is nothing to refund. The slot will be released.';
+
+  @override
+  String get bkRateUmpire => 'Rate this umpire';
+
+  @override
+  String get bkRateGround => 'Rate this ground';
+
+  @override
+  String get bkConfirming => 'Confirming…';
+
+  @override
+  String get bkCashReceivedConfirm => 'Cash received — confirm booking';
+
+  @override
+  String get bkClosing => 'Closing…';
+
+  @override
+  String get bkMatchPlayedClose => 'Match played — close booking';
+
+  @override
+  String get bkCancelling => 'Cancelling…';
+
+  @override
+  String get bkSlotReserved => 'Slot reserved';
+
+  @override
+  String get bkSuccessCash => 'Your slot is reserved. Pay cash at the venue.';
+
+  @override
+  String get bkSuccessQr => 'Show this QR code at the venue.';
+
+  @override
+  String get bkViewBooking => 'View booking';
+
+  @override
+  String get bkCopyDetails => 'Copy details';
+
+  @override
+  String get bkDetailsCopied => 'Details copied.';
+
+  @override
+  String get bkTabMine => 'Booked by me';
+
+  @override
+  String get bkTabIncoming => 'Received';
+
+  @override
+  String get bkEmptyMineTitle => 'No bookings yet';
+
+  @override
+  String get bkEmptyMineBody =>
+      'Browse grounds from the menu and book your first slot.';
+
+  @override
+  String get bkEmptyIncomingTitle => 'No incoming bookings';
+
+  @override
+  String get bkEmptyIncomingBody =>
+      'Bookings made on your grounds, or for you as an umpire, show up here.';
+
+  @override
+  String get bkUmpireNoRate => 'This umpire has no rate set for this window.';
+
+  @override
+  String get bkPayInCash => 'Pay in cash';
+
+  @override
+  String get bkBookingBusy => 'Booking…';
+
+  @override
+  String bkBookForCash(String amount) {
+    return 'Book for $amount · pay cash';
+  }
+
+  @override
+  String get bkWindowPassed => 'Already started today';
+
+  @override
+  String bkWindowHourly(String label, int hours, int rate) {
+    return '$label (${hours}h × ₹$rate)';
+  }
+
+  @override
+  String bkWindowDayRate(String label) {
+    return '$label (day rate)';
+  }
+
+  @override
+  String get bkCouldNotLoadGround =>
+      'Couldn\'t load this ground. Check your connection and try again.';
+
+  @override
+  String get bkTabOverview => 'Overview';
+
+  @override
+  String get bkTabCalendar => 'Calendar';
+
+  @override
+  String get bkTabReviews => 'Reviews';
+
+  @override
+  String bkReviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '($count reviews)',
+      one: '(1 review)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bkRatingsNoText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ratings recorded without written reviews.',
+      one: '1 rating recorded without a written review.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkReviewsAfterBooking =>
+      'Reviews appear here after a booking is completed.';
+
+  @override
+  String get bkCopyAddress => 'Copy address';
+
+  @override
+  String get bkAddressCopied => 'Address copied. Paste it into your maps app.';
+
+  @override
+  String get bkGroundDetailsCopied =>
+      'Ground details copied. Paste them into any chat to share.';
+
+  @override
+  String get bkPayCashReceived => 'Cash received';
+
+  @override
+  String get bkPayCashDue => 'Cash due at the venue';
+
+  @override
+  String get bkPayNotNeeded => 'Nothing to pay';
+
+  @override
+  String get homeGreetingMorning => 'Good morning';
+
+  @override
+  String get homeGreetingAfternoon => 'Good afternoon';
+
+  @override
+  String get homeGreetingEvening => 'Good evening';
+
+  @override
+  String get homeHeroEyebrow => 'The local game, elevated';
+
+  @override
+  String get homeCreateMatch => 'Create match';
+
+  @override
+  String get myCricketTabTeams => 'Teams';
+
+  @override
+  String get myCricketTabCareer => 'Career';
+
+  @override
+  String get careerYourCareer => 'Your career';
+
+  @override
+  String get careerAppearances => 'Career appearances';
+
+  @override
+  String get careerEmptyBody =>
+      'Your career card updates by itself after a completed match that has you in the scorecard.';
+
+  @override
+  String get careerNoRecent => 'No recent match details yet.';
+
+  @override
+  String careerRecentLine(int runs, int wickets, String result) {
+    String _temp0 = intl.Intl.pluralLogic(
+      runs,
+      locale: localeName,
+      other: '$runs runs',
+      one: '1 run',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      wickets,
+      locale: localeName,
+      other: '$wickets wickets',
+      one: '1 wicket',
+    );
+    return '$_temp0 · $_temp1 · $result';
+  }
+
+  @override
+  String get careerMatchFallback => 'Match';
+
+  @override
+  String careerVsTeam(String team) {
+    return 'vs $team';
+  }
+
+  @override
+  String get careerResultWon => 'Won';
+
+  @override
+  String get careerResultLost => 'Lost';
+
+  @override
+  String get careerResultTied => 'Tied';
+
+  @override
+  String get careerResultPlayed => 'Played';
+
+  @override
+  String get styleRightHandBat => 'Right-hand bat';
+
+  @override
+  String get styleLeftHandBat => 'Left-hand bat';
+
+  @override
+  String get styleBowlNone => 'I don’t bowl';
+
+  @override
+  String get styleRightArmFast => 'Right-arm fast';
+
+  @override
+  String get styleRightArmMedium => 'Right-arm medium';
+
+  @override
+  String get styleRightArmOffSpin => 'Right-arm off-spin';
+
+  @override
+  String get styleLeftArmFast => 'Left-arm fast';
+
+  @override
+  String get styleLeftArmMedium => 'Left-arm medium';
+
+  @override
+  String get styleLeftArmOrthodox => 'Left-arm orthodox';
+
+  @override
+  String get styleLeftArmChinaman => 'Left-arm wrist-spin';
+
+  @override
+  String get profileSaving => 'Saving profile…';
+
+  @override
+  String get profileStartPlaying => 'Start playing';
+
+  @override
+  String get squadErrEmptyName => 'Type a player name first.';
+
+  @override
+  String squadErrDuplicate(String name) {
+    return '$name is already in this squad.';
+  }
+
+  @override
+  String squadRemoved(String name) {
+    return '$name removed from the squad.';
+  }
+
+  @override
+  String get teamCreating => 'Creating team…';
+
+  @override
+  String get reviewThisGround => 'this ground';
+
+  @override
+  String get reviewThisUmpire => 'this umpire';
+
+  @override
+  String get reviewTapStar => 'Tap a star';
+
+  @override
+  String get reviewPosting => 'Posting…';
+
+  @override
+  String get reviewPost => 'Post review';
+
+  @override
+  String get reviewPoor => 'Poor';
+
+  @override
+  String get reviewBelowAverage => 'Below average';
+
+  @override
+  String get reviewDecent => 'Decent';
+
+  @override
+  String get reviewGood => 'Good';
+
+  @override
+  String get reviewExcellent => 'Excellent';
+
+  @override
+  String get glSortRating => 'Rating';
+
+  @override
+  String get glSortPrice => 'Price';
+
+  @override
+  String get glSortDistance => 'Distance';
+
+  @override
+  String glMaxPriceChip(int price) {
+    return '≤ ₹$price/hr';
+  }
+
+  @override
+  String glFromRate(int rate) {
+    return 'From ₹$rate/hr';
+  }
+
+  @override
+  String get glFilterMaxPrice => 'Max price (₹/hour)';
+
+  @override
+  String get pitchTurf => 'Turf';
+
+  @override
+  String get pitchMatting => 'Matting';
+
+  @override
+  String get pitchConcrete => 'Concrete';
+
+  @override
+  String get amenityFloodlights => 'Floodlights';
+
+  @override
+  String get amenityPavilion => 'Pavilion';
+
+  @override
+  String get amenityParking => 'Parking';
+
+  @override
+  String get amenityChangeRoom => 'Change room';
+
+  @override
+  String get amenityCafeteria => 'Cafeteria';
+
+  @override
+  String get amenityDrinkingWater => 'Drinking water';
+
+  @override
+  String get tossStarting => 'Starting innings…';
+
+  @override
+  String get tossStartScoring => 'Start scoring';
+
+  @override
+  String get scNotOut => 'not out';
+
+  @override
+  String get scOut => 'out';
+
+  @override
+  String get scBatterHeading => 'BATTER';
+
+  @override
+  String get scBowlerHeading => 'BOWLER';
+
+  @override
+  String get scEconHeading => 'ECON';
+
+  @override
+  String get trnFilterAll => 'All';
+
+  @override
+  String get trnFilterLive => 'Live';
+
+  @override
+  String get trnFilterUpcoming => 'Upcoming';
+
+  @override
+  String get trnFilterCompleted => 'Completed';
+
+  @override
+  String get trnEmptyTitle => 'Start a local tournament';
+
+  @override
+  String get trnEmptyFilteredTitle => 'No tournaments in this filter';
+
+  @override
+  String get trnEmptyBody =>
+      'Create your competition, add teams and let CricketHub build the schedule.';
+
+  @override
+  String get trnEmptyFilteredBody =>
+      'Try another filter, or create a new competition.';
+
+  @override
+  String get trnDateTbc => 'Date to be confirmed';
+
+  @override
+  String get trnStatusDone => 'DONE';
+
+  @override
+  String get trnStatusOpen => 'OPEN';
+
+  @override
+  String get trnStatusSetup => 'SETUP';
+
+  @override
+  String get trnPickStart => 'Tournament start date';
+
+  @override
+  String get trnPickEnd => 'Tournament end date';
+
+  @override
+  String get trnErrName => 'Enter a tournament name.';
+
+  @override
+  String get trnErrLocation => 'Add a location.';
+
+  @override
+  String get trnAddEndDate => 'Add an end date';
+
+  @override
+  String get trnRoundRobinHelp =>
+      'Every team plays every other team once. Points and NRR decide the table.';
+
+  @override
+  String get trnKnockoutHelp =>
+      'Lose once and you are out. If the team count is not 4, 8, 16… the top seeds get a bye.';
+
+  @override
+  String get trnCreating => 'Creating…';
+
+  @override
+  String get trnPointsRange => '0–20 only';
+
+  @override
+  String get trnFixErrors => 'Please fix the fields marked in red.';
+
+  @override
+  String get trnFallbackName => 'Tournament';
+
+  @override
+  String get trnTabFixtures => 'Fixtures';
+
+  @override
+  String get trnTabPoints => 'Points';
+
+  @override
+  String get trnTabLeaders => 'Leaders';
+
+  @override
+  String get trnAddTeams => 'Add teams';
+
+  @override
+  String get trnEditTeams => 'Edit';
+
+  @override
+  String get trnBuilding => 'Building schedule…';
+
+  @override
+  String get trnGenerateFixtures => 'Generate fixtures';
+
+  @override
+  String get trnRoundRobinRules =>
+      'The table is worked out on the server from completed scorecards. Net Run Rate uses total runs and legal balls; an all-out innings counts as the full overs.';
+
+  @override
+  String get trnKnockoutRules =>
+      'Winners move on automatically. If a knockout match is tied, the organizer picks who goes through.';
+
+  @override
+  String trnGenerateKnockoutBody(int count) {
+    return 'CricketHub will build a knockout bracket for $count teams, with byes where needed. It cannot be edited afterwards.';
+  }
+
+  @override
+  String trnGenerateRoundRobinBody(int count) {
+    return 'CricketHub will create a round-robin schedule for $count teams. It cannot be edited afterwards.';
+  }
+
+  @override
+  String get trnTbd => 'TBD';
+
+  @override
+  String get trnTeamA => 'Team A';
+
+  @override
+  String get trnTeamB => 'Team B';
+
+  @override
+  String trnFixtureLive(String score, String overs) {
+    return '$score · $overs overs · LIVE';
+  }
+
+  @override
+  String get trnStartMatch => 'Start match';
+
+  @override
+  String get trnLiveScore => 'Live score';
+
+  @override
+  String get trnDetails => 'Details';
+
+  @override
+  String get trnDatesTba => 'Dates TBA';
+
+  @override
+  String get umpYearsUmpiring => 'Years umpiring';
+
+  @override
+  String get umpMatchesOfficiated => 'Matches officiated';
+
+  @override
+  String get umpBookThis => 'Book this umpire';
+
+  @override
+  String get umpNotAvailable => 'Not available for booking';
+
+  @override
+  String get umpPerHour => 'per hour';
+
+  @override
+  String get umpPerDay => 'per day';
+
+  @override
+  String get umpLoadError => 'Could not load umpires';
+
+  @override
+  String umpEmptyCity(String city) {
+    return 'No umpires in $city yet';
+  }
+
+  @override
+  String get umpEmptyBody =>
+      'Verified umpires appear here once they finish onboarding.';
+
+  @override
+  String get dayToday => 'Today';
+
+  @override
+  String get dayTomorrow => 'Tomorrow';
+
+  @override
+  String get commonSaving => 'Saving…';
+
+  @override
+  String get commonSaveChanges => 'Save changes';
+
+  @override
+  String get commonWorking => 'Working…';
+
+  @override
+  String get commonNext => 'Next';
+
+  @override
+  String get commonCouldNotLoad => 'Could not load';
+
+  @override
+  String get extraBye => 'Bye';
+
+  @override
+  String get extraLegBye => 'Leg bye';
+
+  @override
+  String get lstStatusDraft => 'Draft';
+
+  @override
+  String get lstStatusPending => 'Under review';
+
+  @override
+  String get lstStatusActive => 'Live';
+
+  @override
+  String get lstStatusPaused => 'Paused';
+
+  @override
+  String get lstStatusBanned => 'Blocked';
+
+  @override
+  String get umpAvailable => 'Available';
+
+  @override
+  String get umpUnavailable => 'Unavailable';
+
+  @override
+  String get umpAwaitingCash => 'AWAITING CASH';
+
+  @override
+  String get umpConfirmedSection => 'CONFIRMED';
+
+  @override
+  String get umpMatchesLabel => 'matches';
+
+  @override
+  String get frmNameRequired => 'Name is required.';
+
+  @override
+  String get frmUnder60 => 'Keep it under 60 characters.';
+
+  @override
+  String get frmUnder80 => 'Keep it under 80 characters.';
+
+  @override
+  String get frmUnder200 => 'Keep it under 200 characters.';
+
+  @override
+  String get frmWholeNumber => 'Enter a whole number.';
+
+  @override
+  String get frmYearsRange => 'Between 0 and 60 years.';
+
+  @override
+  String get frmHourlyPositive => 'Hourly rate must be more than 0.';
+
+  @override
+  String get frmTooHigh => 'That looks too high.';
+
+  @override
+  String get frmNotNegative => 'Cannot be negative.';
+
+  @override
+  String get frmGroundNameRequired => 'Ground name is required.';
+
+  @override
+  String get frmMin3 => 'At least 3 characters.';
+
+  @override
+  String get frmAddressRequired => 'Address is required.';
+
+  @override
+  String get frmWholeRupees => 'Enter a whole number of rupees.';
+
+  @override
+  String get frmMoreThanZero => 'Must be more than 0.';
+
+  @override
+  String get frmCloseAfterOpen => 'Closing time must be after opening.';
+
+  @override
+  String frmRoomForSlot(int minutes) {
+    return 'Leave room for at least one $minutes-minute slot.';
+  }
+
+  @override
+  String frmPhotoTooBig(String mb) {
+    return 'Photo is ${mb}MB — the limit is 5MB.';
+  }
+
+  @override
+  String get frmOnlyImages => 'Only images can be uploaded.';
+
+  @override
+  String get owDateReopened => 'Date re-opened.';
+
+  @override
+  String get owDateBlocked => 'Date blocked.';
+
+  @override
+  String get owBlockedByOwner => 'Blocked by owner';
+
+  @override
+  String get owBlocked => 'Blocked';
+
+  @override
+  String get owOpenNoBookings => 'Open · no bookings yet';
+
+  @override
+  String owOpenBooked(int count) {
+    return 'Open · $count booked';
+  }
+
+  @override
+  String get owErrHours =>
+      'Closing time must be after opening, with room for one slot.';
+
+  @override
+  String get owErrRates => 'Hourly rates must be greater than zero.';
+
+  @override
+  String get owSubmittedNoPhotos =>
+      'Ground submitted, but the photos could not be uploaded. Add them from Edit ground.';
+
+  @override
+  String get owSubmitted =>
+      'Ground submitted — an admin will verify it shortly.';
+
+  @override
+  String get owCouldNotSave =>
+      'Could not save. Check your connection and try again.';
+
+  @override
+  String get owSubmitForVerification => 'Submit for verification';
+
+  @override
+  String owMaxPhotos(int count) {
+    return 'You can add up to $count photos.';
+  }
+
+  @override
+  String get owGalleryError => 'Could not open the gallery.';
+
+  @override
+  String get owStepBasics => 'Basics';
+
+  @override
+  String get owCityRequired => 'City is required';
+
+  @override
+  String get owFullAddress => 'Enter the full address';
+
+  @override
+  String get owStepPricing => 'Pricing & hours';
+
+  @override
+  String get owStepPitch => 'Pitch & amenities';
+
+  @override
+  String get owStepReview => 'Review & submit';
+
+  @override
+  String get owName => 'Name';
+
+  @override
+  String get owWeekday => 'Weekday';
+
+  @override
+  String get owWeekend => 'Weekend';
+
+  @override
+  String get owHours => 'Hours';
+
+  @override
+  String get owPitch => 'Pitch';
+
+  @override
+  String get owNone => 'None';
+
+  @override
+  String get owNoPayouts => 'No payouts yet';
+
+  @override
+  String get owNoPayoutsBody =>
+      'Your weekly settlement appears here every Monday once you have confirmed bookings.';
+
+  @override
+  String get owPaid => 'PAID';
+
+  @override
+  String get owPending => 'PENDING';
+
+  @override
+  String get owBookings => 'Bookings';
+
+  @override
+  String get owGross => 'Gross';
+
+  @override
+  String get owFee => 'Fee';
+
+  @override
+  String get owNet => 'Net';
+
+  @override
+  String get owSavedNoCover =>
+      'Saved, but the new cover photo could not be uploaded.';
+
+  @override
+  String get owGroundUpdated => 'Ground updated.';
+
+  @override
+  String get owCoverPhoto => 'COVER PHOTO';
+
+  @override
+  String get owChangeCover => 'Change cover';
+
+  @override
+  String get owNewCoverPicked => 'New cover picked';
+
+  @override
+  String get owPricing => 'PRICING';
+
+  @override
+  String get owOpeningHours => 'OPENING HOURS';
+
+  @override
+  String get owQrHelp =>
+      'The booking is confirmed only if the code is valid and belongs to one of your grounds.';
+
+  @override
+  String get admTabGrounds => 'Grounds';
+
+  @override
+  String get admGroundsEmptyBody =>
+      'New submissions from ground owners will appear here.';
+
+  @override
+  String get admUmpiresEmptyBody =>
+      'New umpire profiles will appear here for verification.';
+
+  @override
+  String admGroundLive(String name) {
+    return '$name is live.';
+  }
+
+  @override
+  String admGroundSentBack(String name) {
+    return '$name sent back to the owner.';
+  }
+
+  @override
+  String admUmpireLive(String name) {
+    return '$name can take bookings now.';
+  }
+
+  @override
+  String admUmpireSentBack(String name) {
+    return '$name sent back for edits.';
+  }
+
+  @override
+  String get admApprovePublish => 'Approve & publish';
+
+  @override
+  String get admApproveUmpire => 'Approve umpire';
+
+  @override
+  String admWeekendRate(int rate) {
+    return '₹$rate/hr weekend';
+  }
+
+  @override
+  String get frmFileEmpty => 'That file is empty.';
+
+  @override
+  String get authErrInvalidPhone =>
+      'That mobile number is not valid. Check it and try again.';
+
+  @override
+  String get authErrTooMany =>
+      'Too many attempts. Please wait a few minutes and try again.';
+
+  @override
+  String get authErrNetwork =>
+      'No internet connection. Check your network and try again.';
+
+  @override
+  String get scoringBowlerNameHint => 'Bowler name';
 }

@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -172,12 +169,6 @@ abstract class AppLocalizations {
   /// **'Career stats'**
   String get menuCareerStats;
 
-  /// No description provided for @menuComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'COMING SOON'**
-  String get menuComingSoon;
-
   /// No description provided for @menuRuns.
   ///
   /// In en, this message translates to:
@@ -199,7 +190,7 @@ abstract class AppLocalizations {
   /// No description provided for @menuCareerBody.
   ///
   /// In en, this message translates to:
-  /// **'Your match history and leaderboards will live here.'**
+  /// **'Updated automatically after every completed match.'**
   String get menuCareerBody;
 
   /// No description provided for @menuExplore.
@@ -259,7 +250,7 @@ abstract class AppLocalizations {
   /// No description provided for @menuForOwners.
   ///
   /// In en, this message translates to:
-  /// **'For owners'**
+  /// **'For ground owners & umpires'**
   String get menuForOwners;
 
   /// No description provided for @menuOwnerPanel.
@@ -271,7 +262,7 @@ abstract class AppLocalizations {
   /// No description provided for @menuOwnerPanelSub.
   ///
   /// In en, this message translates to:
-  /// **'List grounds, manage days, see payouts'**
+  /// **'Own a ground? List it and manage bookings'**
   String get menuOwnerPanelSub;
 
   /// No description provided for @menuUmpireDashboard.
@@ -283,7 +274,7 @@ abstract class AppLocalizations {
   /// No description provided for @menuUmpireDashboardSub.
   ///
   /// In en, this message translates to:
-  /// **'Your listing, rates and availability'**
+  /// **'Are you an umpire? Set up your listing and rates'**
   String get menuUmpireDashboardSub;
 
   /// No description provided for @menuLanguage.
@@ -409,19 +400,19 @@ abstract class AppLocalizations {
   /// No description provided for @intlDemoBanner.
   ///
   /// In en, this message translates to:
-  /// **'Demo data — add a CricAPI key for live scores.'**
+  /// **'Demo data — these are sample matches, not live scores.'**
   String get intlDemoBanner;
 
   /// No description provided for @intlNoKeyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Live scores need a CricAPI key'**
+  /// **'International scores are coming soon'**
   String get intlNoKeyTitle;
 
   /// No description provided for @intlNoKeyBody.
   ///
   /// In en, this message translates to:
-  /// **'Start the app with --dart-define=CRICAPI_KEY=your_key to pull real international matches, or preview the screen with demo data.'**
+  /// **'Live international scores are not switched on in this version yet. Until then you can look around with demo matches.'**
   String get intlNoKeyBody;
 
   /// No description provided for @intlLoadDemo.
@@ -1027,7 +1018,7 @@ abstract class AppLocalizations {
   /// No description provided for @oversCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} overs'**
+  /// **'{count, plural, =1{1 over} other{{count} overs}}'**
   String oversCount(int count);
 
   /// No description provided for @homeHeroTitle.
@@ -1161,12 +1152,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select a team'**
   String get select_a_team;
-
-  /// No description provided for @add_to_calendar.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to calendar'**
-  String get add_to_calendar;
 
   /// No description provided for @address.
   ///
@@ -1305,12 +1290,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking cancelled.'**
   String get booking_cancelled;
-
-  /// No description provided for @booking_confirmed_2.
-  ///
-  /// In en, this message translates to:
-  /// **'Booking confirmed'**
-  String get booking_confirmed_2;
 
   /// No description provided for @booking_details.
   ///
@@ -1564,12 +1543,6 @@ abstract class AppLocalizations {
   /// **'Decline this request?'**
   String get decline_this_request;
 
-  /// No description provided for @directions.
-  ///
-  /// In en, this message translates to:
-  /// **'Directions'**
-  String get directions;
-
   /// No description provided for @distance_city_centre.
   ///
   /// In en, this message translates to:
@@ -1708,16 +1681,10 @@ abstract class AppLocalizations {
   /// **'Generate fixture schedule?'**
   String get generate_fixture_schedule;
 
-  /// No description provided for @get_directions.
-  ///
-  /// In en, this message translates to:
-  /// **'Get directions'**
-  String get get_directions;
-
   /// No description provided for @give_your_side_a_name_and.
   ///
   /// In en, this message translates to:
-  /// **'Give your side a name and a home city. You can add players next.'**
+  /// **'Give your side a name and a home city. Add players afterwards from My Cricket → Teams.'**
   String get give_your_side_a_name_and;
 
   /// No description provided for @got_it.
@@ -2097,12 +2064,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes'**
   String get notes;
-
-  /// No description provided for @ok.
-  ///
-  /// In en, this message translates to:
-  /// **'OK'**
-  String get ok;
 
   /// No description provided for @orange_cap.
   ///
@@ -2866,12 +2827,6 @@ abstract class AppLocalizations {
   /// **'Could not close the booking: {error}'**
   String errCouldNotCloseBooking(String error);
 
-  /// No description provided for @errCouldNotCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not cancel: {error}'**
-  String errCouldNotCancel(String error);
-
   /// No description provided for @errCouldNotPostReview.
   ///
   /// In en, this message translates to:
@@ -2971,7 +2926,7 @@ abstract class AppLocalizations {
   /// No description provided for @cancellationPolicyConsent.
   ///
   /// In en, this message translates to:
-  /// **'By tapping \"Pay & Book\", you agree to the cancellation policy (full refund up to 24h before, 50% up to 12h before, no refund thereafter).'**
+  /// **'By confirming this booking you agree to the cancellation policy: full refund up to 24 hours before the slot, 50% up to 12 hours before, no refund after that. Refunds apply only to money paid online.'**
   String get cancellationPolicyConsent;
 
   /// No description provided for @ownerCashConfirmHelp.
@@ -3079,13 +3034,13 @@ abstract class AppLocalizations {
   /// No description provided for @teamsSavedCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} teams saved.'**
+  /// **'{count, plural, =1{1 team saved.} other{{count} teams saved.}}'**
   String teamsSavedCount(int count);
 
   /// No description provided for @scheduleReadyCount.
   ///
   /// In en, this message translates to:
-  /// **'Schedule ready · {count} fixtures created.'**
+  /// **'Schedule ready · {count, plural, =1{1 fixture} other{{count} fixtures}} created.'**
   String scheduleReadyCount(int count);
 
   /// No description provided for @locationAndDate.
@@ -3097,7 +3052,7 @@ abstract class AppLocalizations {
   /// No description provided for @cityAndPlayers.
   ///
   /// In en, this message translates to:
-  /// **'{city} · {count} players'**
+  /// **'{city} · {count, plural, =0{no players} =1{1 player} other{{count} players}}'**
   String cityAndPlayers(String city, int count);
 
   /// No description provided for @cityAndRate.
@@ -3205,7 +3160,7 @@ abstract class AppLocalizations {
   /// No description provided for @umpireExpMatches.
   ///
   /// In en, this message translates to:
-  /// **'{years} yrs · {matches} matches'**
+  /// **'{years, plural, =1{1 yr} other{{years} yrs}} · {matches, plural, =1{1 match} other{{matches} matches}}'**
   String umpireExpMatches(int years, int matches);
 
   /// No description provided for @umpireListLine.
@@ -3223,7 +3178,7 @@ abstract class AppLocalizations {
   /// No description provided for @countMatches.
   ///
   /// In en, this message translates to:
-  /// **'{count} matches'**
+  /// **'{count, plural, =1{1 match} other{{count} matches}}'**
   String countMatches(int count);
 
   /// No description provided for @hourlyRate.
@@ -3339,6 +3294,2340 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add players and start a squad'**
   String get quickCreateTeamSub;
+
+  /// No description provided for @backToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get backToHome;
+
+  /// No description provided for @scoringLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave scoring?'**
+  String get scoringLeaveTitle;
+
+  /// No description provided for @scoringLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every ball so far is saved on this phone. Pause to come back and continue later, or abandon the match if it will not be finished.'**
+  String get scoringLeaveBody;
+
+  /// No description provided for @scoringAbandon.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon match'**
+  String get scoringAbandon;
+
+  /// No description provided for @scoringPauseLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause & leave'**
+  String get scoringPauseLeave;
+
+  /// No description provided for @scoringKeepScoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep scoring'**
+  String get scoringKeepScoring;
+
+  /// No description provided for @scoringAbandonConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon this match?'**
+  String get scoringAbandonConfirmTitle;
+
+  /// No description provided for @scoringAbandonConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The match will be closed with no result. This cannot be undone.'**
+  String get scoringAbandonConfirmBody;
+
+  /// No description provided for @matchAbandonedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Match abandoned.'**
+  String get matchAbandonedSnack;
+
+  /// No description provided for @errCouldNotAbandon.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not abandon the match: {error}'**
+  String errCouldNotAbandon(String error);
+
+  /// No description provided for @scoringEnterBatterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the batter\'s name'**
+  String get scoringEnterBatterName;
+
+  /// No description provided for @scoringBatterDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" is already batting or already out'**
+  String scoringBatterDuplicate(String name);
+
+  /// No description provided for @scoringBowlerConsecutive.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} bowled the last over. Pick a different bowler.'**
+  String scoringBowlerConsecutive(String name);
+
+  /// No description provided for @scoringEnterBowlerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the bowler\'s name'**
+  String get scoringEnterBowlerName;
+
+  /// No description provided for @scoringOpenersSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The two openers must be different players'**
+  String get scoringOpenersSame;
+
+  /// No description provided for @scoringFirstInningsComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'First innings complete'**
+  String get scoringFirstInningsComplete;
+
+  /// No description provided for @scoringMatchComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Match complete'**
+  String get scoringMatchComplete;
+
+  /// No description provided for @scoringInningsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{team}: {runs}/{wickets} in {overs} overs.'**
+  String scoringInningsLine(String team, int runs, int wickets, String overs);
+
+  /// No description provided for @scoringSetTargetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the second innings. Target: {target}.'**
+  String scoringSetTargetBody(int target);
+
+  /// No description provided for @scoringPublishResultBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the final scorecard and publish the result.'**
+  String get scoringPublishResultBody;
+
+  /// No description provided for @scoringStartSecondInnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Start second innings'**
+  String get scoringStartSecondInnings;
+
+  /// No description provided for @scoringSaveFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & finish'**
+  String get scoringSaveFinish;
+
+  /// No description provided for @scoringWideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wide - extra runs taken?'**
+  String get scoringWideTitle;
+
+  /// No description provided for @scoringNoBallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No-ball - runs off the bat?'**
+  String get scoringNoBallTitle;
+
+  /// No description provided for @scoringByeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Byes - how many runs?'**
+  String get scoringByeTitle;
+
+  /// No description provided for @scoringLegByeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leg byes - how many runs?'**
+  String get scoringLegByeTitle;
+
+  /// No description provided for @wicketBowled.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowled'**
+  String get wicketBowled;
+
+  /// No description provided for @wicketCaught.
+  ///
+  /// In en, this message translates to:
+  /// **'Caught'**
+  String get wicketCaught;
+
+  /// No description provided for @wicketLbw.
+  ///
+  /// In en, this message translates to:
+  /// **'LBW'**
+  String get wicketLbw;
+
+  /// No description provided for @wicketRunOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Run out'**
+  String get wicketRunOut;
+
+  /// No description provided for @wicketStumped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stumped'**
+  String get wicketStumped;
+
+  /// No description provided for @wicketHitWicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit wicket'**
+  String get wicketHitWicket;
+
+  /// No description provided for @scoringWhoIsOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is run out?'**
+  String get scoringWhoIsOut;
+
+  /// No description provided for @scoringStrikerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Striker'**
+  String get scoringStrikerLabel;
+
+  /// No description provided for @scoringNonStrikerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-striker'**
+  String get scoringNonStrikerLabel;
+
+  /// No description provided for @scoringOversCrr.
+  ///
+  /// In en, this message translates to:
+  /// **'{overs} overs  ·  CRR {crr}'**
+  String scoringOversCrr(String overs, String crr);
+
+  /// No description provided for @scoringBowlerFigures.
+  ///
+  /// In en, this message translates to:
+  /// **'{overs} ov  ·  {runs, plural, =1{1 run} other{{runs} runs}}  ·  {wickets, plural, =1{1 wkt} other{{wickets} wkts}}'**
+  String scoringBowlerFigures(String overs, int runs, int wickets);
+
+  /// No description provided for @tabSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get tabSummary;
+
+  /// No description provided for @tabScorecard.
+  ///
+  /// In en, this message translates to:
+  /// **'Scorecard'**
+  String get tabScorecard;
+
+  /// No description provided for @tabCommentary.
+  ///
+  /// In en, this message translates to:
+  /// **'Commentary'**
+  String get tabCommentary;
+
+  /// No description provided for @badgeLive.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE'**
+  String get badgeLive;
+
+  /// No description provided for @badgeFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'FINAL'**
+  String get badgeFinal;
+
+  /// No description provided for @badgeAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'ABANDONED'**
+  String get badgeAbandoned;
+
+  /// No description provided for @badgeUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'UPCOMING'**
+  String get badgeUpcoming;
+
+  /// No description provided for @matchAlertsOffTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off match alerts'**
+  String get matchAlertsOffTooltip;
+
+  /// No description provided for @matchAlertsOnTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow match alerts'**
+  String get matchAlertsOnTooltip;
+
+  /// No description provided for @matchAlertsOffSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Match alerts turned off.'**
+  String get matchAlertsOffSnack;
+
+  /// No description provided for @matchAlertsOnSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll be notified when this match starts or a wicket falls.'**
+  String get matchAlertsOnSnack;
+
+  /// No description provided for @updatingLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating live'**
+  String get updatingLive;
+
+  /// No description provided for @followForAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow for match alerts'**
+  String get followForAlerts;
+
+  /// No description provided for @oversMatchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}-over match'**
+  String oversMatchLabel(int count);
+
+  /// No description provided for @oversOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{overs} / {total} ov'**
+  String oversOfTotal(String overs, int total);
+
+  /// No description provided for @oversLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{overs} overs'**
+  String oversLong(String overs);
+
+  /// No description provided for @resultAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'Match abandoned - no result'**
+  String get resultAbandoned;
+
+  /// No description provided for @noBattingFigures.
+  ///
+  /// In en, this message translates to:
+  /// **'No batting figures'**
+  String get noBattingFigures;
+
+  /// No description provided for @scorerBarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the scorer of this match'**
+  String get scorerBarTitle;
+
+  /// No description provided for @scorerBarResumeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The scorecard is saved on this phone. Continue from the last ball.'**
+  String get scorerBarResumeBody;
+
+  /// No description provided for @scorerBarNoSnapshotBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved scorecard is not on this phone. Continue on the phone that was used for scoring, or abandon the match so it stops showing as live.'**
+  String get scorerBarNoSnapshotBody;
+
+  /// No description provided for @scoringResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume scoring'**
+  String get scoringResume;
+
+  /// No description provided for @teamFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get teamFallback;
+
+  /// No description provided for @batterFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Batter'**
+  String get batterFallback;
+
+  /// No description provided for @bowlerFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowler'**
+  String get bowlerFallback;
+
+  /// No description provided for @authErrProfileLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your profile. Please try again.'**
+  String get authErrProfileLoad;
+
+  /// No description provided for @authErrSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore your sign-in session.'**
+  String get authErrSession;
+
+  /// No description provided for @authErrOtpSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the code. Please try again.'**
+  String get authErrOtpSend;
+
+  /// No description provided for @authErrOtpWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong or expired code. Please try again.'**
+  String get authErrOtpWrong;
+
+  /// No description provided for @authErrGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in failed. Check your connection and try again.'**
+  String get authErrGoogle;
+
+  /// No description provided for @authErrProfileSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your profile. Please try again.'**
+  String get authErrProfileSave;
+
+  /// No description provided for @loginSendingCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending code…'**
+  String get loginSendingCode;
+
+  /// No description provided for @loginContinuePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with phone'**
+  String get loginContinuePhone;
+
+  /// No description provided for @otpVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying…'**
+  String get otpVerifying;
+
+  /// No description provided for @otpVerifyContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify and continue'**
+  String get otpVerifyContinue;
+
+  /// No description provided for @otpResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get otpResend;
+
+  /// No description provided for @otpResendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {seconds}s'**
+  String otpResendIn(int seconds);
+
+  /// No description provided for @otpResent.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code has been sent.'**
+  String get otpResent;
+
+  /// No description provided for @routeFallbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This page can\'t be opened on its own'**
+  String get routeFallbackTitle;
+
+  /// No description provided for @routeFallbackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It was probably refreshed. Go back to home and open it again from there.'**
+  String get routeFallbackBody;
+
+  /// No description provided for @bkSlotTimeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Time over'**
+  String get bkSlotTimeOver;
+
+  /// No description provided for @bkSlotAlreadyBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Already booked'**
+  String get bkSlotAlreadyBooked;
+
+  /// No description provided for @bkRatePerHour.
+  ///
+  /// In en, this message translates to:
+  /// **'₹{rate} / hour'**
+  String bkRatePerHour(int rate);
+
+  /// No description provided for @bkGroundBlockedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'The ground owner has blocked this date.'**
+  String get bkGroundBlockedDate;
+
+  /// No description provided for @bkGroundNoHours.
+  ///
+  /// In en, this message translates to:
+  /// **'This ground has no opening hours set up yet.'**
+  String get bkGroundNoHours;
+
+  /// No description provided for @bkSlotsMustBeAdjacent.
+  ///
+  /// In en, this message translates to:
+  /// **'Slots must be back-to-back, so your selection now starts from this slot.'**
+  String get bkSlotsMustBeAdjacent;
+
+  /// No description provided for @bkOrderSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Order summary'**
+  String get bkOrderSummary;
+
+  /// No description provided for @bkPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get bkPaymentMethod;
+
+  /// No description provided for @bkPayOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online (UPI / Card / NetBanking)'**
+  String get bkPayOnline;
+
+  /// No description provided for @bkPayOnlineSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Razorpay secure checkout'**
+  String get bkPayOnlineSub;
+
+  /// No description provided for @bkPayCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on ground'**
+  String get bkPayCash;
+
+  /// No description provided for @bkPayCashSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay at the venue. The slot stays reserved for you until the owner confirms the cash.'**
+  String get bkPayCashSub;
+
+  /// No description provided for @bkOnlineAppOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in the Android / iOS app only'**
+  String get bkOnlineAppOnly;
+
+  /// No description provided for @bkAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get bkAddNote;
+
+  /// No description provided for @bkNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. \"Tournament semi-final, expect 25 players\"'**
+  String get bkNoteHint;
+
+  /// No description provided for @bkDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get bkDate;
+
+  /// No description provided for @bkTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get bkTime;
+
+  /// No description provided for @bkDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get bkDuration;
+
+  /// No description provided for @bkHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String bkHours(int count);
+
+  /// No description provided for @bkHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String bkHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @bkTotalToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Total to pay'**
+  String get bkTotalToPay;
+
+  /// No description provided for @bkGroundCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} × ₹{rate}/hr'**
+  String bkGroundCharges(String hours, int rate);
+
+  /// No description provided for @bkFeeIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'This price already includes the {pct}% platform fee ({fee}). Nothing extra is added.'**
+  String bkFeeIncluded(int pct, String fee);
+
+  /// No description provided for @bkConfirmCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm booking · pay cash at ground'**
+  String get bkConfirmCash;
+
+  /// No description provided for @bkPayAndBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay & book · {amount}'**
+  String bkPayAndBook(String amount);
+
+  /// No description provided for @bkSignInToBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in to book.'**
+  String get bkSignInToBook;
+
+  /// No description provided for @bkPaymentNotCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was not completed. Please try again.'**
+  String get bkPaymentNotCompleted;
+
+  /// No description provided for @bkErrSlotTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else just took that time. Please pick another slot.'**
+  String get bkErrSlotTaken;
+
+  /// No description provided for @bkErrSlotChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'This can no longer be booked as shown — the time has passed, the date is closed or the price changed. Go back and pick it again.'**
+  String get bkErrSlotChanged;
+
+  /// No description provided for @bkErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This listing is no longer available.'**
+  String get bkErrNotFound;
+
+  /// No description provided for @bkErrGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete the booking. Check your connection and try again.'**
+  String get bkErrGeneric;
+
+  /// No description provided for @bkRazorpayDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground booking at {name}'**
+  String bkRazorpayDescription(String name);
+
+  /// No description provided for @bkGround.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground'**
+  String get bkGround;
+
+  /// No description provided for @bkAmountDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount due'**
+  String get bkAmountDue;
+
+  /// No description provided for @bkTotalPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Total paid'**
+  String get bkTotalPaid;
+
+  /// No description provided for @bkPlatformFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform fee'**
+  String get bkPlatformFee;
+
+  /// No description provided for @bkOwnerPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner payout'**
+  String get bkOwnerPayout;
+
+  /// No description provided for @bkUmpirePayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Umpire payout'**
+  String get bkUmpirePayout;
+
+  /// No description provided for @bkMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get bkMethod;
+
+  /// No description provided for @bkMethodCashUmpire.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash to umpire'**
+  String get bkMethodCashUmpire;
+
+  /// No description provided for @bkMethodOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online (Razorpay)'**
+  String get bkMethodOnline;
+
+  /// No description provided for @bkPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get bkPayment;
+
+  /// No description provided for @bkOrganizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer'**
+  String get bkOrganizer;
+
+  /// No description provided for @bkNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get bkNote;
+
+  /// No description provided for @bkAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get bkAmount;
+
+  /// No description provided for @bkStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get bkStatus;
+
+  /// No description provided for @bkStatusHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for payment'**
+  String get bkStatusHeld;
+
+  /// No description provided for @bkStatusPendingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash payment pending'**
+  String get bkStatusPendingPayment;
+
+  /// No description provided for @bkStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get bkStatusCancelled;
+
+  /// No description provided for @bkStatusNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'No-show'**
+  String get bkStatusNoShow;
+
+  /// No description provided for @bkStatusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get bkStatusDeclined;
+
+  /// No description provided for @bkPayNotPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet'**
+  String get bkPayNotPaid;
+
+  /// No description provided for @bkPayPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get bkPayPaid;
+
+  /// No description provided for @bkPayFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed'**
+  String get bkPayFailed;
+
+  /// No description provided for @bkPayRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get bkPayRefunded;
+
+  /// No description provided for @bkRefundNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No refund'**
+  String get bkRefundNone;
+
+  /// No description provided for @bkRefundRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund in progress'**
+  String get bkRefundRequested;
+
+  /// No description provided for @bkRefundFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund failed — contact support'**
+  String get bkRefundFailed;
+
+  /// No description provided for @bkCancelRefundFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid {amount} online. You will get the full amount back.'**
+  String bkCancelRefundFull(String amount);
+
+  /// No description provided for @bkCancelRefundPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'The slot starts in less than 24 hours, so you will get {amount} back (50%).'**
+  String bkCancelRefundPartial(String amount);
+
+  /// No description provided for @bkCancelRefundNone.
+  ///
+  /// In en, this message translates to:
+  /// **'The slot starts in less than 12 hours, so the amount you paid will not be refunded.'**
+  String get bkCancelRefundNone;
+
+  /// No description provided for @bkCancelNothingPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been paid for this booking, so there is nothing to refund. The slot will be released.'**
+  String get bkCancelNothingPaid;
+
+  /// No description provided for @bkRateUmpire.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate this umpire'**
+  String get bkRateUmpire;
+
+  /// No description provided for @bkRateGround.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate this ground'**
+  String get bkRateGround;
+
+  /// No description provided for @bkConfirming.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming…'**
+  String get bkConfirming;
+
+  /// No description provided for @bkCashReceivedConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash received — confirm booking'**
+  String get bkCashReceivedConfirm;
+
+  /// No description provided for @bkClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing…'**
+  String get bkClosing;
+
+  /// No description provided for @bkMatchPlayedClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Match played — close booking'**
+  String get bkMatchPlayedClose;
+
+  /// No description provided for @bkCancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling…'**
+  String get bkCancelling;
+
+  /// No description provided for @bkSlotReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Slot reserved'**
+  String get bkSlotReserved;
+
+  /// No description provided for @bkSuccessCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Your slot is reserved. Pay cash at the venue.'**
+  String get bkSuccessCash;
+
+  /// No description provided for @bkSuccessQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this QR code at the venue.'**
+  String get bkSuccessQr;
+
+  /// No description provided for @bkViewBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'View booking'**
+  String get bkViewBooking;
+
+  /// No description provided for @bkCopyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy details'**
+  String get bkCopyDetails;
+
+  /// No description provided for @bkDetailsCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Details copied.'**
+  String get bkDetailsCopied;
+
+  /// No description provided for @bkTabMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked by me'**
+  String get bkTabMine;
+
+  /// No description provided for @bkTabIncoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get bkTabIncoming;
+
+  /// No description provided for @bkEmptyMineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings yet'**
+  String get bkEmptyMineTitle;
+
+  /// No description provided for @bkEmptyMineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse grounds from the menu and book your first slot.'**
+  String get bkEmptyMineBody;
+
+  /// No description provided for @bkEmptyIncomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No incoming bookings'**
+  String get bkEmptyIncomingTitle;
+
+  /// No description provided for @bkEmptyIncomingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings made on your grounds, or for you as an umpire, show up here.'**
+  String get bkEmptyIncomingBody;
+
+  /// No description provided for @bkUmpireNoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'This umpire has no rate set for this window.'**
+  String get bkUmpireNoRate;
+
+  /// No description provided for @bkPayInCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay in cash'**
+  String get bkPayInCash;
+
+  /// No description provided for @bkBookingBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking…'**
+  String get bkBookingBusy;
+
+  /// No description provided for @bkBookForCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Book for {amount} · pay cash'**
+  String bkBookForCash(String amount);
+
+  /// No description provided for @bkWindowPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Already started today'**
+  String get bkWindowPassed;
+
+  /// No description provided for @bkWindowHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({hours}h × ₹{rate})'**
+  String bkWindowHourly(String label, int hours, int rate);
+
+  /// No description provided for @bkWindowDayRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} (day rate)'**
+  String bkWindowDayRate(String label);
+
+  /// No description provided for @bkCouldNotLoadGround.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this ground. Check your connection and try again.'**
+  String get bkCouldNotLoadGround;
+
+  /// No description provided for @bkTabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get bkTabOverview;
+
+  /// No description provided for @bkTabCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get bkTabCalendar;
+
+  /// No description provided for @bkTabReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get bkTabReviews;
+
+  /// No description provided for @bkReviewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{(1 review)} other{({count} reviews)}}'**
+  String bkReviewCount(int count);
+
+  /// No description provided for @bkRatingsNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 rating recorded without a written review.} other{{count} ratings recorded without written reviews.}}'**
+  String bkRatingsNoText(int count);
+
+  /// No description provided for @bkReviewsAfterBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews appear here after a booking is completed.'**
+  String get bkReviewsAfterBooking;
+
+  /// No description provided for @bkCopyAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy address'**
+  String get bkCopyAddress;
+
+  /// No description provided for @bkAddressCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied. Paste it into your maps app.'**
+  String get bkAddressCopied;
+
+  /// No description provided for @bkGroundDetailsCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground details copied. Paste them into any chat to share.'**
+  String get bkGroundDetailsCopied;
+
+  /// No description provided for @bkPayCashReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash received'**
+  String get bkPayCashReceived;
+
+  /// No description provided for @bkPayCashDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash due at the venue'**
+  String get bkPayCashDue;
+
+  /// No description provided for @bkPayNotNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay'**
+  String get bkPayNotNeeded;
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGreetingMorning;
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeGreetingAfternoon;
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeGreetingEvening;
+
+  /// No description provided for @homeHeroEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'The local game, elevated'**
+  String get homeHeroEyebrow;
+
+  /// No description provided for @homeCreateMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Create match'**
+  String get homeCreateMatch;
+
+  /// No description provided for @myCricketTabTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Teams'**
+  String get myCricketTabTeams;
+
+  /// No description provided for @myCricketTabCareer.
+  ///
+  /// In en, this message translates to:
+  /// **'Career'**
+  String get myCricketTabCareer;
+
+  /// No description provided for @careerYourCareer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your career'**
+  String get careerYourCareer;
+
+  /// No description provided for @careerAppearances.
+  ///
+  /// In en, this message translates to:
+  /// **'Career appearances'**
+  String get careerAppearances;
+
+  /// No description provided for @careerEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your career card updates by itself after a completed match that has you in the scorecard.'**
+  String get careerEmptyBody;
+
+  /// No description provided for @careerNoRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent match details yet.'**
+  String get careerNoRecent;
+
+  /// No description provided for @careerRecentLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{runs, plural, =1{1 run} other{{runs} runs}} · {wickets, plural, =1{1 wicket} other{{wickets} wickets}} · {result}'**
+  String careerRecentLine(int runs, int wickets, String result);
+
+  /// No description provided for @careerMatchFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Match'**
+  String get careerMatchFallback;
+
+  /// No description provided for @careerVsTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'vs {team}'**
+  String careerVsTeam(String team);
+
+  /// No description provided for @careerResultWon.
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get careerResultWon;
+
+  /// No description provided for @careerResultLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get careerResultLost;
+
+  /// No description provided for @careerResultTied.
+  ///
+  /// In en, this message translates to:
+  /// **'Tied'**
+  String get careerResultTied;
+
+  /// No description provided for @careerResultPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Played'**
+  String get careerResultPlayed;
+
+  /// No description provided for @styleRightHandBat.
+  ///
+  /// In en, this message translates to:
+  /// **'Right-hand bat'**
+  String get styleRightHandBat;
+
+  /// No description provided for @styleLeftHandBat.
+  ///
+  /// In en, this message translates to:
+  /// **'Left-hand bat'**
+  String get styleLeftHandBat;
+
+  /// No description provided for @styleBowlNone.
+  ///
+  /// In en, this message translates to:
+  /// **'I don’t bowl'**
+  String get styleBowlNone;
+
+  /// No description provided for @styleRightArmFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Right-arm fast'**
+  String get styleRightArmFast;
+
+  /// No description provided for @styleRightArmMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Right-arm medium'**
+  String get styleRightArmMedium;
+
+  /// No description provided for @styleRightArmOffSpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Right-arm off-spin'**
+  String get styleRightArmOffSpin;
+
+  /// No description provided for @styleLeftArmFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Left-arm fast'**
+  String get styleLeftArmFast;
+
+  /// No description provided for @styleLeftArmMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Left-arm medium'**
+  String get styleLeftArmMedium;
+
+  /// No description provided for @styleLeftArmOrthodox.
+  ///
+  /// In en, this message translates to:
+  /// **'Left-arm orthodox'**
+  String get styleLeftArmOrthodox;
+
+  /// No description provided for @styleLeftArmChinaman.
+  ///
+  /// In en, this message translates to:
+  /// **'Left-arm wrist-spin'**
+  String get styleLeftArmChinaman;
+
+  /// No description provided for @profileSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving profile…'**
+  String get profileSaving;
+
+  /// No description provided for @profileStartPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Start playing'**
+  String get profileStartPlaying;
+
+  /// No description provided for @squadErrEmptyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a player name first.'**
+  String get squadErrEmptyName;
+
+  /// No description provided for @squadErrDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is already in this squad.'**
+  String squadErrDuplicate(String name);
+
+  /// No description provided for @squadRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed from the squad.'**
+  String squadRemoved(String name);
+
+  /// No description provided for @teamCreating.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating team…'**
+  String get teamCreating;
+
+  /// No description provided for @reviewThisGround.
+  ///
+  /// In en, this message translates to:
+  /// **'this ground'**
+  String get reviewThisGround;
+
+  /// No description provided for @reviewThisUmpire.
+  ///
+  /// In en, this message translates to:
+  /// **'this umpire'**
+  String get reviewThisUmpire;
+
+  /// No description provided for @reviewTapStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a star'**
+  String get reviewTapStar;
+
+  /// No description provided for @reviewPosting.
+  ///
+  /// In en, this message translates to:
+  /// **'Posting…'**
+  String get reviewPosting;
+
+  /// No description provided for @reviewPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post review'**
+  String get reviewPost;
+
+  /// No description provided for @reviewPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get reviewPoor;
+
+  /// No description provided for @reviewBelowAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Below average'**
+  String get reviewBelowAverage;
+
+  /// No description provided for @reviewDecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Decent'**
+  String get reviewDecent;
+
+  /// No description provided for @reviewGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get reviewGood;
+
+  /// No description provided for @reviewExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get reviewExcellent;
+
+  /// No description provided for @glSortRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get glSortRating;
+
+  /// No description provided for @glSortPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get glSortPrice;
+
+  /// No description provided for @glSortDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get glSortDistance;
+
+  /// No description provided for @glMaxPriceChip.
+  ///
+  /// In en, this message translates to:
+  /// **'≤ ₹{price}/hr'**
+  String glMaxPriceChip(int price);
+
+  /// No description provided for @glFromRate.
+  ///
+  /// In en, this message translates to:
+  /// **'From ₹{rate}/hr'**
+  String glFromRate(int rate);
+
+  /// No description provided for @glFilterMaxPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Max price (₹/hour)'**
+  String get glFilterMaxPrice;
+
+  /// No description provided for @pitchTurf.
+  ///
+  /// In en, this message translates to:
+  /// **'Turf'**
+  String get pitchTurf;
+
+  /// No description provided for @pitchMatting.
+  ///
+  /// In en, this message translates to:
+  /// **'Matting'**
+  String get pitchMatting;
+
+  /// No description provided for @pitchConcrete.
+  ///
+  /// In en, this message translates to:
+  /// **'Concrete'**
+  String get pitchConcrete;
+
+  /// No description provided for @amenityFloodlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Floodlights'**
+  String get amenityFloodlights;
+
+  /// No description provided for @amenityPavilion.
+  ///
+  /// In en, this message translates to:
+  /// **'Pavilion'**
+  String get amenityPavilion;
+
+  /// No description provided for @amenityParking.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking'**
+  String get amenityParking;
+
+  /// No description provided for @amenityChangeRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Change room'**
+  String get amenityChangeRoom;
+
+  /// No description provided for @amenityCafeteria.
+  ///
+  /// In en, this message translates to:
+  /// **'Cafeteria'**
+  String get amenityCafeteria;
+
+  /// No description provided for @amenityDrinkingWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Drinking water'**
+  String get amenityDrinkingWater;
+
+  /// No description provided for @tossStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting innings…'**
+  String get tossStarting;
+
+  /// No description provided for @tossStartScoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Start scoring'**
+  String get tossStartScoring;
+
+  /// No description provided for @scNotOut.
+  ///
+  /// In en, this message translates to:
+  /// **'not out'**
+  String get scNotOut;
+
+  /// No description provided for @scOut.
+  ///
+  /// In en, this message translates to:
+  /// **'out'**
+  String get scOut;
+
+  /// No description provided for @scBatterHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'BATTER'**
+  String get scBatterHeading;
+
+  /// No description provided for @scBowlerHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'BOWLER'**
+  String get scBowlerHeading;
+
+  /// No description provided for @scEconHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'ECON'**
+  String get scEconHeading;
+
+  /// No description provided for @trnFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get trnFilterAll;
+
+  /// No description provided for @trnFilterLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get trnFilterLive;
+
+  /// No description provided for @trnFilterUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get trnFilterUpcoming;
+
+  /// No description provided for @trnFilterCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get trnFilterCompleted;
+
+  /// No description provided for @trnEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a local tournament'**
+  String get trnEmptyTitle;
+
+  /// No description provided for @trnEmptyFilteredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tournaments in this filter'**
+  String get trnEmptyFilteredTitle;
+
+  /// No description provided for @trnEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your competition, add teams and let CricketHub build the schedule.'**
+  String get trnEmptyBody;
+
+  /// No description provided for @trnEmptyFilteredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another filter, or create a new competition.'**
+  String get trnEmptyFilteredBody;
+
+  /// No description provided for @trnDateTbc.
+  ///
+  /// In en, this message translates to:
+  /// **'Date to be confirmed'**
+  String get trnDateTbc;
+
+  /// No description provided for @trnStatusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'DONE'**
+  String get trnStatusDone;
+
+  /// No description provided for @trnStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'OPEN'**
+  String get trnStatusOpen;
+
+  /// No description provided for @trnStatusSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'SETUP'**
+  String get trnStatusSetup;
+
+  /// No description provided for @trnPickStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament start date'**
+  String get trnPickStart;
+
+  /// No description provided for @trnPickEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament end date'**
+  String get trnPickEnd;
+
+  /// No description provided for @trnErrName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a tournament name.'**
+  String get trnErrName;
+
+  /// No description provided for @trnErrLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a location.'**
+  String get trnErrLocation;
+
+  /// No description provided for @trnAddEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an end date'**
+  String get trnAddEndDate;
+
+  /// No description provided for @trnRoundRobinHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Every team plays every other team once. Points and NRR decide the table.'**
+  String get trnRoundRobinHelp;
+
+  /// No description provided for @trnKnockoutHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose once and you are out. If the team count is not 4, 8, 16… the top seeds get a bye.'**
+  String get trnKnockoutHelp;
+
+  /// No description provided for @trnCreating.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating…'**
+  String get trnCreating;
+
+  /// No description provided for @trnPointsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'0–20 only'**
+  String get trnPointsRange;
+
+  /// No description provided for @trnFixErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fix the fields marked in red.'**
+  String get trnFixErrors;
+
+  /// No description provided for @trnFallbackName.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament'**
+  String get trnFallbackName;
+
+  /// No description provided for @trnTabFixtures.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixtures'**
+  String get trnTabFixtures;
+
+  /// No description provided for @trnTabPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get trnTabPoints;
+
+  /// No description provided for @trnTabLeaders.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaders'**
+  String get trnTabLeaders;
+
+  /// No description provided for @trnAddTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Add teams'**
+  String get trnAddTeams;
+
+  /// No description provided for @trnEditTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get trnEditTeams;
+
+  /// No description provided for @trnBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building schedule…'**
+  String get trnBuilding;
+
+  /// No description provided for @trnGenerateFixtures.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate fixtures'**
+  String get trnGenerateFixtures;
+
+  /// No description provided for @trnRoundRobinRules.
+  ///
+  /// In en, this message translates to:
+  /// **'The table is worked out on the server from completed scorecards. Net Run Rate uses total runs and legal balls; an all-out innings counts as the full overs.'**
+  String get trnRoundRobinRules;
+
+  /// No description provided for @trnKnockoutRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Winners move on automatically. If a knockout match is tied, the organizer picks who goes through.'**
+  String get trnKnockoutRules;
+
+  /// No description provided for @trnGenerateKnockoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'CricketHub will build a knockout bracket for {count} teams, with byes where needed. It cannot be edited afterwards.'**
+  String trnGenerateKnockoutBody(int count);
+
+  /// No description provided for @trnGenerateRoundRobinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'CricketHub will create a round-robin schedule for {count} teams. It cannot be edited afterwards.'**
+  String trnGenerateRoundRobinBody(int count);
+
+  /// No description provided for @trnTbd.
+  ///
+  /// In en, this message translates to:
+  /// **'TBD'**
+  String get trnTbd;
+
+  /// No description provided for @trnTeamA.
+  ///
+  /// In en, this message translates to:
+  /// **'Team A'**
+  String get trnTeamA;
+
+  /// No description provided for @trnTeamB.
+  ///
+  /// In en, this message translates to:
+  /// **'Team B'**
+  String get trnTeamB;
+
+  /// No description provided for @trnFixtureLive.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} · {overs} overs · LIVE'**
+  String trnFixtureLive(String score, String overs);
+
+  /// No description provided for @trnStartMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Start match'**
+  String get trnStartMatch;
+
+  /// No description provided for @trnLiveScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Live score'**
+  String get trnLiveScore;
+
+  /// No description provided for @trnDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get trnDetails;
+
+  /// No description provided for @trnDatesTba.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates TBA'**
+  String get trnDatesTba;
+
+  /// No description provided for @umpYearsUmpiring.
+  ///
+  /// In en, this message translates to:
+  /// **'Years umpiring'**
+  String get umpYearsUmpiring;
+
+  /// No description provided for @umpMatchesOfficiated.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches officiated'**
+  String get umpMatchesOfficiated;
+
+  /// No description provided for @umpBookThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Book this umpire'**
+  String get umpBookThis;
+
+  /// No description provided for @umpNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available for booking'**
+  String get umpNotAvailable;
+
+  /// No description provided for @umpPerHour.
+  ///
+  /// In en, this message translates to:
+  /// **'per hour'**
+  String get umpPerHour;
+
+  /// No description provided for @umpPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'per day'**
+  String get umpPerDay;
+
+  /// No description provided for @umpLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load umpires'**
+  String get umpLoadError;
+
+  /// No description provided for @umpEmptyCity.
+  ///
+  /// In en, this message translates to:
+  /// **'No umpires in {city} yet'**
+  String umpEmptyCity(String city);
+
+  /// No description provided for @umpEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified umpires appear here once they finish onboarding.'**
+  String get umpEmptyBody;
+
+  /// No description provided for @dayToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dayToday;
+
+  /// No description provided for @dayTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get dayTomorrow;
+
+  /// No description provided for @commonSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get commonSaving;
+
+  /// No description provided for @commonSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get commonSaveChanges;
+
+  /// No description provided for @commonWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working…'**
+  String get commonWorking;
+
+  /// No description provided for @commonNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get commonNext;
+
+  /// No description provided for @commonCouldNotLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load'**
+  String get commonCouldNotLoad;
+
+  /// No description provided for @extraBye.
+  ///
+  /// In en, this message translates to:
+  /// **'Bye'**
+  String get extraBye;
+
+  /// No description provided for @extraLegBye.
+  ///
+  /// In en, this message translates to:
+  /// **'Leg bye'**
+  String get extraLegBye;
+
+  /// No description provided for @lstStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get lstStatusDraft;
+
+  /// No description provided for @lstStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get lstStatusPending;
+
+  /// No description provided for @lstStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get lstStatusActive;
+
+  /// No description provided for @lstStatusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get lstStatusPaused;
+
+  /// No description provided for @lstStatusBanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get lstStatusBanned;
+
+  /// No description provided for @umpAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get umpAvailable;
+
+  /// No description provided for @umpUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get umpUnavailable;
+
+  /// No description provided for @umpAwaitingCash.
+  ///
+  /// In en, this message translates to:
+  /// **'AWAITING CASH'**
+  String get umpAwaitingCash;
+
+  /// No description provided for @umpConfirmedSection.
+  ///
+  /// In en, this message translates to:
+  /// **'CONFIRMED'**
+  String get umpConfirmedSection;
+
+  /// No description provided for @umpMatchesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'matches'**
+  String get umpMatchesLabel;
+
+  /// No description provided for @frmNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required.'**
+  String get frmNameRequired;
+
+  /// No description provided for @frmUnder60.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it under 60 characters.'**
+  String get frmUnder60;
+
+  /// No description provided for @frmUnder80.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it under 80 characters.'**
+  String get frmUnder80;
+
+  /// No description provided for @frmUnder200.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it under 200 characters.'**
+  String get frmUnder200;
+
+  /// No description provided for @frmWholeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number.'**
+  String get frmWholeNumber;
+
+  /// No description provided for @frmYearsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Between 0 and 60 years.'**
+  String get frmYearsRange;
+
+  /// No description provided for @frmHourlyPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly rate must be more than 0.'**
+  String get frmHourlyPositive;
+
+  /// No description provided for @frmTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'That looks too high.'**
+  String get frmTooHigh;
+
+  /// No description provided for @frmNotNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be negative.'**
+  String get frmNotNegative;
+
+  /// No description provided for @frmGroundNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground name is required.'**
+  String get frmGroundNameRequired;
+
+  /// No description provided for @frmMin3.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 3 characters.'**
+  String get frmMin3;
+
+  /// No description provided for @frmAddressRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Address is required.'**
+  String get frmAddressRequired;
+
+  /// No description provided for @frmWholeRupees.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of rupees.'**
+  String get frmWholeRupees;
+
+  /// No description provided for @frmMoreThanZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be more than 0.'**
+  String get frmMoreThanZero;
+
+  /// No description provided for @frmCloseAfterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing time must be after opening.'**
+  String get frmCloseAfterOpen;
+
+  /// No description provided for @frmRoomForSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave room for at least one {minutes}-minute slot.'**
+  String frmRoomForSlot(int minutes);
+
+  /// No description provided for @frmPhotoTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo is {mb}MB — the limit is 5MB.'**
+  String frmPhotoTooBig(String mb);
+
+  /// No description provided for @frmOnlyImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Only images can be uploaded.'**
+  String get frmOnlyImages;
+
+  /// No description provided for @owDateReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Date re-opened.'**
+  String get owDateReopened;
+
+  /// No description provided for @owDateBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Date blocked.'**
+  String get owDateBlocked;
+
+  /// No description provided for @owBlockedByOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked by owner'**
+  String get owBlockedByOwner;
+
+  /// No description provided for @owBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get owBlocked;
+
+  /// No description provided for @owOpenNoBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open · no bookings yet'**
+  String get owOpenNoBookings;
+
+  /// No description provided for @owOpenBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Open · {count} booked'**
+  String owOpenBooked(int count);
+
+  /// No description provided for @owErrHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing time must be after opening, with room for one slot.'**
+  String get owErrHours;
+
+  /// No description provided for @owErrRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly rates must be greater than zero.'**
+  String get owErrRates;
+
+  /// No description provided for @owSubmittedNoPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground submitted, but the photos could not be uploaded. Add them from Edit ground.'**
+  String get owSubmittedNoPhotos;
+
+  /// No description provided for @owSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground submitted — an admin will verify it shortly.'**
+  String get owSubmitted;
+
+  /// No description provided for @owCouldNotSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Check your connection and try again.'**
+  String get owCouldNotSave;
+
+  /// No description provided for @owSubmitForVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for verification'**
+  String get owSubmitForVerification;
+
+  /// No description provided for @owMaxPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to {count} photos.'**
+  String owMaxPhotos(int count);
+
+  /// No description provided for @owGalleryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the gallery.'**
+  String get owGalleryError;
+
+  /// No description provided for @owStepBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Basics'**
+  String get owStepBasics;
+
+  /// No description provided for @owCityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'City is required'**
+  String get owCityRequired;
+
+  /// No description provided for @owFullAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the full address'**
+  String get owFullAddress;
+
+  /// No description provided for @owStepPricing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pricing & hours'**
+  String get owStepPricing;
+
+  /// No description provided for @owStepPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitch & amenities'**
+  String get owStepPitch;
+
+  /// No description provided for @owStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review & submit'**
+  String get owStepReview;
+
+  /// No description provided for @owName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get owName;
+
+  /// No description provided for @owWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekday'**
+  String get owWeekday;
+
+  /// No description provided for @owWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend'**
+  String get owWeekend;
+
+  /// No description provided for @owHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get owHours;
+
+  /// No description provided for @owPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitch'**
+  String get owPitch;
+
+  /// No description provided for @owNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get owNone;
+
+  /// No description provided for @owNoPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'No payouts yet'**
+  String get owNoPayouts;
+
+  /// No description provided for @owNoPayoutsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weekly settlement appears here every Monday once you have confirmed bookings.'**
+  String get owNoPayoutsBody;
+
+  /// No description provided for @owPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'PAID'**
+  String get owPaid;
+
+  /// No description provided for @owPending.
+  ///
+  /// In en, this message translates to:
+  /// **'PENDING'**
+  String get owPending;
+
+  /// No description provided for @owBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get owBookings;
+
+  /// No description provided for @owGross.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross'**
+  String get owGross;
+
+  /// No description provided for @owFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get owFee;
+
+  /// No description provided for @owNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get owNet;
+
+  /// No description provided for @owSavedNoCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, but the new cover photo could not be uploaded.'**
+  String get owSavedNoCover;
+
+  /// No description provided for @owGroundUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground updated.'**
+  String get owGroundUpdated;
+
+  /// No description provided for @owCoverPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'COVER PHOTO'**
+  String get owCoverPhoto;
+
+  /// No description provided for @owChangeCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Change cover'**
+  String get owChangeCover;
+
+  /// No description provided for @owNewCoverPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'New cover picked'**
+  String get owNewCoverPicked;
+
+  /// No description provided for @owPricing.
+  ///
+  /// In en, this message translates to:
+  /// **'PRICING'**
+  String get owPricing;
+
+  /// No description provided for @owOpeningHours.
+  ///
+  /// In en, this message translates to:
+  /// **'OPENING HOURS'**
+  String get owOpeningHours;
+
+  /// No description provided for @owQrHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking is confirmed only if the code is valid and belongs to one of your grounds.'**
+  String get owQrHelp;
+
+  /// No description provided for @admTabGrounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Grounds'**
+  String get admTabGrounds;
+
+  /// No description provided for @admGroundsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New submissions from ground owners will appear here.'**
+  String get admGroundsEmptyBody;
+
+  /// No description provided for @admUmpiresEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New umpire profiles will appear here for verification.'**
+  String get admUmpiresEmptyBody;
+
+  /// No description provided for @admGroundLive.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is live.'**
+  String admGroundLive(String name);
+
+  /// No description provided for @admGroundSentBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent back to the owner.'**
+  String admGroundSentBack(String name);
+
+  /// No description provided for @admUmpireLive.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can take bookings now.'**
+  String admUmpireLive(String name);
+
+  /// No description provided for @admUmpireSentBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent back for edits.'**
+  String admUmpireSentBack(String name);
+
+  /// No description provided for @admApprovePublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve & publish'**
+  String get admApprovePublish;
+
+  /// No description provided for @admApproveUmpire.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve umpire'**
+  String get admApproveUmpire;
+
+  /// No description provided for @admWeekendRate.
+  ///
+  /// In en, this message translates to:
+  /// **'₹{rate}/hr weekend'**
+  String admWeekendRate(int rate);
+
+  /// No description provided for @frmFileEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is empty.'**
+  String get frmFileEmpty;
+
+  /// No description provided for @authErrInvalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'That mobile number is not valid. Check it and try again.'**
+  String get authErrInvalidPhone;
+
+  /// No description provided for @authErrTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a few minutes and try again.'**
+  String get authErrTooMany;
+
+  /// No description provided for @authErrNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check your network and try again.'**
+  String get authErrNetwork;
+
+  /// No description provided for @scoringBowlerNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowler name'**
+  String get scoringBowlerNameHint;
 }
 
 class _AppLocalizationsDelegate

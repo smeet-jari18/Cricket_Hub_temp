@@ -45,9 +45,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get menuCareerStats => 'வாழ்நாள் புள்ளிவிவரங்கள்';
 
   @override
-  String get menuComingSoon => 'விரைவில்';
-
-  @override
   String get menuRuns => 'ஓட்டங்கள்';
 
   @override
@@ -58,7 +55,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get menuCareerBody =>
-      'உங்கள் போட்டி வரலாறு மற்றும் லீடர்போர்டுகள் இங்கே இருக்கும்.';
+      'ஒவ்வொரு ஆட்டம் முடிந்ததும் தானாகப் புதுப்பிக்கப்படும்.';
 
   @override
   String get menuExplore => 'ஆராயுங்கள்';
@@ -89,21 +86,21 @@ class AppLocalizationsTa extends AppLocalizations {
   String get menuInternationalSub => 'முழு கிரிக்கெட் உலகையும் பின்தொடருங்கள்';
 
   @override
-  String get menuForOwners => 'உரிமையாளர்களுக்கு';
+  String get menuForOwners => 'மைதான உரிமையாளர்கள் & நடுவர்களுக்கு';
 
   @override
   String get menuOwnerPanel => 'மைதான உரிமையாளர் பலகை';
 
   @override
   String get menuOwnerPanelSub =>
-      'மைதானங்களைப் பட்டியலிடுங்கள், நாட்களை நிர்வகிக்கவும், பணம் பாருங்கள்';
+      'மைதானம் உங்களுடையதா? பட்டியலிட்டு முன்பதிவுகளை நிர்வகியுங்கள்';
 
   @override
   String get menuUmpireDashboard => 'நடுவர் பலகை';
 
   @override
   String get menuUmpireDashboardSub =>
-      'உங்கள் பட்டியல், கட்டணங்கள் மற்றும் கிடைக்கும் நேரம்';
+      'நீங்கள் நடுவரா? உங்கள் பட்டியல், கட்டணத்தை அமைக்கவும்';
 
   @override
   String get menuLanguage => 'மொழி';
@@ -170,14 +167,14 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get intlDemoBanner =>
-      'டெமோ தரவு — நேரலை மதிப்பெண்களுக்கு CricAPI key சேர்க்கவும்.';
+      'டெமோ தரவு — இவை மாதிரி ஆட்டங்கள், நேரலை ஸ்கோர் அல்ல.';
 
   @override
-  String get intlNoKeyTitle => 'நேரலை மதிப்பெண்களுக்கு CricAPI key தேவை';
+  String get intlNoKeyTitle => 'சர்வதேச ஸ்கோர்கள் விரைவில் வருகின்றன';
 
   @override
   String get intlNoKeyBody =>
-      'உண்மையான சர்வதேச ஆட்டங்களுக்கு --dart-define=CRICAPI_KEY=your_key உடன் ஆப்பை இயக்கவும், அல்லது டெமோ தரவுடன் திரையைப் பாருங்கள்.';
+      'இந்தப் பதிப்பில் நேரலை சர்வதேச ஸ்கோர்கள் இன்னும் இயக்கப்படவில்லை. அதுவரை டெமோ ஆட்டங்களுடன் பார்க்கலாம்.';
 
   @override
   String get intlLoadDemo => 'டெமோ ஆட்டங்களைக் காட்டு';
@@ -498,7 +495,13 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String oversCount(int count) {
-    return '$count ஓவர்கள்';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ஓவர்கள்',
+      one: '1 ஓவர்',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -574,9 +577,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get select_a_team => 'அணியைத் தேர்ந்தெடு';
 
   @override
-  String get add_to_calendar => 'நாட்காட்டியில் சேர்';
-
-  @override
   String get address => 'முகவரி';
 
   @override
@@ -646,9 +646,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get booking_cancelled => 'முன்பதிவு ரத்தானது.';
-
-  @override
-  String get booking_confirmed_2 => 'முன்பதிவு உறுதி';
 
   @override
   String get booking_details => 'முன்பதிவு விவரங்கள்';
@@ -790,9 +787,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get decline_this_request => 'இந்தக் கோரிக்கையை நிராகரிக்கவா?';
 
   @override
-  String get directions => 'வழிகாட்டல்';
-
-  @override
   String get distance_city_centre => 'தூரம் (நகர மையம்)';
 
   @override
@@ -865,11 +859,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String get generate_fixture_schedule => 'ஆட்ட அட்டவணையை உருவாக்கவா?';
 
   @override
-  String get get_directions => 'வழியைப் பார்';
-
-  @override
   String get give_your_side_a_name_and =>
-      'உங்கள் அணிக்குப் பெயரும் சொந்த நகரமும் கொடுங்கள். அடுத்து வீரர்களைச் சேர்க்கலாம்.';
+      'உங்கள் அணிக்குப் பெயரும் ஊரும் கொடுங்கள். வீரர்களைப் பின்னர் My Cricket → அணிகள் இல் சேர்க்கலாம்.';
 
   @override
   String get got_it => 'புரிந்தது';
@@ -1072,9 +1063,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get notes => 'குறிப்புகள்';
-
-  @override
-  String get ok => 'சரி';
 
   @override
   String get orange_cap => 'ஆரஞ்சு கேப்';
@@ -1493,11 +1481,6 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String errCouldNotCancel(String error) {
-    return 'ரத்துசெய்ய முடியவில்லை: $error';
-  }
-
-  @override
   String errCouldNotPostReview(String error) {
     return 'மதிப்பாய்வை இட முடியவில்லை: $error';
   }
@@ -1578,7 +1561,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get cancellationPolicyConsent =>
-      '\"Pay & Book\" தட்டுவதன் மூலம் ரத்துக் கொள்கையை ஏற்கிறீர்கள் (24 மணி நேரத்திற்கு முன் முழு பணத்திருப்பம், 12 மணி நேரத்திற்கு முன் 50%, அதன் பின் திருப்பம் இல்லை).';
+      'இந்த முன்பதிவை உறுதிசெய்வதன் மூலம் ரத்து கொள்கையை ஏற்கிறீர்கள்: ஸ்லாட்டுக்கு 24 மணி நேரம் முன் வரை முழு பணம் திரும்ப, 12 மணி நேரம் முன் வரை 50%, அதன் பிறகு திரும்பப் பெற முடியாது. ஆன்லைனில் செலுத்திய பணத்திற்கு மட்டுமே இது பொருந்தும்.';
 
   @override
   String get ownerCashConfirmHelp =>
@@ -1656,12 +1639,24 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String teamsSavedCount(int count) {
-    return '$count அணிகள் சேமிக்கப்பட்டன.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count அணிகள் சேமிக்கப்பட்டன.',
+      one: '1 அணி சேமிக்கப்பட்டது.',
+    );
+    return '$_temp0';
   }
 
   @override
   String scheduleReadyCount(int count) {
-    return 'அட்டவணை தயார் · $count ஆட்டங்கள் உருவாக்கப்பட்டன.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ஆட்டங்கள்',
+      one: '1 ஆட்டம்',
+    );
+    return 'அட்டவணை தயார் · $_temp0 உருவானது.';
   }
 
   @override
@@ -1671,7 +1666,14 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String cityAndPlayers(String city, int count) {
-    return '$city · $count வீரர்கள்';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count வீரர்கள்',
+      one: '1 வீரர்',
+      zero: 'வீரர்கள் இல்லை',
+    );
+    return '$city · $_temp0';
   }
 
   @override
@@ -1761,7 +1763,13 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String umpireExpMatches(int years, int matches) {
-    return '$years ஆண்டு · $matches ஆட்டங்கள்';
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches ஆட்டங்கள்',
+      one: '1 ஆட்டம்',
+    );
+    return '$years ஆண்டு · $_temp0';
   }
 
   @override
@@ -1776,7 +1784,13 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String countMatches(int count) {
-    return '$count ஆட்டங்கள்';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ஆட்டங்கள்',
+      one: '1 ஆட்டம்',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1890,4 +1904,1357 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get quickCreateTeamSub => 'வீரர்களைச் சேர்த்து அணியைத் தொடங்குங்கள்';
+
+  @override
+  String get backToHome => 'முகப்புக்குத் திரும்பு';
+
+  @override
+  String get scoringLeaveTitle => 'ஸ்கோரிங்கை விட்டு வெளியேறவா?';
+
+  @override
+  String get scoringLeaveBody =>
+      'இதுவரை போடப்பட்ட ஒவ்வொரு பந்தும் இந்த ஃபோனில் சேமிக்கப்பட்டுள்ளது. பிறகு தொடர இடைநிறுத்துங்கள், அல்லது போட்டி முடியாது என்றால் கைவிடுங்கள்.';
+
+  @override
+  String get scoringAbandon => 'போட்டியைக் கைவிடு';
+
+  @override
+  String get scoringPauseLeave => 'இடைநிறுத்தி வெளியேறு';
+
+  @override
+  String get scoringKeepScoring => 'ஸ்கோரிங்கைத் தொடர்';
+
+  @override
+  String get scoringAbandonConfirmTitle => 'இந்தப் போட்டியைக் கைவிடவா?';
+
+  @override
+  String get scoringAbandonConfirmBody =>
+      'போட்டி முடிவின்றி மூடப்படும். இதை மாற்ற முடியாது.';
+
+  @override
+  String get matchAbandonedSnack => 'போட்டி கைவிடப்பட்டது.';
+
+  @override
+  String errCouldNotAbandon(String error) {
+    return 'போட்டியைக் கைவிட முடியவில்லை: $error';
+  }
+
+  @override
+  String get scoringEnterBatterName => 'பேட்டரின் பெயரை உள்ளிடவும்';
+
+  @override
+  String scoringBatterDuplicate(String name) {
+    return '\"$name\" ஏற்கனவே பேட்டிங் செய்கிறார் அல்லது அவுட் ஆகிவிட்டார்';
+  }
+
+  @override
+  String scoringBowlerConsecutive(String name) {
+    return '$name கடந்த ஓவரை வீசினார். வேறு பந்துவீச்சாளரைத் தேர்ந்தெடுக்கவும்.';
+  }
+
+  @override
+  String get scoringEnterBowlerName => 'பந்துவீச்சாளரின் பெயரை உள்ளிடவும்';
+
+  @override
+  String get scoringOpenersSame =>
+      'இரண்டு தொடக்க வீரர்களும் வெவ்வேறு வீரர்களாக இருக்க வேண்டும்';
+
+  @override
+  String get scoringFirstInningsComplete => 'முதல் இன்னிங்ஸ் முடிந்தது';
+
+  @override
+  String get scoringMatchComplete => 'போட்டி முடிந்தது';
+
+  @override
+  String scoringInningsLine(String team, int runs, int wickets, String overs) {
+    return '$team: $overs ஓவர்களில் $runs/$wickets.';
+  }
+
+  @override
+  String scoringSetTargetBody(int target) {
+    return 'இரண்டாவது இன்னிங்ஸைத் தொடங்குங்கள். இலக்கு: $target.';
+  }
+
+  @override
+  String get scoringPublishResultBody =>
+      'இறுதி ஸ்கோர்கார்டைச் சேமித்து முடிவை வெளியிடுங்கள்.';
+
+  @override
+  String get scoringStartSecondInnings => 'இரண்டாவது இன்னிங்ஸைத் தொடங்கு';
+
+  @override
+  String get scoringSaveFinish => 'சேமித்து முடி';
+
+  @override
+  String get scoringWideTitle => 'வைட் - கூடுதலாக எத்தனை ரன்கள்?';
+
+  @override
+  String get scoringNoBallTitle => 'நோ-பால் - பேட்டில் இருந்து எத்தனை ரன்கள்?';
+
+  @override
+  String get scoringByeTitle => 'பை - எத்தனை ரன்கள்?';
+
+  @override
+  String get scoringLegByeTitle => 'லெக் பை - எத்தனை ரன்கள்?';
+
+  @override
+  String get wicketBowled => 'போல்ட்';
+
+  @override
+  String get wicketCaught => 'கேட்ச்';
+
+  @override
+  String get wicketLbw => 'எல்பிடபிள்யூ';
+
+  @override
+  String get wicketRunOut => 'ரன் அவுட்';
+
+  @override
+  String get wicketStumped => 'ஸ்டம்ப்ட்';
+
+  @override
+  String get wicketHitWicket => 'ஹிட் விக்கெட்';
+
+  @override
+  String get scoringWhoIsOut => 'யார் ரன் அவுட்?';
+
+  @override
+  String get scoringStrikerLabel => 'ஸ்ட்ரைக்கர்';
+
+  @override
+  String get scoringNonStrikerLabel => 'நான்-ஸ்ட்ரைக்கர்';
+
+  @override
+  String scoringOversCrr(String overs, String crr) {
+    return '$overs ஓவர்கள்  ·  CRR $crr';
+  }
+
+  @override
+  String scoringBowlerFigures(String overs, int runs, int wickets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      runs,
+      locale: localeName,
+      other: '$runs ரன்கள்',
+      one: '1 ரன்',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      wickets,
+      locale: localeName,
+      other: '$wickets விக்கெட்டுகள்',
+      one: '1 விக்கெட்',
+    );
+    return '$overs ஓவர்  ·  $_temp0  ·  $_temp1';
+  }
+
+  @override
+  String get tabSummary => 'சுருக்கம்';
+
+  @override
+  String get tabScorecard => 'ஸ்கோர்கார்டு';
+
+  @override
+  String get tabCommentary => 'வர்ணனை';
+
+  @override
+  String get badgeLive => 'நேரலை';
+
+  @override
+  String get badgeFinal => 'முடிந்தது';
+
+  @override
+  String get badgeAbandoned => 'கைவிடப்பட்டது';
+
+  @override
+  String get badgeUpcoming => 'வரவிருக்கிறது';
+
+  @override
+  String get matchAlertsOffTooltip => 'போட்டி அறிவிப்புகளை நிறுத்து';
+
+  @override
+  String get matchAlertsOnTooltip => 'போட்டி அறிவிப்புகளைப் பின்தொடர்';
+
+  @override
+  String get matchAlertsOffSnack => 'போட்டி அறிவிப்புகள் நிறுத்தப்பட்டன.';
+
+  @override
+  String get matchAlertsOnSnack =>
+      'இந்தப் போட்டி தொடங்கும்போதோ விக்கெட் விழும்போதோ உங்களுக்கு அறிவிக்கப்படும்.';
+
+  @override
+  String get updatingLive => 'நேரலையில் புதுப்பிக்கப்படுகிறது';
+
+  @override
+  String get followForAlerts => 'அறிவிப்புகளுக்குப் பின்தொடருங்கள்';
+
+  @override
+  String oversMatchLabel(int count) {
+    return '$count ஓவர் போட்டி';
+  }
+
+  @override
+  String oversOfTotal(String overs, int total) {
+    return '$overs / $total ஓவர்';
+  }
+
+  @override
+  String oversLong(String overs) {
+    return '$overs ஓவர்கள்';
+  }
+
+  @override
+  String get resultAbandoned => 'போட்டி கைவிடப்பட்டது - முடிவு இல்லை';
+
+  @override
+  String get noBattingFigures => 'பேட்டிங் புள்ளிவிவரங்கள் இல்லை';
+
+  @override
+  String get scorerBarTitle => 'இந்தப் போட்டியின் ஸ்கோரர் நீங்கள்';
+
+  @override
+  String get scorerBarResumeBody =>
+      'ஸ்கோர்கார்டு இந்த ஃபோனில் சேமிக்கப்பட்டுள்ளது. கடைசிப் பந்திலிருந்து தொடருங்கள்.';
+
+  @override
+  String get scorerBarNoSnapshotBody =>
+      'சேமிக்கப்பட்ட ஸ்கோர்கார்டு இந்த ஃபோனில் இல்லை. ஸ்கோரிங் செய்த ஃபோனில் தொடருங்கள், அல்லது போட்டி நேரலையாகக் காட்டப்படாமல் இருக்கக் கைவிடுங்கள்.';
+
+  @override
+  String get scoringResume => 'ஸ்கோரிங்கைத் தொடர்';
+
+  @override
+  String get teamFallback => 'அணி';
+
+  @override
+  String get batterFallback => 'பேட்டர்';
+
+  @override
+  String get bowlerFallback => 'பந்துவீச்சாளர்';
+
+  @override
+  String get authErrProfileLoad =>
+      'உங்கள் சுயவிவரத்தை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get authErrSession =>
+      'உங்கள் உள்நுழைவு அமர்வை மீட்டெடுக்க முடியவில்லை.';
+
+  @override
+  String get authErrOtpSend =>
+      'குறியீட்டை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get authErrOtpWrong =>
+      'குறியீடு தவறானது அல்லது காலாவதியானது. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get authErrGoogle =>
+      'Google உள்நுழைவு தோல்வியடைந்தது. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get authErrProfileSave =>
+      'உங்கள் சுயவிவரத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get loginSendingCode => 'குறியீடு அனுப்பப்படுகிறது…';
+
+  @override
+  String get loginContinuePhone => 'ஃபோன் எண்ணுடன் தொடர்';
+
+  @override
+  String get otpVerifying => 'சரிபார்க்கப்படுகிறது…';
+
+  @override
+  String get otpVerifyContinue => 'சரிபார்த்துத் தொடர்';
+
+  @override
+  String get otpResend => 'குறியீட்டை மீண்டும் அனுப்பு';
+
+  @override
+  String otpResendIn(int seconds) {
+    return '$seconds வினாடிகளில் குறியீட்டை மீண்டும் அனுப்பலாம்';
+  }
+
+  @override
+  String get otpResent => 'புதிய குறியீடு அனுப்பப்பட்டது.';
+
+  @override
+  String get routeFallbackTitle => 'இந்தப் பக்கத்தைத் தனியாகத் திறக்க முடியாது';
+
+  @override
+  String get routeFallbackBody =>
+      'பக்கம் புதுப்பிக்கப்பட்டிருக்கலாம். முகப்புக்குச் சென்று அங்கிருந்து மீண்டும் திறக்கவும்.';
+
+  @override
+  String get bkSlotTimeOver => 'நேரம் முடிந்துவிட்டது';
+
+  @override
+  String get bkSlotAlreadyBooked => 'ஏற்கனவே முன்பதிவு செய்யப்பட்டது';
+
+  @override
+  String bkRatePerHour(int rate) {
+    return '₹$rate / மணி';
+  }
+
+  @override
+  String get bkGroundBlockedDate =>
+      'மைதான உரிமையாளர் இந்த தேதியை மூடியுள்ளார்.';
+
+  @override
+  String get bkGroundNoHours =>
+      'இந்த மைதானத்திற்கு திறக்கும் நேரம் இன்னும் அமைக்கப்படவில்லை.';
+
+  @override
+  String get bkSlotsMustBeAdjacent =>
+      'ஸ்லாட்கள் தொடர்ச்சியாக இருக்க வேண்டும்; எனவே உங்கள் தேர்வு இந்த ஸ்லாட்டிலிருந்து தொடங்குகிறது.';
+
+  @override
+  String get bkOrderSummary => 'ஆர்டர் சுருக்கம்';
+
+  @override
+  String get bkPaymentMethod => 'கட்டண முறை';
+
+  @override
+  String get bkPayOnline => 'ஆன்லைன் (UPI / கார்டு / நெட்பேங்கிங்)';
+
+  @override
+  String get bkPayOnlineSub => 'Razorpay பாதுகாப்பான கட்டணம்';
+
+  @override
+  String get bkPayCash => 'மைதானத்தில் ரொக்கம்';
+
+  @override
+  String get bkPayCashSub =>
+      'மைதானத்தில் செலுத்துங்கள். உரிமையாளர் ரொக்கத்தை உறுதிப்படுத்தும் வரை ஸ்லாட் உங்களுக்காக ஒதுக்கப்பட்டிருக்கும்.';
+
+  @override
+  String get bkOnlineAppOnly => 'Android / iOS செயலியில் மட்டும் கிடைக்கும்';
+
+  @override
+  String get bkAddNote => 'குறிப்பு சேர்க்கவும்';
+
+  @override
+  String get bkNoteHint => 'எ.கா. \"தொடர் அரையிறுதி, சுமார் 25 வீரர்கள்\"';
+
+  @override
+  String get bkDate => 'தேதி';
+
+  @override
+  String get bkTime => 'நேரம்';
+
+  @override
+  String get bkDuration => 'கால அளவு';
+
+  @override
+  String bkHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count மணி நேரம்',
+      one: '1 மணி நேரம்',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bkHoursMinutes(int hours, int minutes) {
+    return '$hours ம $minutes நி';
+  }
+
+  @override
+  String get bkTotalToPay => 'செலுத்த வேண்டிய மொத்தம்';
+
+  @override
+  String bkGroundCharges(String hours, int rate) {
+    return '$hours × ₹$rate/மணி';
+  }
+
+  @override
+  String bkFeeIncluded(int pct, String fee) {
+    return 'இந்த விலையில் $pct% தள கட்டணம் ($fee) ஏற்கனவே அடங்கும். கூடுதலாக எதுவும் சேர்க்கப்படாது.';
+  }
+
+  @override
+  String get bkConfirmCash => 'முன்பதிவை உறுதிசெய் · மைதானத்தில் ரொக்கம்';
+
+  @override
+  String bkPayAndBook(String amount) {
+    return 'செலுத்தி முன்பதிவு செய் · $amount';
+  }
+
+  @override
+  String get bkSignInToBook => 'முன்பதிவு செய்ய உள்நுழையவும்.';
+
+  @override
+  String get bkPaymentNotCompleted =>
+      'கட்டணம் நிறைவடையவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get bkErrSlotTaken =>
+      'அந்த நேரத்தை வேறொருவர் இப்போதுதான் எடுத்துவிட்டார். வேறு ஸ்லாட்டைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get bkErrSlotChanged =>
+      'இதை இப்போது இவ்வாறு முன்பதிவு செய்ய முடியாது — நேரம் கடந்துவிட்டது, தேதி மூடப்பட்டுள்ளது அல்லது விலை மாறியுள்ளது. திரும்பிச் சென்று மீண்டும் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get bkErrNotFound => 'இந்த பட்டியல் இனி கிடைக்காது.';
+
+  @override
+  String get bkErrGeneric =>
+      'முன்பதிவை முடிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String bkRazorpayDescription(String name) {
+    return '$name மைதான முன்பதிவு';
+  }
+
+  @override
+  String get bkGround => 'மைதானம்';
+
+  @override
+  String get bkAmountDue => 'செலுத்த வேண்டிய தொகை';
+
+  @override
+  String get bkTotalPaid => 'செலுத்திய மொத்தம்';
+
+  @override
+  String get bkPlatformFee => 'தள கட்டணம்';
+
+  @override
+  String get bkOwnerPayout => 'உரிமையாளர் பெறும் தொகை';
+
+  @override
+  String get bkUmpirePayout => 'நடுவர் பெறும் தொகை';
+
+  @override
+  String get bkMethod => 'முறை';
+
+  @override
+  String get bkMethodCashUmpire => 'நடுவருக்கு ரொக்கம்';
+
+  @override
+  String get bkMethodOnline => 'ஆன்லைன் (Razorpay)';
+
+  @override
+  String get bkPayment => 'கட்டணம்';
+
+  @override
+  String get bkOrganizer => 'ஏற்பாட்டாளர்';
+
+  @override
+  String get bkNote => 'குறிப்பு';
+
+  @override
+  String get bkAmount => 'தொகை';
+
+  @override
+  String get bkStatus => 'நிலை';
+
+  @override
+  String get bkStatusHeld => 'கட்டணத்திற்காக காத்திருக்கிறது';
+
+  @override
+  String get bkStatusPendingPayment => 'ரொக்க கட்டணம் நிலுவையில்';
+
+  @override
+  String get bkStatusCancelled => 'ரத்து செய்யப்பட்டது';
+
+  @override
+  String get bkStatusNoShow => 'வரவில்லை';
+
+  @override
+  String get bkStatusDeclined => 'நிராகரிக்கப்பட்டது';
+
+  @override
+  String get bkPayNotPaid => 'இன்னும் செலுத்தப்படவில்லை';
+
+  @override
+  String get bkPayPaid => 'செலுத்தப்பட்டது';
+
+  @override
+  String get bkPayFailed => 'கட்டணம் தோல்வி';
+
+  @override
+  String get bkPayRefunded => 'பணம் திரும்ப அளிக்கப்பட்டது';
+
+  @override
+  String get bkRefundNone => 'பணம் திரும்ப இல்லை';
+
+  @override
+  String get bkRefundRequested => 'பணம் திரும்ப அளிப்பு நடைபெறுகிறது';
+
+  @override
+  String get bkRefundFailed =>
+      'பணம் திரும்ப அளிப்பு தோல்வி — உதவியைத் தொடர்பு கொள்ளவும்';
+
+  @override
+  String bkCancelRefundFull(String amount) {
+    return 'நீங்கள் $amount ஆன்லைனில் செலுத்தியுள்ளீர்கள். முழுத் தொகையும் திரும்பக் கிடைக்கும்.';
+  }
+
+  @override
+  String bkCancelRefundPartial(String amount) {
+    return 'ஸ்லாட் 24 மணி நேரத்திற்குள் தொடங்குவதால் $amount (50%) திரும்பக் கிடைக்கும்.';
+  }
+
+  @override
+  String get bkCancelRefundNone =>
+      'ஸ்லாட் 12 மணி நேரத்திற்குள் தொடங்குவதால் செலுத்திய தொகை திரும்பக் கிடைக்காது.';
+
+  @override
+  String get bkCancelNothingPaid =>
+      'இந்த முன்பதிவிற்கு எதுவும் செலுத்தப்படவில்லை; எனவே திரும்பப் பெற எதுவும் இல்லை. ஸ்லாட் விடுவிக்கப்படும்.';
+
+  @override
+  String get bkRateUmpire => 'இந்த நடுவரை மதிப்பிடுங்கள்';
+
+  @override
+  String get bkRateGround => 'இந்த மைதானத்தை மதிப்பிடுங்கள்';
+
+  @override
+  String get bkConfirming => 'உறுதிப்படுத்துகிறது…';
+
+  @override
+  String get bkCashReceivedConfirm =>
+      'ரொக்கம் பெறப்பட்டது — முன்பதிவை உறுதிசெய்';
+
+  @override
+  String get bkClosing => 'மூடுகிறது…';
+
+  @override
+  String get bkMatchPlayedClose => 'போட்டி முடிந்தது — முன்பதிவை மூடு';
+
+  @override
+  String get bkCancelling => 'ரத்து செய்கிறது…';
+
+  @override
+  String get bkSlotReserved => 'ஸ்லாட் ஒதுக்கப்பட்டது';
+
+  @override
+  String get bkSuccessCash =>
+      'உங்கள் ஸ்லாட் ஒதுக்கப்பட்டுள்ளது. மைதானத்தில் ரொக்கம் செலுத்துங்கள்.';
+
+  @override
+  String get bkSuccessQr => 'இந்த QR குறியீட்டை மைதானத்தில் காட்டுங்கள்.';
+
+  @override
+  String get bkViewBooking => 'முன்பதிவைப் பார்';
+
+  @override
+  String get bkCopyDetails => 'விவரங்களை நகலெடு';
+
+  @override
+  String get bkDetailsCopied => 'விவரங்கள் நகலெடுக்கப்பட்டன.';
+
+  @override
+  String get bkTabMine => 'நான் செய்தவை';
+
+  @override
+  String get bkTabIncoming => 'பெறப்பட்டவை';
+
+  @override
+  String get bkEmptyMineTitle => 'இன்னும் முன்பதிவுகள் இல்லை';
+
+  @override
+  String get bkEmptyMineBody =>
+      'மெனுவிலிருந்து மைதானங்களைப் பார்த்து முதல் ஸ்லாட்டை முன்பதிவு செய்யுங்கள்.';
+
+  @override
+  String get bkEmptyIncomingTitle => 'வரும் முன்பதிவுகள் இல்லை';
+
+  @override
+  String get bkEmptyIncomingBody =>
+      'உங்கள் மைதானங்களில் அல்லது நடுவராக உங்களுக்காக செய்யப்பட்ட முன்பதிவுகள் இங்கே தோன்றும்.';
+
+  @override
+  String get bkUmpireNoRate =>
+      'இந்த நடுவர் இந்த நேரத்திற்கு கட்டணம் நிர்ணயிக்கவில்லை.';
+
+  @override
+  String get bkPayInCash => 'ரொக்கமாக செலுத்துங்கள்';
+
+  @override
+  String get bkBookingBusy => 'முன்பதிவு செய்கிறது…';
+
+  @override
+  String bkBookForCash(String amount) {
+    return '$amount-க்கு முன்பதிவு · ரொக்கம்';
+  }
+
+  @override
+  String get bkWindowPassed => 'இன்று ஏற்கனவே தொடங்கிவிட்டது';
+
+  @override
+  String bkWindowHourly(String label, int hours, int rate) {
+    return '$label ($hours ம × ₹$rate)';
+  }
+
+  @override
+  String bkWindowDayRate(String label) {
+    return '$label (நாள் கட்டணம்)';
+  }
+
+  @override
+  String get bkCouldNotLoadGround =>
+      'இந்த மைதானத்தை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get bkTabOverview => 'மேலோட்டம்';
+
+  @override
+  String get bkTabCalendar => 'நாட்காட்டி';
+
+  @override
+  String get bkTabReviews => 'மதிப்புரைகள்';
+
+  @override
+  String bkReviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '($count மதிப்புரைகள்)',
+      one: '(1 மதிப்புரை)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bkRatingsNoText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count மதிப்பீடுகள் பதிவாகியுள்ளன; எழுதப்பட்ட மதிப்புரைகள் இல்லை.',
+      one: '1 மதிப்பீடு பதிவாகியுள்ளது; எழுதப்பட்ட மதிப்புரை இல்லை.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkReviewsAfterBooking =>
+      'முன்பதிவு முடிந்த பிறகு மதிப்புரைகள் இங்கே தோன்றும்.';
+
+  @override
+  String get bkCopyAddress => 'முகவரியை நகலெடு';
+
+  @override
+  String get bkAddressCopied =>
+      'முகவரி நகலெடுக்கப்பட்டது. உங்கள் வரைபட செயலியில் ஒட்டவும்.';
+
+  @override
+  String get bkGroundDetailsCopied =>
+      'மைதான விவரங்கள் நகலெடுக்கப்பட்டன. பகிர எந்த அரட்டையிலும் ஒட்டவும்.';
+
+  @override
+  String get bkPayCashReceived => 'ரொக்கம் பெறப்பட்டது';
+
+  @override
+  String get bkPayCashDue => 'மைதானத்தில் ரொக்கம் செலுத்த வேண்டும்';
+
+  @override
+  String get bkPayNotNeeded => 'செலுத்த எதுவும் இல்லை';
+
+  @override
+  String get homeGreetingMorning => 'காலை வணக்கம்';
+
+  @override
+  String get homeGreetingAfternoon => 'மதிய வணக்கம்';
+
+  @override
+  String get homeGreetingEvening => 'மாலை வணக்கம்';
+
+  @override
+  String get homeHeroEyebrow => 'உள்ளூர் கிரிக்கெட், புதிய உயரத்தில்';
+
+  @override
+  String get homeCreateMatch => 'ஆட்டம் உருவாக்கு';
+
+  @override
+  String get myCricketTabTeams => 'அணிகள்';
+
+  @override
+  String get myCricketTabCareer => 'கேரியர்';
+
+  @override
+  String get careerYourCareer => 'உங்கள் கேரியர்';
+
+  @override
+  String get careerAppearances => 'மொத்த ஆட்டங்கள்';
+
+  @override
+  String get careerEmptyBody =>
+      'நீங்கள் இடம்பெற்ற ஆட்டம் முடிந்ததும் உங்கள் கேரியர் அட்டை தானாகப் புதுப்பிக்கப்படும்.';
+
+  @override
+  String get careerNoRecent => 'சமீபத்திய ஆட்ட விவரங்கள் இன்னும் இல்லை.';
+
+  @override
+  String careerRecentLine(int runs, int wickets, String result) {
+    String _temp0 = intl.Intl.pluralLogic(
+      runs,
+      locale: localeName,
+      other: '$runs ஓட்டங்கள்',
+      one: '1 ஓட்டம்',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      wickets,
+      locale: localeName,
+      other: '$wickets விக்கெட்',
+      one: '1 விக்கெட்',
+    );
+    return '$_temp0 · $_temp1 · $result';
+  }
+
+  @override
+  String get careerMatchFallback => 'ஆட்டம்';
+
+  @override
+  String careerVsTeam(String team) {
+    return 'எதிர் $team';
+  }
+
+  @override
+  String get careerResultWon => 'வெற்றி';
+
+  @override
+  String get careerResultLost => 'தோல்வி';
+
+  @override
+  String get careerResultTied => 'சமன்';
+
+  @override
+  String get careerResultPlayed => 'ஆடினார்';
+
+  @override
+  String get styleRightHandBat => 'வலது கை பேட்டர்';
+
+  @override
+  String get styleLeftHandBat => 'இடது கை பேட்டர்';
+
+  @override
+  String get styleBowlNone => 'பந்துவீசுவதில்லை';
+
+  @override
+  String get styleRightArmFast => 'வலது கை வேகம்';
+
+  @override
+  String get styleRightArmMedium => 'வலது கை மிதவேகம்';
+
+  @override
+  String get styleRightArmOffSpin => 'வலது கை ஆஃப்-ஸ்பின்';
+
+  @override
+  String get styleLeftArmFast => 'இடது கை வேகம்';
+
+  @override
+  String get styleLeftArmMedium => 'இடது கை மிதவேகம்';
+
+  @override
+  String get styleLeftArmOrthodox => 'இடது கை ஆர்த்தடாக்ஸ்';
+
+  @override
+  String get styleLeftArmChinaman => 'இடது கை மணிக்கட்டு ஸ்பின்';
+
+  @override
+  String get profileSaving => 'சுயவிவரம் சேமிக்கப்படுகிறது…';
+
+  @override
+  String get profileStartPlaying => 'விளையாடத் தொடங்கு';
+
+  @override
+  String get squadErrEmptyName => 'முதலில் வீரரின் பெயரை உள்ளிடவும்.';
+
+  @override
+  String squadErrDuplicate(String name) {
+    return '$name ஏற்கனவே இந்த அணியில் உள்ளார்.';
+  }
+
+  @override
+  String squadRemoved(String name) {
+    return '$name அணியிலிருந்து நீக்கப்பட்டார்.';
+  }
+
+  @override
+  String get teamCreating => 'அணி உருவாகிறது…';
+
+  @override
+  String get reviewThisGround => 'இந்த மைதானம்';
+
+  @override
+  String get reviewThisUmpire => 'இந்த நடுவர்';
+
+  @override
+  String get reviewTapStar => 'நட்சத்திரத்தைத் தட்டவும்';
+
+  @override
+  String get reviewPosting => 'பதிவிடப்படுகிறது…';
+
+  @override
+  String get reviewPost => 'மதிப்புரை பதிவிடு';
+
+  @override
+  String get reviewPoor => 'மோசம்';
+
+  @override
+  String get reviewBelowAverage => 'சராசரிக்குக் கீழ்';
+
+  @override
+  String get reviewDecent => 'பரவாயில்லை';
+
+  @override
+  String get reviewGood => 'நன்று';
+
+  @override
+  String get reviewExcellent => 'மிகச் சிறப்பு';
+
+  @override
+  String get glSortRating => 'மதிப்பீடு';
+
+  @override
+  String get glSortPrice => 'விலை';
+
+  @override
+  String get glSortDistance => 'தூரம்';
+
+  @override
+  String glMaxPriceChip(int price) {
+    return '≤ ₹$price/மணி';
+  }
+
+  @override
+  String glFromRate(int rate) {
+    return '₹$rate/மணி முதல்';
+  }
+
+  @override
+  String get glFilterMaxPrice => 'அதிகபட்ச விலை (₹/மணி)';
+
+  @override
+  String get pitchTurf => 'டர்ஃப்';
+
+  @override
+  String get pitchMatting => 'மேட்டிங்';
+
+  @override
+  String get pitchConcrete => 'கான்கிரீட்';
+
+  @override
+  String get amenityFloodlights => 'ஃப்ளட்லைட்';
+
+  @override
+  String get amenityPavilion => 'பெவிலியன்';
+
+  @override
+  String get amenityParking => 'பார்க்கிங்';
+
+  @override
+  String get amenityChangeRoom => 'உடை மாற்றும் அறை';
+
+  @override
+  String get amenityCafeteria => 'கஃபேட்டீரியா';
+
+  @override
+  String get amenityDrinkingWater => 'குடிநீர்';
+
+  @override
+  String get tossStarting => 'இன்னிங்ஸ் தொடங்குகிறது…';
+
+  @override
+  String get tossStartScoring => 'ஸ்கோரிங் தொடங்கு';
+
+  @override
+  String get scNotOut => 'ஆட்டமிழக்கவில்லை';
+
+  @override
+  String get scOut => 'அவுட்';
+
+  @override
+  String get scBatterHeading => 'பேட்டர்';
+
+  @override
+  String get scBowlerHeading => 'பந்துவீச்சாளர்';
+
+  @override
+  String get scEconHeading => 'எகா';
+
+  @override
+  String get trnFilterAll => 'அனைத்தும்';
+
+  @override
+  String get trnFilterLive => 'நேரலை';
+
+  @override
+  String get trnFilterUpcoming => 'வரவிருப்பவை';
+
+  @override
+  String get trnFilterCompleted => 'முடிந்தவை';
+
+  @override
+  String get trnEmptyTitle => 'உள்ளூர் தொடரைத் தொடங்குங்கள்';
+
+  @override
+  String get trnEmptyFilteredTitle => 'இந்த வடிப்பில் தொடர்கள் இல்லை';
+
+  @override
+  String get trnEmptyBody =>
+      'உங்கள் தொடரை உருவாக்கி, அணிகளைச் சேர்க்கவும்; அட்டவணையை CricketHub அமைக்கும்.';
+
+  @override
+  String get trnEmptyFilteredBody =>
+      'வேறு வடிப்பை முயலவும் அல்லது புதிய தொடரை உருவாக்கவும்.';
+
+  @override
+  String get trnDateTbc => 'தேதி உறுதியாகவில்லை';
+
+  @override
+  String get trnStatusDone => 'முடிந்தது';
+
+  @override
+  String get trnStatusOpen => 'திறந்தது';
+
+  @override
+  String get trnStatusSetup => 'அமைப்பு';
+
+  @override
+  String get trnPickStart => 'தொடர் தொடங்கும் தேதி';
+
+  @override
+  String get trnPickEnd => 'தொடர் முடியும் தேதி';
+
+  @override
+  String get trnErrName => 'தொடரின் பெயரை உள்ளிடவும்.';
+
+  @override
+  String get trnErrLocation => 'இடத்தைச் சேர்க்கவும்.';
+
+  @override
+  String get trnAddEndDate => 'முடிவு தேதியைச் சேர்';
+
+  @override
+  String get trnRoundRobinHelp =>
+      'ஒவ்வொரு அணியும் மற்ற அணிகளுடன் ஒருமுறை ஆடும். புள்ளிகளும் NRR-உம் பட்டியலைத் தீர்மானிக்கும்.';
+
+  @override
+  String get trnKnockoutHelp =>
+      'ஒரு தோல்வியில் வெளியேற்றம். அணிகள் 4, 8, 16… இல்லையெனில் முன்னணி அணிகளுக்கு பை கிடைக்கும்.';
+
+  @override
+  String get trnCreating => 'உருவாகிறது…';
+
+  @override
+  String get trnPointsRange => '0–20 மட்டும்';
+
+  @override
+  String get trnFixErrors => 'சிவப்பில் குறிக்கப்பட்ட புலங்களைச் சரிசெய்யவும்.';
+
+  @override
+  String get trnFallbackName => 'தொடர்';
+
+  @override
+  String get trnTabFixtures => 'ஆட்டங்கள்';
+
+  @override
+  String get trnTabPoints => 'புள்ளிகள்';
+
+  @override
+  String get trnTabLeaders => 'முன்னணி';
+
+  @override
+  String get trnAddTeams => 'அணிகளைச் சேர்';
+
+  @override
+  String get trnEditTeams => 'திருத்து';
+
+  @override
+  String get trnBuilding => 'அட்டவணை உருவாகிறது…';
+
+  @override
+  String get trnGenerateFixtures => 'ஆட்டங்களை உருவாக்கு';
+
+  @override
+  String get trnRoundRobinRules =>
+      'பட்டியல் முடிந்த ஸ்கோர்கார்டுகளிலிருந்து சர்வரில் கணக்கிடப்படுகிறது. நெட் ரன் ரேட் மொத்த ஓட்டங்கள், சரியான பந்துகளை வைத்து; ஆல்-அவுட் இன்னிங்ஸ் முழு ஓவர்களாகக் கணக்கிடப்படும்.';
+
+  @override
+  String get trnKnockoutRules =>
+      'வென்ற அணி தானாக முன்னேறும். நாக்அவுட் ஆட்டம் சமனானால் யார் முன்னேறுவது என அமைப்பாளர் தேர்வு செய்வார்.';
+
+  @override
+  String trnGenerateKnockoutBody(int count) {
+    return 'CricketHub $count அணிகளுக்கு நாக்அவுட் அட்டவணையை, தேவையான இடத்தில் பை உடன் அமைக்கும். பின்னர் திருத்த முடியாது.';
+  }
+
+  @override
+  String trnGenerateRoundRobinBody(int count) {
+    return 'CricketHub $count அணிகளுக்கு ரவுண்ட்-ராபின் அட்டவணையை அமைக்கும். பின்னர் திருத்த முடியாது.';
+  }
+
+  @override
+  String get trnTbd => 'முடிவாகவில்லை';
+
+  @override
+  String get trnTeamA => 'அணி A';
+
+  @override
+  String get trnTeamB => 'அணி B';
+
+  @override
+  String trnFixtureLive(String score, String overs) {
+    return '$score · $overs ஓவர் · நேரலை';
+  }
+
+  @override
+  String get trnStartMatch => 'ஆட்டம் தொடங்கு';
+
+  @override
+  String get trnLiveScore => 'நேரலை ஸ்கோர்';
+
+  @override
+  String get trnDetails => 'விவரங்கள்';
+
+  @override
+  String get trnDatesTba => 'தேதிகள் விரைவில்';
+
+  @override
+  String get umpYearsUmpiring => 'நடுவராக ஆண்டுகள்';
+
+  @override
+  String get umpMatchesOfficiated => 'நடத்திய ஆட்டங்கள்';
+
+  @override
+  String get umpBookThis => 'இந்த நடுவரை முன்பதிவு செய்';
+
+  @override
+  String get umpNotAvailable => 'முன்பதிவுக்குக் கிடைக்கவில்லை';
+
+  @override
+  String get umpPerHour => 'ஒரு மணிக்கு';
+
+  @override
+  String get umpPerDay => 'ஒரு நாளுக்கு';
+
+  @override
+  String get umpLoadError => 'நடுவர்களை ஏற்ற முடியவில்லை';
+
+  @override
+  String umpEmptyCity(String city) {
+    return '$city இல் இன்னும் நடுவர்கள் இல்லை';
+  }
+
+  @override
+  String get umpEmptyBody =>
+      'சரிபார்க்கப்பட்ட நடுவர்கள் பதிவு முடிந்ததும் இங்கே தோன்றுவர்.';
+
+  @override
+  String get dayToday => 'இன்று';
+
+  @override
+  String get dayTomorrow => 'நாளை';
+
+  @override
+  String get commonSaving => 'சேமிக்கப்படுகிறது…';
+
+  @override
+  String get commonSaveChanges => 'மாற்றங்களைச் சேமி';
+
+  @override
+  String get commonWorking => 'செயல்படுகிறது…';
+
+  @override
+  String get commonNext => 'அடுத்து';
+
+  @override
+  String get commonCouldNotLoad => 'ஏற்ற முடியவில்லை';
+
+  @override
+  String get extraBye => 'பை';
+
+  @override
+  String get extraLegBye => 'லெக் பை';
+
+  @override
+  String get lstStatusDraft => 'வரைவு';
+
+  @override
+  String get lstStatusPending => 'மதிப்பாய்வில்';
+
+  @override
+  String get lstStatusActive => 'செயலில்';
+
+  @override
+  String get lstStatusPaused => 'இடைநிறுத்தம்';
+
+  @override
+  String get lstStatusBanned => 'தடுக்கப்பட்டது';
+
+  @override
+  String get umpAvailable => 'கிடைக்கும்';
+
+  @override
+  String get umpUnavailable => 'கிடைக்காது';
+
+  @override
+  String get umpAwaitingCash => 'ரொக்கத்திற்காகக் காத்திருப்பு';
+
+  @override
+  String get umpConfirmedSection => 'உறுதியானவை';
+
+  @override
+  String get umpMatchesLabel => 'ஆட்டங்கள்';
+
+  @override
+  String get frmNameRequired => 'பெயர் தேவை.';
+
+  @override
+  String get frmUnder60 => '60 எழுத்துகளுக்குள் வைக்கவும்.';
+
+  @override
+  String get frmUnder80 => '80 எழுத்துகளுக்குள் வைக்கவும்.';
+
+  @override
+  String get frmUnder200 => '200 எழுத்துகளுக்குள் வைக்கவும்.';
+
+  @override
+  String get frmWholeNumber => 'முழு எண்ணை உள்ளிடவும்.';
+
+  @override
+  String get frmYearsRange => '0 முதல் 60 ஆண்டுகளுக்குள்.';
+
+  @override
+  String get frmHourlyPositive => 'மணி கட்டணம் 0-க்கு மேல் இருக்க வேண்டும்.';
+
+  @override
+  String get frmTooHigh => 'இது மிக அதிகமாகத் தெரிகிறது.';
+
+  @override
+  String get frmNotNegative => 'எதிர்மறையாக இருக்கக் கூடாது.';
+
+  @override
+  String get frmGroundNameRequired => 'மைதானத்தின் பெயர் தேவை.';
+
+  @override
+  String get frmMin3 => 'குறைந்தது 3 எழுத்துகள்.';
+
+  @override
+  String get frmAddressRequired => 'முகவரி தேவை.';
+
+  @override
+  String get frmWholeRupees => 'ரூபாயை முழு எண்ணாக உள்ளிடவும்.';
+
+  @override
+  String get frmMoreThanZero => '0-க்கு மேல் இருக்க வேண்டும்.';
+
+  @override
+  String get frmCloseAfterOpen =>
+      'மூடும் நேரம் திறக்கும் நேரத்திற்குப் பின் இருக்க வேண்டும்.';
+
+  @override
+  String frmRoomForSlot(int minutes) {
+    return 'குறைந்தது ஒரு $minutes நிமிட ஸ்லாட்டுக்கு இடம் விடவும்.';
+  }
+
+  @override
+  String frmPhotoTooBig(String mb) {
+    return 'படம் ${mb}MB — வரம்பு 5MB.';
+  }
+
+  @override
+  String get frmOnlyImages => 'படங்களை மட்டுமே பதிவேற்ற முடியும்.';
+
+  @override
+  String get owDateReopened => 'தேதி மீண்டும் திறக்கப்பட்டது.';
+
+  @override
+  String get owDateBlocked => 'தேதி தடுக்கப்பட்டது.';
+
+  @override
+  String get owBlockedByOwner => 'உரிமையாளர் தடுத்தார்';
+
+  @override
+  String get owBlocked => 'தடுக்கப்பட்டது';
+
+  @override
+  String get owOpenNoBookings => 'திறந்தது · இன்னும் முன்பதிவு இல்லை';
+
+  @override
+  String owOpenBooked(int count) {
+    return 'திறந்தது · $count முன்பதிவு';
+  }
+
+  @override
+  String get owErrHours =>
+      'மூடும் நேரம் திறப்புக்குப் பின், ஒரு ஸ்லாட்டுக்கு இடத்துடன் இருக்க வேண்டும்.';
+
+  @override
+  String get owErrRates => 'மணி கட்டணங்கள் பூஜ்யத்திற்கு மேல் இருக்க வேண்டும்.';
+
+  @override
+  String get owSubmittedNoPhotos =>
+      'மைதானம் சமர்ப்பிக்கப்பட்டது, ஆனால் படங்கள் பதிவேறவில்லை. Edit ground-இல் சேர்க்கவும்.';
+
+  @override
+  String get owSubmitted =>
+      'மைதானம் சமர்ப்பிக்கப்பட்டது — நிர்வாகி விரைவில் சரிபார்ப்பார்.';
+
+  @override
+  String get owCouldNotSave =>
+      'சேமிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
+
+  @override
+  String get owSubmitForVerification => 'சரிபார்ப்புக்குச் சமர்ப்பி';
+
+  @override
+  String owMaxPhotos(int count) {
+    return 'அதிகபட்சம் $count படங்களைச் சேர்க்கலாம்.';
+  }
+
+  @override
+  String get owGalleryError => 'கேலரியைத் திறக்க முடியவில்லை.';
+
+  @override
+  String get owStepBasics => 'அடிப்படை விவரம்';
+
+  @override
+  String get owCityRequired => 'ஊர் தேவை';
+
+  @override
+  String get owFullAddress => 'முழு முகவரியை உள்ளிடவும்';
+
+  @override
+  String get owStepPricing => 'விலை & நேரம்';
+
+  @override
+  String get owStepPitch => 'பிட்ச் & வசதிகள்';
+
+  @override
+  String get owStepReview => 'சரிபார்த்துச் சமர்ப்பி';
+
+  @override
+  String get owName => 'பெயர்';
+
+  @override
+  String get owWeekday => 'வார நாள்';
+
+  @override
+  String get owWeekend => 'வார இறுதி';
+
+  @override
+  String get owHours => 'நேரம்';
+
+  @override
+  String get owPitch => 'பிட்ச்';
+
+  @override
+  String get owNone => 'எதுவும் இல்லை';
+
+  @override
+  String get owNoPayouts => 'இன்னும் பேஅவுட் இல்லை';
+
+  @override
+  String get owNoPayoutsBody =>
+      'உறுதியான முன்பதிவுகள் வந்ததும், வாராந்திர கணக்கு ஒவ்வொரு திங்களும் இங்கே தோன்றும்.';
+
+  @override
+  String get owPaid => 'செலுத்தப்பட்டது';
+
+  @override
+  String get owPending => 'நிலுவையில்';
+
+  @override
+  String get owBookings => 'முன்பதிவுகள்';
+
+  @override
+  String get owGross => 'மொத்தம்';
+
+  @override
+  String get owFee => 'கட்டணம்';
+
+  @override
+  String get owNet => 'நிகரம்';
+
+  @override
+  String get owSavedNoCover =>
+      'சேமிக்கப்பட்டது, ஆனால் புதிய முகப்புப் படம் பதிவேறவில்லை.';
+
+  @override
+  String get owGroundUpdated => 'மைதானம் புதுப்பிக்கப்பட்டது.';
+
+  @override
+  String get owCoverPhoto => 'முகப்புப் படம்';
+
+  @override
+  String get owChangeCover => 'முகப்பை மாற்று';
+
+  @override
+  String get owNewCoverPicked => 'புதிய முகப்பு தேர்வானது';
+
+  @override
+  String get owPricing => 'விலை';
+
+  @override
+  String get owOpeningHours => 'திறந்திருக்கும் நேரம்';
+
+  @override
+  String get owQrHelp =>
+      'குறியீடு சரியானதாகவும் உங்கள் மைதானத்துக்குரியதாகவும் இருந்தால் மட்டுமே முன்பதிவு உறுதியாகும்.';
+
+  @override
+  String get admTabGrounds => 'மைதானங்கள்';
+
+  @override
+  String get admGroundsEmptyBody =>
+      'மைதான உரிமையாளர்களின் புதிய சமர்ப்பிப்புகள் இங்கே தோன்றும்.';
+
+  @override
+  String get admUmpiresEmptyBody =>
+      'புதிய நடுவர் சுயவிவரங்கள் சரிபார்ப்புக்காக இங்கே தோன்றும்.';
+
+  @override
+  String admGroundLive(String name) {
+    return '$name இப்போது செயலில் உள்ளது.';
+  }
+
+  @override
+  String admGroundSentBack(String name) {
+    return '$name உரிமையாளருக்குத் திருப்பி அனுப்பப்பட்டது.';
+  }
+
+  @override
+  String admUmpireLive(String name) {
+    return '$name இப்போது முன்பதிவுகளை ஏற்கலாம்.';
+  }
+
+  @override
+  String admUmpireSentBack(String name) {
+    return '$name திருத்தங்களுக்காகத் திருப்பி அனுப்பப்பட்டார்.';
+  }
+
+  @override
+  String get admApprovePublish => 'ஒப்புதல் அளித்து வெளியிடு';
+
+  @override
+  String get admApproveUmpire => 'நடுவரை அங்கீகரி';
+
+  @override
+  String admWeekendRate(int rate) {
+    return '₹$rate/மணி வார இறுதி';
+  }
+
+  @override
+  String get frmFileEmpty => 'இந்தக் கோப்பு காலியாக உள்ளது.';
+
+  @override
+  String get authErrInvalidPhone =>
+      'இந்த மொபைல் எண் சரியில்லை. சரிபார்த்து மீண்டும் முயலவும்.';
+
+  @override
+  String get authErrTooMany =>
+      'அதிக முயற்சிகள். சில நிமிடங்கள் கழித்து மீண்டும் முயலவும்.';
+
+  @override
+  String get authErrNetwork =>
+      'இணைய இணைப்பு இல்லை. நெட்வொர்க்கைச் சரிபார்த்து மீண்டும் முயலவும்.';
+
+  @override
+  String get scoringBowlerNameHint => 'பந்துவீச்சாளர் பெயர்';
 }

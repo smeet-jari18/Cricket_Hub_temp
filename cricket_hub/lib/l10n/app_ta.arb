@@ -12,11 +12,10 @@
   "menuProfileTitle": "உங்கள் சுயவிவரம்",
   "menuSeason": "உங்கள் சீசன்",
   "menuCareerStats": "வாழ்நாள் புள்ளிவிவரங்கள்",
-  "menuComingSoon": "விரைவில்",
   "menuRuns": "ஓட்டங்கள்",
   "menuWickets": "விக்கெட்டுகள்",
   "menuAverage": "சராசரி",
-  "menuCareerBody": "உங்கள் போட்டி வரலாறு மற்றும் லீடர்போர்டுகள் இங்கே இருக்கும்.",
+  "menuCareerBody": "ஒவ்வொரு ஆட்டம் முடிந்ததும் தானாகப் புதுப்பிக்கப்படும்.",
   "menuExplore": "ஆராயுங்கள்",
   "menuGroundBooking": "மைதான முன்பதிவு",
   "menuGroundBookingSub": "உங்கள் அடுத்த ஆட்டத்திற்கு இடம் தேடுங்கள்",
@@ -26,11 +25,11 @@
   "menuMyBookingsSub": "உங்கள் நேரங்கள் மற்றும் QR குறியீடுகள்",
   "menuInternational": "சர்வதேச மதிப்பெண்கள்",
   "menuInternationalSub": "முழு கிரிக்கெட் உலகையும் பின்தொடருங்கள்",
-  "menuForOwners": "உரிமையாளர்களுக்கு",
+  "menuForOwners": "மைதான உரிமையாளர்கள் & நடுவர்களுக்கு",
   "menuOwnerPanel": "மைதான உரிமையாளர் பலகை",
-  "menuOwnerPanelSub": "மைதானங்களைப் பட்டியலிடுங்கள், நாட்களை நிர்வகிக்கவும், பணம் பாருங்கள்",
+  "menuOwnerPanelSub": "மைதானம் உங்களுடையதா? பட்டியலிட்டு முன்பதிவுகளை நிர்வகியுங்கள்",
   "menuUmpireDashboard": "நடுவர் பலகை",
-  "menuUmpireDashboardSub": "உங்கள் பட்டியல், கட்டணங்கள் மற்றும் கிடைக்கும் நேரம்",
+  "menuUmpireDashboardSub": "நீங்கள் நடுவரா? உங்கள் பட்டியல், கட்டணத்தை அமைக்கவும்",
   "menuLanguage": "மொழி",
   "menuLanguageSub": "English, हिन्दी, தமிழ்",
   "menuLogout": "வெளியேறு",
@@ -51,9 +50,9 @@
   "intlEmptyLive": "இப்போது எந்த ஆட்டமும் நேரலையில் இல்லை.",
   "intlEmptyUpcoming": "வரவிருக்கும் ஆட்டங்கள் எதுவும் பட்டியலிடப்படவில்லை.",
   "intlEmptyRecent": "சமீபத்திய முடிவுகள் இன்னும் இல்லை.",
-  "intlDemoBanner": "டெமோ தரவு — நேரலை மதிப்பெண்களுக்கு CricAPI key சேர்க்கவும்.",
-  "intlNoKeyTitle": "நேரலை மதிப்பெண்களுக்கு CricAPI key தேவை",
-  "intlNoKeyBody": "உண்மையான சர்வதேச ஆட்டங்களுக்கு --dart-define=CRICAPI_KEY=your_key உடன் ஆப்பை இயக்கவும், அல்லது டெமோ தரவுடன் திரையைப் பாருங்கள்.",
+  "intlDemoBanner": "டெமோ தரவு — இவை மாதிரி ஆட்டங்கள், நேரலை ஸ்கோர் அல்ல.",
+  "intlNoKeyTitle": "சர்வதேச ஸ்கோர்கள் விரைவில் வருகின்றன",
+  "intlNoKeyBody": "இந்தப் பதிப்பில் நேரலை சர்வதேச ஸ்கோர்கள் இன்னும் இயக்கப்படவில்லை. அதுவரை டெமோ ஆட்டங்களுடன் பார்க்கலாம்.",
   "intlLoadDemo": "டெமோ ஆட்டங்களைக் காட்டு",
   "intlErrNetwork": "CricAPI ஐ அணுக முடியவில்லை. இணைப்பைச் சரிபார்க்கவும்.",
   "intlErrInvalidKey": "CricAPI key ஐ நிராகரித்தது. CRICAPI_KEY ஐச் சரிபார்க்கவும்.",
@@ -154,7 +153,7 @@
   "profileNameHint": "எ.கா. ராகுல் சர்மா",
   "profileBattingStyle": "பேட்டிங் பாணி",
   "profileBowlingStyle": "பந்துவீச்சு பாணி",
-  "oversCount": "{count} ஓவர்கள்",
+  "oversCount": "{count, plural, =1{1 ஓவர்} other{{count} ஓவர்கள்}}",
   "@oversCount": {
     "placeholders": {
       "count": {
@@ -191,7 +190,6 @@
   "no_teams_available": "அணிகள் எதுவும் இல்லை",
   "preparing_match": "ஆட்டம் தயாராகிறது…",
   "select_a_team": "அணியைத் தேர்ந்தெடு",
-  "add_to_calendar": "நாட்காட்டியில் சேர்",
   "address": "முகவரி",
   "admins_only": "நிர்வாகிகளுக்கு மட்டும்",
   "afternoon": "மதியம்",
@@ -215,7 +213,6 @@
   "booking": "முன்பதிவு",
   "booking_confirmed": "முன்பதிவு உறுதிசெய்யப்பட்டது",
   "booking_cancelled": "முன்பதிவு ரத்தானது.",
-  "booking_confirmed_2": "முன்பதிவு உறுதி",
   "booking_details": "முன்பதிவு விவரங்கள்",
   "booking_is_processing": "முன்பதிவு செயலாக்கத்தில் உள்ளது",
   "booking_requests": "முன்பதிவு கோரிக்கைகள்",
@@ -258,7 +255,6 @@
   "day": "நாளுக்கு ₹",
   "decline": "நிராகரி",
   "decline_this_request": "இந்தக் கோரிக்கையை நிராகரிக்கவா?",
-  "directions": "வழிகாட்டல்",
   "distance_city_centre": "தூரம் (நகர மையம்)",
   "economy": "எகானமி",
   "earnings": "வருவாய்",
@@ -282,8 +278,7 @@
   "full_day_rate_0_not_offered": "முழுநாள் கட்டணம் ₹ (0 = இல்லை)",
   "generate": "உருவாக்கு",
   "generate_fixture_schedule": "ஆட்ட அட்டவணையை உருவாக்கவா?",
-  "get_directions": "வழியைப் பார்",
-  "give_your_side_a_name_and": "உங்கள் அணிக்குப் பெயரும் சொந்த நகரமும் கொடுங்கள். அடுத்து வீரர்களைச் சேர்க்கலாம்.",
+  "give_your_side_a_name_and": "உங்கள் அணிக்குப் பெயரும் ஊரும் கொடுங்கள். வீரர்களைப் பின்னர் My Cricket → அணிகள் இல் சேர்க்கலாம்.",
   "got_it": "புரிந்தது",
   "ground_name": "மைதானத்தின் பெயர்",
   "ground_owner": "மைதான உரிமையாளர்",
@@ -347,7 +342,6 @@
   "not_valid": "செல்லாதது",
   "not_yet": "இன்னும் இல்லை",
   "notes": "குறிப்புகள்",
-  "ok": "சரி",
   "orange_cap": "ஆரஞ்சு கேப்",
   "overs": "ஓவர்கள்",
   "one_last_call": "கடைசி முடிவு",
@@ -496,14 +490,6 @@
       }
     }
   },
-  "errCouldNotCancel": "ரத்துசெய்ய முடியவில்லை: {error}",
-  "@errCouldNotCancel": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "errCouldNotPostReview": "மதிப்பாய்வை இட முடியவில்லை: {error}",
   "@errCouldNotPostReview": {
     "placeholders": {
@@ -628,7 +614,7 @@
   "@adminQueueHelp": {
     "placeholders": {}
   },
-  "cancellationPolicyConsent": "\"Pay & Book\" தட்டுவதன் மூலம் ரத்துக் கொள்கையை ஏற்கிறீர்கள் (24 மணி நேரத்திற்கு முன் முழு பணத்திருப்பம், 12 மணி நேரத்திற்கு முன் 50%, அதன் பின் திருப்பம் இல்லை).",
+  "cancellationPolicyConsent": "இந்த முன்பதிவை உறுதிசெய்வதன் மூலம் ரத்து கொள்கையை ஏற்கிறீர்கள்: ஸ்லாட்டுக்கு 24 மணி நேரம் முன் வரை முழு பணம் திரும்ப, 12 மணி நேரம் முன் வரை 50%, அதன் பிறகு திரும்பப் பெற முடியாது. ஆன்லைனில் செலுத்திய பணத்திற்கு மட்டுமே இது பொருந்தும்.",
   "@cancellationPolicyConsent": {
     "placeholders": {}
   },
@@ -730,7 +716,7 @@
       }
     }
   },
-  "teamsSavedCount": "{count} அணிகள் சேமிக்கப்பட்டன.",
+  "teamsSavedCount": "{count, plural, =1{1 அணி சேமிக்கப்பட்டது.} other{{count} அணிகள் சேமிக்கப்பட்டன.}}",
   "@teamsSavedCount": {
     "placeholders": {
       "count": {
@@ -738,7 +724,7 @@
       }
     }
   },
-  "scheduleReadyCount": "அட்டவணை தயார் · {count} ஆட்டங்கள் உருவாக்கப்பட்டன.",
+  "scheduleReadyCount": "அட்டவணை தயார் · {count, plural, =1{1 ஆட்டம்} other{{count} ஆட்டங்கள்}} உருவானது.",
   "@scheduleReadyCount": {
     "placeholders": {
       "count": {
@@ -757,7 +743,7 @@
       }
     }
   },
-  "cityAndPlayers": "{city} · {count} வீரர்கள்",
+  "cityAndPlayers": "{city} · {count, plural, =0{வீரர்கள் இல்லை} =1{1 வீரர்} other{{count} வீரர்கள்}}",
   "@cityAndPlayers": {
     "placeholders": {
       "city": {
@@ -919,7 +905,7 @@
       }
     }
   },
-  "umpireExpMatches": "{years} ஆண்டு · {matches} ஆட்டங்கள்",
+  "umpireExpMatches": "{years} ஆண்டு · {matches, plural, =1{1 ஆட்டம்} other{{matches} ஆட்டங்கள்}}",
   "@umpireExpMatches": {
     "placeholders": {
       "years": {
@@ -952,7 +938,7 @@
       }
     }
   },
-  "countMatches": "{count} ஆட்டங்கள்",
+  "countMatches": "{count, plural, =1{1 ஆட்டம்} other{{count} ஆட்டங்கள்}}",
   "@countMatches": {
     "placeholders": {
       "count": {
@@ -1063,5 +1049,747 @@
   "quickActionsBody": "ஆட்டம் தொடங்குங்கள், அணி உருவாக்குங்கள் அல்லது மைதானம் தேடுங்கள்.",
   "quickStartMatch": "ஆட்டத்தைத் தொடங்கு",
   "quickStartMatchSub": "அணிகள், டாஸ், நேரலை ஸ்கோரிங்",
-  "quickCreateTeamSub": "வீரர்களைச் சேர்த்து அணியைத் தொடங்குங்கள்"
+  "quickCreateTeamSub": "வீரர்களைச் சேர்த்து அணியைத் தொடங்குங்கள்",
+  "backToHome": "முகப்புக்குத் திரும்பு",
+  "scoringLeaveTitle": "ஸ்கோரிங்கை விட்டு வெளியேறவா?",
+  "scoringLeaveBody": "இதுவரை போடப்பட்ட ஒவ்வொரு பந்தும் இந்த ஃபோனில் சேமிக்கப்பட்டுள்ளது. பிறகு தொடர இடைநிறுத்துங்கள், அல்லது போட்டி முடியாது என்றால் கைவிடுங்கள்.",
+  "scoringAbandon": "போட்டியைக் கைவிடு",
+  "scoringPauseLeave": "இடைநிறுத்தி வெளியேறு",
+  "scoringKeepScoring": "ஸ்கோரிங்கைத் தொடர்",
+  "scoringAbandonConfirmTitle": "இந்தப் போட்டியைக் கைவிடவா?",
+  "scoringAbandonConfirmBody": "போட்டி முடிவின்றி மூடப்படும். இதை மாற்ற முடியாது.",
+  "matchAbandonedSnack": "போட்டி கைவிடப்பட்டது.",
+  "errCouldNotAbandon": "போட்டியைக் கைவிட முடியவில்லை: {error}",
+  "@errCouldNotAbandon": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "scoringEnterBatterName": "பேட்டரின் பெயரை உள்ளிடவும்",
+  "scoringBatterDuplicate": "\"{name}\" ஏற்கனவே பேட்டிங் செய்கிறார் அல்லது அவுட் ஆகிவிட்டார்",
+  "@scoringBatterDuplicate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scoringBowlerConsecutive": "{name} கடந்த ஓவரை வீசினார். வேறு பந்துவீச்சாளரைத் தேர்ந்தெடுக்கவும்.",
+  "@scoringBowlerConsecutive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scoringEnterBowlerName": "பந்துவீச்சாளரின் பெயரை உள்ளிடவும்",
+  "scoringOpenersSame": "இரண்டு தொடக்க வீரர்களும் வெவ்வேறு வீரர்களாக இருக்க வேண்டும்",
+  "scoringFirstInningsComplete": "முதல் இன்னிங்ஸ் முடிந்தது",
+  "scoringMatchComplete": "போட்டி முடிந்தது",
+  "scoringInningsLine": "{team}: {overs} ஓவர்களில் {runs}/{wickets}.",
+  "@scoringInningsLine": {
+    "placeholders": {
+      "team": {
+        "type": "String"
+      },
+      "runs": {
+        "type": "int"
+      },
+      "wickets": {
+        "type": "int"
+      },
+      "overs": {
+        "type": "String"
+      }
+    }
+  },
+  "scoringSetTargetBody": "இரண்டாவது இன்னிங்ஸைத் தொடங்குங்கள். இலக்கு: {target}.",
+  "@scoringSetTargetBody": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "scoringPublishResultBody": "இறுதி ஸ்கோர்கார்டைச் சேமித்து முடிவை வெளியிடுங்கள்.",
+  "scoringStartSecondInnings": "இரண்டாவது இன்னிங்ஸைத் தொடங்கு",
+  "scoringSaveFinish": "சேமித்து முடி",
+  "scoringWideTitle": "வைட் - கூடுதலாக எத்தனை ரன்கள்?",
+  "scoringNoBallTitle": "நோ-பால் - பேட்டில் இருந்து எத்தனை ரன்கள்?",
+  "scoringByeTitle": "பை - எத்தனை ரன்கள்?",
+  "scoringLegByeTitle": "லெக் பை - எத்தனை ரன்கள்?",
+  "wicketBowled": "போல்ட்",
+  "wicketCaught": "கேட்ச்",
+  "wicketLbw": "எல்பிடபிள்யூ",
+  "wicketRunOut": "ரன் அவுட்",
+  "wicketStumped": "ஸ்டம்ப்ட்",
+  "wicketHitWicket": "ஹிட் விக்கெட்",
+  "scoringWhoIsOut": "யார் ரன் அவுட்?",
+  "scoringStrikerLabel": "ஸ்ட்ரைக்கர்",
+  "scoringNonStrikerLabel": "நான்-ஸ்ட்ரைக்கர்",
+  "scoringOversCrr": "{overs} ஓவர்கள்  ·  CRR {crr}",
+  "@scoringOversCrr": {
+    "placeholders": {
+      "overs": {
+        "type": "String"
+      },
+      "crr": {
+        "type": "String"
+      }
+    }
+  },
+  "scoringBowlerFigures": "{overs} ஓவர்  ·  {runs, plural, =1{1 ரன்} other{{runs} ரன்கள்}}  ·  {wickets, plural, =1{1 விக்கெட்} other{{wickets} விக்கெட்டுகள்}}",
+  "@scoringBowlerFigures": {
+    "placeholders": {
+      "overs": {
+        "type": "String"
+      },
+      "runs": {
+        "type": "int"
+      },
+      "wickets": {
+        "type": "int"
+      }
+    }
+  },
+  "tabSummary": "சுருக்கம்",
+  "tabScorecard": "ஸ்கோர்கார்டு",
+  "tabCommentary": "வர்ணனை",
+  "badgeLive": "நேரலை",
+  "badgeFinal": "முடிந்தது",
+  "badgeAbandoned": "கைவிடப்பட்டது",
+  "badgeUpcoming": "வரவிருக்கிறது",
+  "matchAlertsOffTooltip": "போட்டி அறிவிப்புகளை நிறுத்து",
+  "matchAlertsOnTooltip": "போட்டி அறிவிப்புகளைப் பின்தொடர்",
+  "matchAlertsOffSnack": "போட்டி அறிவிப்புகள் நிறுத்தப்பட்டன.",
+  "matchAlertsOnSnack": "இந்தப் போட்டி தொடங்கும்போதோ விக்கெட் விழும்போதோ உங்களுக்கு அறிவிக்கப்படும்.",
+  "updatingLive": "நேரலையில் புதுப்பிக்கப்படுகிறது",
+  "followForAlerts": "அறிவிப்புகளுக்குப் பின்தொடருங்கள்",
+  "oversMatchLabel": "{count} ஓவர் போட்டி",
+  "@oversMatchLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "oversOfTotal": "{overs} / {total} ஓவர்",
+  "@oversOfTotal": {
+    "placeholders": {
+      "overs": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "oversLong": "{overs} ஓவர்கள்",
+  "@oversLong": {
+    "placeholders": {
+      "overs": {
+        "type": "String"
+      }
+    }
+  },
+  "resultAbandoned": "போட்டி கைவிடப்பட்டது - முடிவு இல்லை",
+  "noBattingFigures": "பேட்டிங் புள்ளிவிவரங்கள் இல்லை",
+  "scorerBarTitle": "இந்தப் போட்டியின் ஸ்கோரர் நீங்கள்",
+  "scorerBarResumeBody": "ஸ்கோர்கார்டு இந்த ஃபோனில் சேமிக்கப்பட்டுள்ளது. கடைசிப் பந்திலிருந்து தொடருங்கள்.",
+  "scorerBarNoSnapshotBody": "சேமிக்கப்பட்ட ஸ்கோர்கார்டு இந்த ஃபோனில் இல்லை. ஸ்கோரிங் செய்த ஃபோனில் தொடருங்கள், அல்லது போட்டி நேரலையாகக் காட்டப்படாமல் இருக்கக் கைவிடுங்கள்.",
+  "scoringResume": "ஸ்கோரிங்கைத் தொடர்",
+  "teamFallback": "அணி",
+  "batterFallback": "பேட்டர்",
+  "bowlerFallback": "பந்துவீச்சாளர்",
+  "authErrProfileLoad": "உங்கள் சுயவிவரத்தை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  "authErrSession": "உங்கள் உள்நுழைவு அமர்வை மீட்டெடுக்க முடியவில்லை.",
+  "authErrOtpSend": "குறியீட்டை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  "authErrOtpWrong": "குறியீடு தவறானது அல்லது காலாவதியானது. மீண்டும் முயற்சிக்கவும்.",
+  "authErrGoogle": "Google உள்நுழைவு தோல்வியடைந்தது. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+  "authErrProfileSave": "உங்கள் சுயவிவரத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  "loginSendingCode": "குறியீடு அனுப்பப்படுகிறது…",
+  "loginContinuePhone": "ஃபோன் எண்ணுடன் தொடர்",
+  "otpVerifying": "சரிபார்க்கப்படுகிறது…",
+  "otpVerifyContinue": "சரிபார்த்துத் தொடர்",
+  "otpResend": "குறியீட்டை மீண்டும் அனுப்பு",
+  "otpResendIn": "{seconds} வினாடிகளில் குறியீட்டை மீண்டும் அனுப்பலாம்",
+  "@otpResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpResent": "புதிய குறியீடு அனுப்பப்பட்டது.",
+  "routeFallbackTitle": "இந்தப் பக்கத்தைத் தனியாகத் திறக்க முடியாது",
+  "routeFallbackBody": "பக்கம் புதுப்பிக்கப்பட்டிருக்கலாம். முகப்புக்குச் சென்று அங்கிருந்து மீண்டும் திறக்கவும்.",
+  "bkSlotTimeOver": "நேரம் முடிந்துவிட்டது",
+  "bkSlotAlreadyBooked": "ஏற்கனவே முன்பதிவு செய்யப்பட்டது",
+  "bkRatePerHour": "₹{rate} / மணி",
+  "@bkRatePerHour": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "bkGroundBlockedDate": "மைதான உரிமையாளர் இந்த தேதியை மூடியுள்ளார்.",
+  "bkGroundNoHours": "இந்த மைதானத்திற்கு திறக்கும் நேரம் இன்னும் அமைக்கப்படவில்லை.",
+  "bkSlotsMustBeAdjacent": "ஸ்லாட்கள் தொடர்ச்சியாக இருக்க வேண்டும்; எனவே உங்கள் தேர்வு இந்த ஸ்லாட்டிலிருந்து தொடங்குகிறது.",
+  "bkOrderSummary": "ஆர்டர் சுருக்கம்",
+  "bkPaymentMethod": "கட்டண முறை",
+  "bkPayOnline": "ஆன்லைன் (UPI / கார்டு / நெட்பேங்கிங்)",
+  "bkPayOnlineSub": "Razorpay பாதுகாப்பான கட்டணம்",
+  "bkPayCash": "மைதானத்தில் ரொக்கம்",
+  "bkPayCashSub": "மைதானத்தில் செலுத்துங்கள். உரிமையாளர் ரொக்கத்தை உறுதிப்படுத்தும் வரை ஸ்லாட் உங்களுக்காக ஒதுக்கப்பட்டிருக்கும்.",
+  "bkOnlineAppOnly": "Android / iOS செயலியில் மட்டும் கிடைக்கும்",
+  "bkAddNote": "குறிப்பு சேர்க்கவும்",
+  "bkNoteHint": "எ.கா. \"தொடர் அரையிறுதி, சுமார் 25 வீரர்கள்\"",
+  "bkDate": "தேதி",
+  "bkTime": "நேரம்",
+  "bkDuration": "கால அளவு",
+  "bkHours": "{count, plural, =1{1 மணி நேரம்} other{{count} மணி நேரம்}}",
+  "@bkHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bkHoursMinutes": "{hours} ம {minutes} நி",
+  "@bkHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "bkTotalToPay": "செலுத்த வேண்டிய மொத்தம்",
+  "bkGroundCharges": "{hours} × ₹{rate}/மணி",
+  "@bkGroundCharges": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "bkFeeIncluded": "இந்த விலையில் {pct}% தள கட்டணம் ({fee}) ஏற்கனவே அடங்கும். கூடுதலாக எதுவும் சேர்க்கப்படாது.",
+  "@bkFeeIncluded": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "bkConfirmCash": "முன்பதிவை உறுதிசெய் · மைதானத்தில் ரொக்கம்",
+  "bkPayAndBook": "செலுத்தி முன்பதிவு செய் · {amount}",
+  "@bkPayAndBook": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bkSignInToBook": "முன்பதிவு செய்ய உள்நுழையவும்.",
+  "bkPaymentNotCompleted": "கட்டணம் நிறைவடையவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  "bkErrSlotTaken": "அந்த நேரத்தை வேறொருவர் இப்போதுதான் எடுத்துவிட்டார். வேறு ஸ்லாட்டைத் தேர்ந்தெடுக்கவும்.",
+  "bkErrSlotChanged": "இதை இப்போது இவ்வாறு முன்பதிவு செய்ய முடியாது — நேரம் கடந்துவிட்டது, தேதி மூடப்பட்டுள்ளது அல்லது விலை மாறியுள்ளது. திரும்பிச் சென்று மீண்டும் தேர்ந்தெடுக்கவும்.",
+  "bkErrNotFound": "இந்த பட்டியல் இனி கிடைக்காது.",
+  "bkErrGeneric": "முன்பதிவை முடிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+  "bkRazorpayDescription": "{name} மைதான முன்பதிவு",
+  "@bkRazorpayDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bkGround": "மைதானம்",
+  "bkAmountDue": "செலுத்த வேண்டிய தொகை",
+  "bkTotalPaid": "செலுத்திய மொத்தம்",
+  "bkPlatformFee": "தள கட்டணம்",
+  "bkOwnerPayout": "உரிமையாளர் பெறும் தொகை",
+  "bkUmpirePayout": "நடுவர் பெறும் தொகை",
+  "bkMethod": "முறை",
+  "bkMethodCashUmpire": "நடுவருக்கு ரொக்கம்",
+  "bkMethodOnline": "ஆன்லைன் (Razorpay)",
+  "bkPayment": "கட்டணம்",
+  "bkOrganizer": "ஏற்பாட்டாளர்",
+  "bkNote": "குறிப்பு",
+  "bkAmount": "தொகை",
+  "bkStatus": "நிலை",
+  "bkStatusHeld": "கட்டணத்திற்காக காத்திருக்கிறது",
+  "bkStatusPendingPayment": "ரொக்க கட்டணம் நிலுவையில்",
+  "bkStatusCancelled": "ரத்து செய்யப்பட்டது",
+  "bkStatusNoShow": "வரவில்லை",
+  "bkStatusDeclined": "நிராகரிக்கப்பட்டது",
+  "bkPayNotPaid": "இன்னும் செலுத்தப்படவில்லை",
+  "bkPayPaid": "செலுத்தப்பட்டது",
+  "bkPayFailed": "கட்டணம் தோல்வி",
+  "bkPayRefunded": "பணம் திரும்ப அளிக்கப்பட்டது",
+  "bkRefundNone": "பணம் திரும்ப இல்லை",
+  "bkRefundRequested": "பணம் திரும்ப அளிப்பு நடைபெறுகிறது",
+  "bkRefundFailed": "பணம் திரும்ப அளிப்பு தோல்வி — உதவியைத் தொடர்பு கொள்ளவும்",
+  "bkCancelRefundFull": "நீங்கள் {amount} ஆன்லைனில் செலுத்தியுள்ளீர்கள். முழுத் தொகையும் திரும்பக் கிடைக்கும்.",
+  "@bkCancelRefundFull": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bkCancelRefundPartial": "ஸ்லாட் 24 மணி நேரத்திற்குள் தொடங்குவதால் {amount} (50%) திரும்பக் கிடைக்கும்.",
+  "@bkCancelRefundPartial": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bkCancelRefundNone": "ஸ்லாட் 12 மணி நேரத்திற்குள் தொடங்குவதால் செலுத்திய தொகை திரும்பக் கிடைக்காது.",
+  "bkCancelNothingPaid": "இந்த முன்பதிவிற்கு எதுவும் செலுத்தப்படவில்லை; எனவே திரும்பப் பெற எதுவும் இல்லை. ஸ்லாட் விடுவிக்கப்படும்.",
+  "bkRateUmpire": "இந்த நடுவரை மதிப்பிடுங்கள்",
+  "bkRateGround": "இந்த மைதானத்தை மதிப்பிடுங்கள்",
+  "bkConfirming": "உறுதிப்படுத்துகிறது…",
+  "bkCashReceivedConfirm": "ரொக்கம் பெறப்பட்டது — முன்பதிவை உறுதிசெய்",
+  "bkClosing": "மூடுகிறது…",
+  "bkMatchPlayedClose": "போட்டி முடிந்தது — முன்பதிவை மூடு",
+  "bkCancelling": "ரத்து செய்கிறது…",
+  "bkSlotReserved": "ஸ்லாட் ஒதுக்கப்பட்டது",
+  "bkSuccessCash": "உங்கள் ஸ்லாட் ஒதுக்கப்பட்டுள்ளது. மைதானத்தில் ரொக்கம் செலுத்துங்கள்.",
+  "bkSuccessQr": "இந்த QR குறியீட்டை மைதானத்தில் காட்டுங்கள்.",
+  "bkViewBooking": "முன்பதிவைப் பார்",
+  "bkCopyDetails": "விவரங்களை நகலெடு",
+  "bkDetailsCopied": "விவரங்கள் நகலெடுக்கப்பட்டன.",
+  "bkTabMine": "நான் செய்தவை",
+  "bkTabIncoming": "பெறப்பட்டவை",
+  "bkEmptyMineTitle": "இன்னும் முன்பதிவுகள் இல்லை",
+  "bkEmptyMineBody": "மெனுவிலிருந்து மைதானங்களைப் பார்த்து முதல் ஸ்லாட்டை முன்பதிவு செய்யுங்கள்.",
+  "bkEmptyIncomingTitle": "வரும் முன்பதிவுகள் இல்லை",
+  "bkEmptyIncomingBody": "உங்கள் மைதானங்களில் அல்லது நடுவராக உங்களுக்காக செய்யப்பட்ட முன்பதிவுகள் இங்கே தோன்றும்.",
+  "bkUmpireNoRate": "இந்த நடுவர் இந்த நேரத்திற்கு கட்டணம் நிர்ணயிக்கவில்லை.",
+  "bkPayInCash": "ரொக்கமாக செலுத்துங்கள்",
+  "bkBookingBusy": "முன்பதிவு செய்கிறது…",
+  "bkBookForCash": "{amount}-க்கு முன்பதிவு · ரொக்கம்",
+  "@bkBookForCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bkWindowPassed": "இன்று ஏற்கனவே தொடங்கிவிட்டது",
+  "bkWindowHourly": "{label} ({hours} ம × ₹{rate})",
+  "@bkWindowHourly": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "bkWindowDayRate": "{label} (நாள் கட்டணம்)",
+  "@bkWindowDayRate": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "bkCouldNotLoadGround": "இந்த மைதானத்தை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+  "bkTabOverview": "மேலோட்டம்",
+  "bkTabCalendar": "நாட்காட்டி",
+  "bkTabReviews": "மதிப்புரைகள்",
+  "bkReviewCount": "{count, plural, =1{(1 மதிப்புரை)} other{({count} மதிப்புரைகள்)}}",
+  "@bkReviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bkRatingsNoText": "{count, plural, =1{1 மதிப்பீடு பதிவாகியுள்ளது; எழுதப்பட்ட மதிப்புரை இல்லை.} other{{count} மதிப்பீடுகள் பதிவாகியுள்ளன; எழுதப்பட்ட மதிப்புரைகள் இல்லை.}}",
+  "@bkRatingsNoText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bkReviewsAfterBooking": "முன்பதிவு முடிந்த பிறகு மதிப்புரைகள் இங்கே தோன்றும்.",
+  "bkCopyAddress": "முகவரியை நகலெடு",
+  "bkAddressCopied": "முகவரி நகலெடுக்கப்பட்டது. உங்கள் வரைபட செயலியில் ஒட்டவும்.",
+  "bkGroundDetailsCopied": "மைதான விவரங்கள் நகலெடுக்கப்பட்டன. பகிர எந்த அரட்டையிலும் ஒட்டவும்.",
+  "bkPayCashReceived": "ரொக்கம் பெறப்பட்டது",
+  "bkPayCashDue": "மைதானத்தில் ரொக்கம் செலுத்த வேண்டும்",
+  "bkPayNotNeeded": "செலுத்த எதுவும் இல்லை",
+  "homeGreetingMorning": "காலை வணக்கம்",
+  "homeGreetingAfternoon": "மதிய வணக்கம்",
+  "homeGreetingEvening": "மாலை வணக்கம்",
+  "homeHeroEyebrow": "உள்ளூர் கிரிக்கெட், புதிய உயரத்தில்",
+  "homeCreateMatch": "ஆட்டம் உருவாக்கு",
+  "myCricketTabTeams": "அணிகள்",
+  "myCricketTabCareer": "கேரியர்",
+  "careerYourCareer": "உங்கள் கேரியர்",
+  "careerAppearances": "மொத்த ஆட்டங்கள்",
+  "careerEmptyBody": "நீங்கள் இடம்பெற்ற ஆட்டம் முடிந்ததும் உங்கள் கேரியர் அட்டை தானாகப் புதுப்பிக்கப்படும்.",
+  "careerNoRecent": "சமீபத்திய ஆட்ட விவரங்கள் இன்னும் இல்லை.",
+  "careerRecentLine": "{runs, plural, =1{1 ஓட்டம்} other{{runs} ஓட்டங்கள்}} · {wickets, plural, =1{1 விக்கெட்} other{{wickets} விக்கெட்}} · {result}",
+  "@careerRecentLine": {
+    "placeholders": {
+      "runs": {
+        "type": "int"
+      },
+      "wickets": {
+        "type": "int"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "careerMatchFallback": "ஆட்டம்",
+  "careerVsTeam": "எதிர் {team}",
+  "@careerVsTeam": {
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "careerResultWon": "வெற்றி",
+  "careerResultLost": "தோல்வி",
+  "careerResultTied": "சமன்",
+  "careerResultPlayed": "ஆடினார்",
+  "styleRightHandBat": "வலது கை பேட்டர்",
+  "styleLeftHandBat": "இடது கை பேட்டர்",
+  "styleBowlNone": "பந்துவீசுவதில்லை",
+  "styleRightArmFast": "வலது கை வேகம்",
+  "styleRightArmMedium": "வலது கை மிதவேகம்",
+  "styleRightArmOffSpin": "வலது கை ஆஃப்-ஸ்பின்",
+  "styleLeftArmFast": "இடது கை வேகம்",
+  "styleLeftArmMedium": "இடது கை மிதவேகம்",
+  "styleLeftArmOrthodox": "இடது கை ஆர்த்தடாக்ஸ்",
+  "styleLeftArmChinaman": "இடது கை மணிக்கட்டு ஸ்பின்",
+  "profileSaving": "சுயவிவரம் சேமிக்கப்படுகிறது…",
+  "profileStartPlaying": "விளையாடத் தொடங்கு",
+  "squadErrEmptyName": "முதலில் வீரரின் பெயரை உள்ளிடவும்.",
+  "squadErrDuplicate": "{name} ஏற்கனவே இந்த அணியில் உள்ளார்.",
+  "@squadErrDuplicate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "squadRemoved": "{name} அணியிலிருந்து நீக்கப்பட்டார்.",
+  "@squadRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamCreating": "அணி உருவாகிறது…",
+  "reviewThisGround": "இந்த மைதானம்",
+  "reviewThisUmpire": "இந்த நடுவர்",
+  "reviewTapStar": "நட்சத்திரத்தைத் தட்டவும்",
+  "reviewPosting": "பதிவிடப்படுகிறது…",
+  "reviewPost": "மதிப்புரை பதிவிடு",
+  "reviewPoor": "மோசம்",
+  "reviewBelowAverage": "சராசரிக்குக் கீழ்",
+  "reviewDecent": "பரவாயில்லை",
+  "reviewGood": "நன்று",
+  "reviewExcellent": "மிகச் சிறப்பு",
+  "glSortRating": "மதிப்பீடு",
+  "glSortPrice": "விலை",
+  "glSortDistance": "தூரம்",
+  "glMaxPriceChip": "≤ ₹{price}/மணி",
+  "@glMaxPriceChip": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "glFromRate": "₹{rate}/மணி முதல்",
+  "@glFromRate": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "glFilterMaxPrice": "அதிகபட்ச விலை (₹/மணி)",
+  "pitchTurf": "டர்ஃப்",
+  "pitchMatting": "மேட்டிங்",
+  "pitchConcrete": "கான்கிரீட்",
+  "amenityFloodlights": "ஃப்ளட்லைட்",
+  "amenityPavilion": "பெவிலியன்",
+  "amenityParking": "பார்க்கிங்",
+  "amenityChangeRoom": "உடை மாற்றும் அறை",
+  "amenityCafeteria": "கஃபேட்டீரியா",
+  "amenityDrinkingWater": "குடிநீர்",
+  "tossStarting": "இன்னிங்ஸ் தொடங்குகிறது…",
+  "tossStartScoring": "ஸ்கோரிங் தொடங்கு",
+  "scNotOut": "ஆட்டமிழக்கவில்லை",
+  "scOut": "அவுட்",
+  "scBatterHeading": "பேட்டர்",
+  "scBowlerHeading": "பந்துவீச்சாளர்",
+  "scEconHeading": "எகா",
+  "trnFilterAll": "அனைத்தும்",
+  "trnFilterLive": "நேரலை",
+  "trnFilterUpcoming": "வரவிருப்பவை",
+  "trnFilterCompleted": "முடிந்தவை",
+  "trnEmptyTitle": "உள்ளூர் தொடரைத் தொடங்குங்கள்",
+  "trnEmptyFilteredTitle": "இந்த வடிப்பில் தொடர்கள் இல்லை",
+  "trnEmptyBody": "உங்கள் தொடரை உருவாக்கி, அணிகளைச் சேர்க்கவும்; அட்டவணையை CricketHub அமைக்கும்.",
+  "trnEmptyFilteredBody": "வேறு வடிப்பை முயலவும் அல்லது புதிய தொடரை உருவாக்கவும்.",
+  "trnDateTbc": "தேதி உறுதியாகவில்லை",
+  "trnStatusDone": "முடிந்தது",
+  "trnStatusOpen": "திறந்தது",
+  "trnStatusSetup": "அமைப்பு",
+  "trnPickStart": "தொடர் தொடங்கும் தேதி",
+  "trnPickEnd": "தொடர் முடியும் தேதி",
+  "trnErrName": "தொடரின் பெயரை உள்ளிடவும்.",
+  "trnErrLocation": "இடத்தைச் சேர்க்கவும்.",
+  "trnAddEndDate": "முடிவு தேதியைச் சேர்",
+  "trnRoundRobinHelp": "ஒவ்வொரு அணியும் மற்ற அணிகளுடன் ஒருமுறை ஆடும். புள்ளிகளும் NRR-உம் பட்டியலைத் தீர்மானிக்கும்.",
+  "trnKnockoutHelp": "ஒரு தோல்வியில் வெளியேற்றம். அணிகள் 4, 8, 16… இல்லையெனில் முன்னணி அணிகளுக்கு பை கிடைக்கும்.",
+  "trnCreating": "உருவாகிறது…",
+  "trnPointsRange": "0–20 மட்டும்",
+  "trnFixErrors": "சிவப்பில் குறிக்கப்பட்ட புலங்களைச் சரிசெய்யவும்.",
+  "trnFallbackName": "தொடர்",
+  "trnTabFixtures": "ஆட்டங்கள்",
+  "trnTabPoints": "புள்ளிகள்",
+  "trnTabLeaders": "முன்னணி",
+  "trnAddTeams": "அணிகளைச் சேர்",
+  "trnEditTeams": "திருத்து",
+  "trnBuilding": "அட்டவணை உருவாகிறது…",
+  "trnGenerateFixtures": "ஆட்டங்களை உருவாக்கு",
+  "trnRoundRobinRules": "பட்டியல் முடிந்த ஸ்கோர்கார்டுகளிலிருந்து சர்வரில் கணக்கிடப்படுகிறது. நெட் ரன் ரேட் மொத்த ஓட்டங்கள், சரியான பந்துகளை வைத்து; ஆல்-அவுட் இன்னிங்ஸ் முழு ஓவர்களாகக் கணக்கிடப்படும்.",
+  "trnKnockoutRules": "வென்ற அணி தானாக முன்னேறும். நாக்அவுட் ஆட்டம் சமனானால் யார் முன்னேறுவது என அமைப்பாளர் தேர்வு செய்வார்.",
+  "trnGenerateKnockoutBody": "CricketHub {count} அணிகளுக்கு நாக்அவுட் அட்டவணையை, தேவையான இடத்தில் பை உடன் அமைக்கும். பின்னர் திருத்த முடியாது.",
+  "@trnGenerateKnockoutBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trnGenerateRoundRobinBody": "CricketHub {count} அணிகளுக்கு ரவுண்ட்-ராபின் அட்டவணையை அமைக்கும். பின்னர் திருத்த முடியாது.",
+  "@trnGenerateRoundRobinBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trnTbd": "முடிவாகவில்லை",
+  "trnTeamA": "அணி A",
+  "trnTeamB": "அணி B",
+  "trnFixtureLive": "{score} · {overs} ஓவர் · நேரலை",
+  "@trnFixtureLive": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "overs": {
+        "type": "String"
+      }
+    }
+  },
+  "trnStartMatch": "ஆட்டம் தொடங்கு",
+  "trnLiveScore": "நேரலை ஸ்கோர்",
+  "trnDetails": "விவரங்கள்",
+  "trnDatesTba": "தேதிகள் விரைவில்",
+  "umpYearsUmpiring": "நடுவராக ஆண்டுகள்",
+  "umpMatchesOfficiated": "நடத்திய ஆட்டங்கள்",
+  "umpBookThis": "இந்த நடுவரை முன்பதிவு செய்",
+  "umpNotAvailable": "முன்பதிவுக்குக் கிடைக்கவில்லை",
+  "umpPerHour": "ஒரு மணிக்கு",
+  "umpPerDay": "ஒரு நாளுக்கு",
+  "umpLoadError": "நடுவர்களை ஏற்ற முடியவில்லை",
+  "umpEmptyCity": "{city} இல் இன்னும் நடுவர்கள் இல்லை",
+  "@umpEmptyCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "umpEmptyBody": "சரிபார்க்கப்பட்ட நடுவர்கள் பதிவு முடிந்ததும் இங்கே தோன்றுவர்.",
+  "dayToday": "இன்று",
+  "dayTomorrow": "நாளை",
+  "commonSaving": "சேமிக்கப்படுகிறது…",
+  "commonSaveChanges": "மாற்றங்களைச் சேமி",
+  "commonWorking": "செயல்படுகிறது…",
+  "commonNext": "அடுத்து",
+  "commonCouldNotLoad": "ஏற்ற முடியவில்லை",
+  "extraBye": "பை",
+  "extraLegBye": "லெக் பை",
+  "lstStatusDraft": "வரைவு",
+  "lstStatusPending": "மதிப்பாய்வில்",
+  "lstStatusActive": "செயலில்",
+  "lstStatusPaused": "இடைநிறுத்தம்",
+  "lstStatusBanned": "தடுக்கப்பட்டது",
+  "umpAvailable": "கிடைக்கும்",
+  "umpUnavailable": "கிடைக்காது",
+  "umpAwaitingCash": "ரொக்கத்திற்காகக் காத்திருப்பு",
+  "umpConfirmedSection": "உறுதியானவை",
+  "umpMatchesLabel": "ஆட்டங்கள்",
+  "frmNameRequired": "பெயர் தேவை.",
+  "frmUnder60": "60 எழுத்துகளுக்குள் வைக்கவும்.",
+  "frmUnder80": "80 எழுத்துகளுக்குள் வைக்கவும்.",
+  "frmUnder200": "200 எழுத்துகளுக்குள் வைக்கவும்.",
+  "frmWholeNumber": "முழு எண்ணை உள்ளிடவும்.",
+  "frmYearsRange": "0 முதல் 60 ஆண்டுகளுக்குள்.",
+  "frmHourlyPositive": "மணி கட்டணம் 0-க்கு மேல் இருக்க வேண்டும்.",
+  "frmTooHigh": "இது மிக அதிகமாகத் தெரிகிறது.",
+  "frmNotNegative": "எதிர்மறையாக இருக்கக் கூடாது.",
+  "frmGroundNameRequired": "மைதானத்தின் பெயர் தேவை.",
+  "frmMin3": "குறைந்தது 3 எழுத்துகள்.",
+  "frmAddressRequired": "முகவரி தேவை.",
+  "frmWholeRupees": "ரூபாயை முழு எண்ணாக உள்ளிடவும்.",
+  "frmMoreThanZero": "0-க்கு மேல் இருக்க வேண்டும்.",
+  "frmCloseAfterOpen": "மூடும் நேரம் திறக்கும் நேரத்திற்குப் பின் இருக்க வேண்டும்.",
+  "frmRoomForSlot": "குறைந்தது ஒரு {minutes} நிமிட ஸ்லாட்டுக்கு இடம் விடவும்.",
+  "@frmRoomForSlot": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "frmPhotoTooBig": "படம் {mb}MB — வரம்பு 5MB.",
+  "@frmPhotoTooBig": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "frmOnlyImages": "படங்களை மட்டுமே பதிவேற்ற முடியும்.",
+  "owDateReopened": "தேதி மீண்டும் திறக்கப்பட்டது.",
+  "owDateBlocked": "தேதி தடுக்கப்பட்டது.",
+  "owBlockedByOwner": "உரிமையாளர் தடுத்தார்",
+  "owBlocked": "தடுக்கப்பட்டது",
+  "owOpenNoBookings": "திறந்தது · இன்னும் முன்பதிவு இல்லை",
+  "owOpenBooked": "திறந்தது · {count} முன்பதிவு",
+  "@owOpenBooked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "owErrHours": "மூடும் நேரம் திறப்புக்குப் பின், ஒரு ஸ்லாட்டுக்கு இடத்துடன் இருக்க வேண்டும்.",
+  "owErrRates": "மணி கட்டணங்கள் பூஜ்யத்திற்கு மேல் இருக்க வேண்டும்.",
+  "owSubmittedNoPhotos": "மைதானம் சமர்ப்பிக்கப்பட்டது, ஆனால் படங்கள் பதிவேறவில்லை. Edit ground-இல் சேர்க்கவும்.",
+  "owSubmitted": "மைதானம் சமர்ப்பிக்கப்பட்டது — நிர்வாகி விரைவில் சரிபார்ப்பார்.",
+  "owCouldNotSave": "சேமிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+  "owSubmitForVerification": "சரிபார்ப்புக்குச் சமர்ப்பி",
+  "owMaxPhotos": "அதிகபட்சம் {count} படங்களைச் சேர்க்கலாம்.",
+  "@owMaxPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "owGalleryError": "கேலரியைத் திறக்க முடியவில்லை.",
+  "owStepBasics": "அடிப்படை விவரம்",
+  "owCityRequired": "ஊர் தேவை",
+  "owFullAddress": "முழு முகவரியை உள்ளிடவும்",
+  "owStepPricing": "விலை & நேரம்",
+  "owStepPitch": "பிட்ச் & வசதிகள்",
+  "owStepReview": "சரிபார்த்துச் சமர்ப்பி",
+  "owName": "பெயர்",
+  "owWeekday": "வார நாள்",
+  "owWeekend": "வார இறுதி",
+  "owHours": "நேரம்",
+  "owPitch": "பிட்ச்",
+  "owNone": "எதுவும் இல்லை",
+  "owNoPayouts": "இன்னும் பேஅவுட் இல்லை",
+  "owNoPayoutsBody": "உறுதியான முன்பதிவுகள் வந்ததும், வாராந்திர கணக்கு ஒவ்வொரு திங்களும் இங்கே தோன்றும்.",
+  "owPaid": "செலுத்தப்பட்டது",
+  "owPending": "நிலுவையில்",
+  "owBookings": "முன்பதிவுகள்",
+  "owGross": "மொத்தம்",
+  "owFee": "கட்டணம்",
+  "owNet": "நிகரம்",
+  "owSavedNoCover": "சேமிக்கப்பட்டது, ஆனால் புதிய முகப்புப் படம் பதிவேறவில்லை.",
+  "owGroundUpdated": "மைதானம் புதுப்பிக்கப்பட்டது.",
+  "owCoverPhoto": "முகப்புப் படம்",
+  "owChangeCover": "முகப்பை மாற்று",
+  "owNewCoverPicked": "புதிய முகப்பு தேர்வானது",
+  "owPricing": "விலை",
+  "owOpeningHours": "திறந்திருக்கும் நேரம்",
+  "owQrHelp": "குறியீடு சரியானதாகவும் உங்கள் மைதானத்துக்குரியதாகவும் இருந்தால் மட்டுமே முன்பதிவு உறுதியாகும்.",
+  "admTabGrounds": "மைதானங்கள்",
+  "admGroundsEmptyBody": "மைதான உரிமையாளர்களின் புதிய சமர்ப்பிப்புகள் இங்கே தோன்றும்.",
+  "admUmpiresEmptyBody": "புதிய நடுவர் சுயவிவரங்கள் சரிபார்ப்புக்காக இங்கே தோன்றும்.",
+  "admGroundLive": "{name} இப்போது செயலில் உள்ளது.",
+  "@admGroundLive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "admGroundSentBack": "{name} உரிமையாளருக்குத் திருப்பி அனுப்பப்பட்டது.",
+  "@admGroundSentBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "admUmpireLive": "{name} இப்போது முன்பதிவுகளை ஏற்கலாம்.",
+  "@admUmpireLive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "admUmpireSentBack": "{name} திருத்தங்களுக்காகத் திருப்பி அனுப்பப்பட்டார்.",
+  "@admUmpireSentBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "admApprovePublish": "ஒப்புதல் அளித்து வெளியிடு",
+  "admApproveUmpire": "நடுவரை அங்கீகரி",
+  "admWeekendRate": "₹{rate}/மணி வார இறுதி",
+  "@admWeekendRate": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "frmFileEmpty": "இந்தக் கோப்பு காலியாக உள்ளது.",
+  "authErrInvalidPhone": "இந்த மொபைல் எண் சரியில்லை. சரிபார்த்து மீண்டும் முயலவும்.",
+  "authErrTooMany": "அதிக முயற்சிகள். சில நிமிடங்கள் கழித்து மீண்டும் முயலவும்.",
+  "authErrNetwork": "இணைய இணைப்பு இல்லை. நெட்வொர்க்கைச் சரிபார்த்து மீண்டும் முயலவும்.",
+  "scoringBowlerNameHint": "பந்துவீச்சாளர் பெயர்"
 }
