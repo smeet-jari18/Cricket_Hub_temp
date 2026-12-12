@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
 import '../../models/booking_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/booking_service.dart';
@@ -70,7 +71,7 @@ class UmpireBookingRequestsScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             children: [
               if (pending.isNotEmpty) ...[
-                const _SectionLabel('AWAITING CASH'),
+                _SectionLabel(l10n.umpAwaitingCash),
                 const SizedBox(height: 10),
                 for (final b in pending)
                   Padding(
@@ -99,7 +100,7 @@ class UmpireBookingRequestsScreen extends StatelessWidget {
                 ),
               if (confirmed.isNotEmpty) ...[
                 const SizedBox(height: 12),
-                const _SectionLabel('CONFIRMED'),
+                _SectionLabel(l10n.umpConfirmedSection),
                 const SizedBox(height: 10),
                 for (final b in confirmed)
                   Padding(
@@ -254,7 +255,7 @@ class _RequestCardState extends State<_RequestCard> {
               children: [
                 Expanded(
                   child: Text(
-                    _b.organizerName.isEmpty ? 'Organizer' : _b.organizerName,
+                    _b.organizerName.isEmpty ? l10n.bkOrganizer : _b.organizerName,
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -266,7 +267,7 @@ class _RequestCardState extends State<_RequestCard> {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    _b.status.replaceAll('_', ' '),
+                    bookingStatusText(l10n, _b.status),
                     style: TextStyle(
                       fontSize: 9,
                       fontWeight: FontWeight.w800,
@@ -277,9 +278,9 @@ class _RequestCardState extends State<_RequestCard> {
               ],
             ),
             const SizedBox(height: 8),
-            _row(Icons.event_rounded, '${_b.date} · ${_b.slotStart}–${_b.slotEnd}'),
-            _row(Icons.timer_outlined, '${_b.durationMinutes} min'),
-            _row(Icons.payments_outlined, '${_b.amountDisplay} · cash on ground'),
+            _row(Icons.event_rounded, '${bookingDateText(context, _b.date)} · ${_b.slotStart}–${_b.slotEnd}'),
+            _row(Icons.timer_outlined, durationText(l10n, _b.durationMinutes)),
+            _row(Icons.payments_outlined, '${_b.amountDisplay} · ${l10n.bkPayCash}'),
             if (widget.actionable) ...[
               const SizedBox(height: 10),
               SizedBox(
@@ -288,7 +289,7 @@ class _RequestCardState extends State<_RequestCard> {
                   onPressed: _busy ? null : _confirmCash,
                   icon: const Icon(Icons.check_rounded, size: 18),
                   label: Text(
-                    _busy ? 'Confirming…' : 'Cash received — confirm',
+                    _busy ? l10n.bkConfirming : l10n.bkCashReceivedConfirm,
                   ),
                 ),
               ),

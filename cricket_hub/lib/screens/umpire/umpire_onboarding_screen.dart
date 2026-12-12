@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/app_constants.dart';
 import '../../core/app_theme.dart';
+import '../../core/form_error_text.dart';
 import '../../models/umpire_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/photo_picker.dart';
@@ -71,7 +72,9 @@ class _UmpireOnboardingScreenState extends State<UmpireOnboardingScreen> {
       if (problem != null) {
         if (!mounted) return;
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(problem)));
+            .showSnackBar(SnackBar(
+          content: Text(formErrorText(l10n, problem) ?? problem),
+        ));
         return;
       }
       setState(() => _photo = picked);

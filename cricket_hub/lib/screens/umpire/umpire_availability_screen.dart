@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/app_constants.dart';
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
 import '../../models/ground_model.dart';
 import '../../models/umpire_model.dart';
 import '../../services/umpire_service.dart';
@@ -105,11 +106,11 @@ class _BodyState extends State<_Body> {
               return Card(
                 child: ListTile(
                   title: Text(
-                    _label(date, i),
+                    _label(context, date, i),
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   subtitle: Text(
-                    blocked ? 'Unavailable' : 'Available',
+                    blocked ? l10n.umpUnavailable : l10n.umpAvailable,
                     style: TextStyle(
                       fontSize: 12,
                       color: blocked ? AppTheme.danger : AppTheme.textSecondary,
@@ -134,18 +135,10 @@ class _BodyState extends State<_Body> {
     );
   }
 
-  static String _label(DateTime d, int index) {
-    if (index == 0) return 'Today';
-    if (index == 1) return 'Tomorrow';
-    const names = [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday',
-    ];
-    return '${names[d.weekday - 1]} · ${d.day}/${d.month}';
+  static String _label(BuildContext context, DateTime d, int index) {
+    final l10n = AppLocalizations.of(context);
+    if (index == 0) return l10n.dayToday;
+    if (index == 1) return l10n.dayTomorrow;
+    return formatLocalized(context, 'EEEE · d MMM', d);
   }
 }

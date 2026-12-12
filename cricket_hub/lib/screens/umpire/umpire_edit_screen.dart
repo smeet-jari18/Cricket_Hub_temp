@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/form_error_text.dart';
 import '../../models/umpire_model.dart';
 import '../../services/umpire_service.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -116,7 +117,7 @@ class _BodyState extends State<_Body> {
               controller: _name,
               textCapitalization: TextCapitalization.words,
               decoration: InputDecoration(labelText: l10n.profileDisplayName),
-              validator: validateUmpireName,
+              validator: (v) => formErrorText(l10n, validateUmpireName(v)),
             ),
             const SizedBox(height: 14),
             TextFormField(
@@ -135,7 +136,7 @@ class _BodyState extends State<_Body> {
               decoration: InputDecoration(
                 labelText: l10n.experience_years,
               ),
-              validator: validateUmpireExperience,
+              validator: (v) => formErrorText(l10n, validateUmpireExperience(v)),
             ),
             const SizedBox(height: 14),
             TextFormField(
@@ -145,7 +146,7 @@ class _BodyState extends State<_Body> {
                 labelText: l10n.hourly_rate,
                 prefixText: '₹ ',
               ),
-              validator: validateUmpireHourly,
+              validator: (v) => formErrorText(l10n, validateUmpireHourly(v)),
             ),
             const SizedBox(height: 14),
             TextFormField(
@@ -156,7 +157,7 @@ class _BodyState extends State<_Body> {
                 prefixText: '₹ ',
                 helperText: l10n.k_0_full_day_booking_not_offered,
               ),
-              validator: validateUmpireDay,
+              validator: (v) => formErrorText(l10n, validateUmpireDay(v)),
             ),
             const SizedBox(height: 12),
             Text(
@@ -171,7 +172,7 @@ class _BodyState extends State<_Body> {
           padding: const EdgeInsets.all(16),
           child: ElevatedButton(
             onPressed: _busy ? null : _save,
-            child: Text(_busy ? 'Saving…' : 'Save changes'),
+            child: Text(_busy ? l10n.commonSaving : l10n.commonSaveChanges),
           ),
         ),
       ),

@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../core/app_constants.dart';
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
+import '../../core/ist_clock.dart';
 import '../../models/umpire_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/booking_service.dart';
@@ -79,6 +81,14 @@ class UmpireBookingWindow {
 
   int get hours => durationMinutes ~/ 60;
 
+  /// True when this window has already begun on the day [dayOffset] days
+  /// from today (only ever true for today). [now] is the wall clock in India.
+  bool hasStarted({required int dayOffset, required DateTime now}) {
+    if (dayOffset > 0) return false;
+    final parts = start.split(':');
+    final startMinutes = int.parse(parts[0]) * 60 + int.parse(parts[1]);
+    return now.hour * 60 + now.minute >= startMinutes;
+  }
 
   /// Base price in paise, before the platform fee.
   ///
@@ -147,49 +157,49 @@ class _BookingBodyState extends State<_BookingBody> {
       '${dt.month.toString().padLeft(2, '0')}-'
       '${dt.day.toString().padLeft(2, '0')}';
 
-  static const List<String> _weekdayShort = [
-    'Mon',
-    'Tue',
-    'Wed',
-    'Thu',
-    'Fri',
-    'Sat',
-    'Sun',
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _selectFirstOpenWindow();
+  }
 
-  static const List<String> _monthShort = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
+  bool _started(UmpireBookingWindow w) =>
+      w.hasStarted(dayOffset: _dayOffset, now: istNow());
+
+  /// Keeps the selection on a window that can still be booked.
+  void _selectFirstOpenWindow() {
+    if (!_started(_window)) return;
+    for (final w in UmpireBookingWindow.all) {
+      if (!_started(w)) {
+        _window = w;
+        return;
+      }
+    }
+  }
 
   int get _basePaise => _window.basePricePaise(
         hourlyRate: _umpire.hourlyRate,
         dayRate: _umpire.dayRate,
       );
 
-  String get _rupees => '₹${(_basePaise / 100).round()}';
+  String get _rupees => rupees(_basePaise);
 
   Future<void> _book() async {
     final l10n = AppLocalizations.of(context);
     final user = context.read<AuthProvider>().appUser;
     if (user == null) {
-      _snack('Please sign in first.');
+      _snack(l10n.commonPleaseSignIn);
       return;
     }
-    final date = _iso(DateTime.now().add(Duration(days: _dayOffset)));
+    final today = istToday();
+    final date = _iso(DateTime(today.year, today.month, today.day + _dayOffset));
     final base = _basePaise;
     if (base <= 0) {
-      _snack('This umpire has no rate set for this window.');
+      _snack(l10n.bkUmpireNoRate);
+      return;
+    }
+    if (_started(_window)) {
+      _snack(l10n.bkErrSlotChanged);
       return;
     }
     final fee = _window.platformFeePaise(
@@ -217,7 +227,7 @@ class _BookingBodyState extends State<_BookingBody> {
         builder: (ctx) => AlertDialog(
           title: Text(l10n.umpire_requested),
           content: Text(
-            l10n.payCashHelp('₹$_rupees', _umpire.displayName),
+            l10n.payCashHelp(_rupees, _umpire.displayName),
           ),
           actions: [
             TextButton(
@@ -230,7 +240,7 @@ class _BookingBodyState extends State<_BookingBody> {
       if (mounted) Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
-      _snack('Could not book: $e');
+      _snack(bookingErrorText(l10n, e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -249,7 +259,8 @@ class _BookingBodyState extends State<_BookingBody> {
       hourlyRate: umpire.hourlyRate,
       dayRate: umpire.dayRate,
     );
-    final today = DateTime.now();
+    final today = istToday();
+    final canBook = base > 0 && !_started(_window);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.bookUmpireName(umpire.displayName))),
@@ -273,10 +284,13 @@ class _BookingBodyState extends State<_BookingBody> {
               itemCount: _daysShown,
               separatorBuilder: (_, __) => const SizedBox(width: 8),
               itemBuilder: (context, i) {
-                final day = today.add(Duration(days: i));
+                final day = DateTime(today.year, today.month, today.day + i);
                 final selected = i == _dayOffset;
                 return InkWell(
-                  onTap: () => setState(() => _dayOffset = i),
+                  onTap: () => setState(() {
+                    _dayOffset = i;
+                    _selectFirstOpenWindow();
+                  }),
                   borderRadius: BorderRadius.circular(12),
                   child: Container(
                     width: 60,
@@ -292,7 +306,7 @@ class _BookingBodyState extends State<_BookingBody> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          _weekdayShort[day.weekday - 1],
+                          formatLocalized(context, 'EEE', day),
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
@@ -313,7 +327,7 @@ class _BookingBodyState extends State<_BookingBody> {
                           ),
                         ),
                         Text(
-                          _monthShort[day.month - 1],
+                          formatLocalized(context, 'MMM', day),
                           style: TextStyle(
                             fontSize: 10,
                             color: selected
@@ -347,7 +361,8 @@ class _BookingBodyState extends State<_BookingBody> {
                 hourlyRate: umpire.hourlyRate,
                 dayRate: umpire.dayRate,
                 selected: w.id == _window.id,
-                onTap: () => setState(() => _window = w),
+                started: _started(w),
+                onTap: _started(w) ? null : () => setState(() => _window = w),
               ),
             ),
           const SizedBox(height: 16),
@@ -368,18 +383,30 @@ class _BookingBodyState extends State<_BookingBody> {
                   ),
                   const SizedBox(height: 10),
                   _moneyRow(
-                    '${_window.labelOf(l10n)} (${_window.hours}h × ₹${umpire.hourlyRate})',
-                    '₹${(base / 100).round()}',
-                  ),
-                  _moneyRow(
-                    'Platform fee (${(AppConstants.platformFeePct * 100).round()}%)',
-                    '₹${(fee / 100).round()}',
+                    // A full day billed at the day rate is not "hours × rate".
+                    _window.isFullDay && umpire.dayRate > 0
+                        ? l10n.bkWindowDayRate(_window.labelOf(l10n))
+                        : l10n.bkWindowHourly(
+                            _window.labelOf(l10n),
+                            _window.hours,
+                            umpire.hourlyRate,
+                          ),
+                    rupees(base),
                   ),
                   const Divider(height: 18),
-                  _moneyRow(
-                    'Pay in cash',
-                    '₹${(base / 100).round()}',
-                    bold: true,
+                  _moneyRow(l10n.bkPayInCash, rupees(base), bold: true),
+                  const SizedBox(height: 6),
+                  // The fee comes out of the umpire's share; the organizer
+                  // pays the amount above and nothing more.
+                  Text(
+                    l10n.bkFeeIncluded(
+                      (AppConstants.platformFeePct * 100).round(),
+                      rupees(fee),
+                    ),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppTheme.textSecondary,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -418,8 +445,8 @@ class _BookingBodyState extends State<_BookingBody> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: ElevatedButton(
-            onPressed: _busy || base <= 0 ? null : _book,
-            child: Text(_busy ? 'Booking…' : 'Book for $_rupees · pay cash'),
+            onPressed: _busy || !canBook ? null : _book,
+            child: Text(_busy ? l10n.bkBookingBusy : l10n.bkBookForCash(_rupees)),
           ),
         ),
       ),
@@ -460,6 +487,7 @@ class _WindowTile extends StatelessWidget {
     required this.hourlyRate,
     required this.dayRate,
     required this.selected,
+    required this.started,
     required this.onTap,
   });
 
@@ -467,7 +495,10 @@ class _WindowTile extends StatelessWidget {
   final int hourlyRate;
   final int dayRate;
   final bool selected;
-  final VoidCallback onTap;
+
+  /// The window already began today, so it can no longer be booked.
+  final bool started;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -476,7 +507,9 @@ class _WindowTile extends StatelessWidget {
       hourlyRate: hourlyRate,
       dayRate: dayRate,
     );
-    return InkWell(
+    return Opacity(
+      opacity: started ? 0.45 : 1,
+      child: InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Container(
@@ -509,7 +542,13 @@ class _WindowTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    l10n.windowLabel(window.start, window.end, window.hours),
+                    started
+                        ? l10n.bkWindowPassed
+                        : l10n.windowLabel(
+                            window.start,
+                            window.end,
+                            window.hours,
+                          ),
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppTheme.textSecondary,
@@ -519,11 +558,12 @@ class _WindowTile extends StatelessWidget {
               ),
             ),
             Text(
-              '₹${(price / 100).round()}',
+              rupees(price),
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
           ],
         ),
+      ),
       ),
     );
   }

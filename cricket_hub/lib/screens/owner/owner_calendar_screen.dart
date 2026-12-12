@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
 import '../../models/ground_model.dart';
 import '../../services/ground_service.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -81,7 +82,7 @@ class _BodyState extends State<_Body> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(blocked ? 'Date re-opened.' : 'Date blocked.'),
+          content: Text(blocked ? l10n.owDateReopened : l10n.owDateBlocked),
         ),
       );
     } catch (e) {
@@ -118,7 +119,7 @@ class _BodyState extends State<_Body> {
             onPressed: () => Navigator.pop(
               ctx,
               controller.text.trim().isEmpty
-                  ? 'Blocked by owner'
+                  ? _defaultReason
                   : controller.text.trim(),
             ),
             child: Text(l10n.block_date),
@@ -184,17 +185,15 @@ class _BodyState extends State<_Body> {
                     ),
                   ),
                   title: Text(
-                    _label(date, i),
+                    _label(context, date, i),
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   subtitle: Text(
                     blocked
-                        ? (day?.blockReason?.isNotEmpty ?? false)
-                            ? day!.blockReason!
-                            : 'Blocked'
+                        ? _reasonText(l10n, day?.blockReason)
                         : booked == 0
-                            ? 'Open · no bookings yet'
-                            : 'Open · $booked booked',
+                            ? l10n.owOpenNoBookings
+                            : l10n.owOpenBooked(booked),
                     style: const TextStyle(fontSize: 12),
                   ),
                   trailing: busy
@@ -216,18 +215,20 @@ class _BodyState extends State<_Body> {
     );
   }
 
-  static String _label(DateTime d, int index) {
-    if (index == 0) return 'Today';
-    if (index == 1) return 'Tomorrow';
-    const names = [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday',
-    ];
-    return names[d.weekday - 1];
+  /// Saved with the day when the owner gives no reason of their own. It is
+  /// data (players' phones read it too), so it stays English in Firestore and
+  /// is translated only when shown.
+  static const _defaultReason = 'Blocked by owner';
+
+  static String _reasonText(AppLocalizations l10n, String? reason) {
+    if (reason == null || reason.isEmpty) return l10n.owBlocked;
+    return reason == _defaultReason ? l10n.owBlockedByOwner : reason;
+  }
+
+  static String _label(BuildContext context, DateTime d, int index) {
+    final l10n = AppLocalizations.of(context);
+    if (index == 0) return l10n.dayToday;
+    if (index == 1) return l10n.dayTomorrow;
+    return formatLocalized(context, 'EEEE · d MMM', d);
   }
 }

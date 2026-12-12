@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/form_error_text.dart';
 import '../../models/ground_model.dart';
 import '../../services/ground_service.dart';
 import '../../services/photo_picker.dart';
@@ -100,7 +101,9 @@ class _OwnerEditGroundScreenState extends State<OwnerEditGroundScreen> {
         contentType: picked.contentType,
       );
       if (problem != null) {
-        messenger.showSnackBar(SnackBar(content: Text(problem)));
+        messenger.showSnackBar(
+          SnackBar(content: Text(formErrorText(l10n, problem) ?? problem)),
+        );
         return;
       }
       setState(() => _newCover = picked);
@@ -135,7 +138,9 @@ class _OwnerEditGroundScreenState extends State<OwnerEditGroundScreen> {
     );
     if (hoursError != null) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(hoursError)));
+          .showSnackBar(SnackBar(
+        content: Text(formErrorText(l10n, hoursError) ?? hoursError),
+      ));
       return;
     }
 
@@ -185,8 +190,8 @@ class _OwnerEditGroundScreenState extends State<OwnerEditGroundScreen> {
       messenger.showSnackBar(
         SnackBar(
           content: Text(coverFailed
-              ? 'Saved, but the new cover photo could not be uploaded.'
-              : 'Ground updated.'),
+              ? l10n.owSavedNoCover
+              : l10n.owGroundUpdated),
         ),
       );
     } catch (e) {
@@ -213,7 +218,7 @@ class _OwnerEditGroundScreenState extends State<OwnerEditGroundScreen> {
               controller: _name,
               textCapitalization: TextCapitalization.words,
               decoration: InputDecoration(labelText: l10n.ground_name),
-              validator: validateGroundName,
+              validator: (v) => formErrorText(l10n, validateGroundName(v)),
             ),
             const SizedBox(height: 14),
             TextFormField(
@@ -223,10 +228,10 @@ class _OwnerEditGroundScreenState extends State<OwnerEditGroundScreen> {
                 labelText: l10n.address,
                 alignLabelWithHint: true,
               ),
-              validator: validateGroundAddress,
+              validator: (v) => formErrorText(l10n, validateGroundAddress(v)),
             ),
             const SizedBox(height: 20),
-            const _Label('COVER PHOTO'),
+            _Label(l10n.owCoverPhoto),
             const SizedBox(height: 10),
             Row(
               children: [
@@ -250,13 +255,13 @@ class _OwnerEditGroundScreenState extends State<OwnerEditGroundScreen> {
                   child: OutlinedButton.icon(
                     onPressed: _busy ? null : _pickCover,
                     icon: const Icon(Icons.add_a_photo_outlined, size: 18),
-                    label: Text(_newCover == null ? 'Change cover' : 'New cover picked'),
+                    label: Text(_newCover == null ? l10n.owChangeCover : l10n.owNewCoverPicked),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 20),
-            const _Label('PRICING'),
+            _Label(l10n.owPricing),
             const SizedBox(height: 10),
             TextFormField(
               controller: _weekday,
@@ -265,7 +270,7 @@ class _OwnerEditGroundScreenState extends State<OwnerEditGroundScreen> {
                 labelText: l10n.weekday_rate_per_hour,
                 prefixText: '₹ ',
               ),
-              validator: validateGroundPrice,
+              validator: (v) => formErrorText(l10n, validateGroundPrice(v)),
             ),
             const SizedBox(height: 14),
             TextFormField(
@@ -275,7 +280,7 @@ class _OwnerEditGroundScreenState extends State<OwnerEditGroundScreen> {
                 labelText: l10n.weekend_rate_per_hour,
                 prefixText: '₹ ',
               ),
-              validator: validateGroundPrice,
+              validator: (v) => formErrorText(l10n, validateGroundPrice(v)),
             ),
             const SizedBox(height: 14),
             TextFormField(
@@ -286,10 +291,11 @@ class _OwnerEditGroundScreenState extends State<OwnerEditGroundScreen> {
                 prefixText: '₹ ',
                 helperText: l10n.k_0_full_day_booking_not_offered,
               ),
-              validator: (v) => validateGroundPrice(v, allowZero: true),
+              validator: (v) =>
+                  formErrorText(l10n, validateGroundPrice(v, allowZero: true)),
             ),
             const SizedBox(height: 20),
-            const _Label('OPENING HOURS'),
+            _Label(l10n.owOpeningHours),
             const SizedBox(height: 10),
             Row(
               children: [
@@ -323,7 +329,7 @@ class _OwnerEditGroundScreenState extends State<OwnerEditGroundScreen> {
           padding: const EdgeInsets.all(16),
           child: ElevatedButton(
             onPressed: _busy ? null : _save,
-            child: Text(_busy ? 'Saving…' : 'Save changes'),
+            child: Text(_busy ? l10n.commonSaving : l10n.commonSaveChanges),
           ),
         ),
       ),

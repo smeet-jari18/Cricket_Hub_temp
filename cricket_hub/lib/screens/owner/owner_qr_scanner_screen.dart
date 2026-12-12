@@ -173,8 +173,7 @@ class _OwnerQrScannerScreenState extends State<OwnerQrScannerScreen> {
       color: AppTheme.textPrimary,
       icon: Icons.qr_code_scanner_rounded,
       title: l10n.point_at_the_organizer_s_qr,
-      body: 'The booking is confirmed only if the code is valid and belongs '
-          'to one of your grounds.',
+      body: l10n.owQrHelp,
     );
   }
 

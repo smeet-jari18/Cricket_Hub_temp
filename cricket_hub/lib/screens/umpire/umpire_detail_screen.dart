@@ -63,9 +63,9 @@ class _Body extends StatelessWidget {
             title: l10n.experience,
             child: Column(
               children: [
-                _row('Years umpiring', '${umpire.experienceYears}'),
-                _row('Matches officiated', '${umpire.matchesOfficiated}'),
-                _row('City', umpire.city),
+                _row(l10n.umpYearsUmpiring, '${umpire.experienceYears}'),
+                _row(l10n.umpMatchesOfficiated, '${umpire.matchesOfficiated}'),
+                _row(l10n.city, umpire.city),
               ],
             ),
           ),
@@ -140,8 +140,8 @@ class _Body extends StatelessWidget {
                 icon: const Icon(Icons.event_available_rounded, size: 18),
                 label: Text(
                   umpire.isActive
-                      ? 'Book this umpire'
-                      : 'Not available for booking',
+                      ? l10n.umpBookThis
+                      : l10n.umpNotAvailable,
                 ),
               ),
               const SizedBox(height: 6),
@@ -187,6 +187,7 @@ class _Hero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -238,9 +239,9 @@ class _Hero extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _stat('₹${umpire.hourlyRate}', 'per hour'),
+              _stat('₹${umpire.hourlyRate}', l10n.umpPerHour),
               Container(width: 1, height: 28, color: Colors.white24),
-              _stat('₹${umpire.dayRate}', 'per day'),
+              _stat('₹${umpire.dayRate}', l10n.umpPerDay),
             ],
           ),
         ],
@@ -355,7 +356,7 @@ class _ReviewsCard extends StatelessWidget {
                                 const SizedBox(width: 8),
                                 Text(
                                   r.reviewerName.isEmpty
-                                      ? 'Player'
+                                      ? l10n.menuPlayer
                                       : r.reviewerName,
                                   style: const TextStyle(
                                     fontSize: 12,

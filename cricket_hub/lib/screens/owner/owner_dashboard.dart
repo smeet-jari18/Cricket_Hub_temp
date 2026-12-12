@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/label_text.dart';
 import '../../models/booking_model.dart';
 import '../../models/ground_model.dart';
 import '../../providers/auth_provider.dart';
@@ -379,7 +380,7 @@ class _GroundRow extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  ground.status.replaceAll('_', ' '),
+                  listingStatusText(l10n, ground.status),
                   style: TextStyle(
                     fontSize: 9,
                     fontWeight: FontWeight.w800,

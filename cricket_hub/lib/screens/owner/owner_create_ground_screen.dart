@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../core/app_constants.dart';
 import '../../core/app_theme.dart';
+import '../../core/form_error_text.dart';
+import '../../core/label_text.dart';
 import '../../models/ground_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/photo_picker.dart';
@@ -83,17 +85,18 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
   }
 
   bool _validateStep() {
+    final l10n = AppLocalizations.of(context);
     if (_step == 0) {
       return _formKey.currentState?.validate() ?? false;
     }
     if (_step == 1) {
       if (!_hoursValid) {
-        _snack('Closing time must be after opening, with room for one slot.');
+        _snack(l10n.owErrHours);
         return false;
       }
       for (final c in [_weekday, _weekend]) {
         if ((int.tryParse(c.text.trim()) ?? 0) <= 0) {
-          _snack('Hourly rates must be greater than zero.');
+          _snack(l10n.owErrRates);
           return false;
         }
       }
@@ -106,6 +109,7 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
   }
 
   Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context);
     final user = context.read<AuthProvider>().appUser;
     if (user == null) return;
 
@@ -166,13 +170,10 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
 
       if (!mounted) return;
       Navigator.pop(context);
-      _snack(photosFailed
-          ? 'Ground submitted, but the photos could not be uploaded. '
-              'Add them from Edit ground.'
-          : 'Ground submitted — an admin will verify it shortly.');
+      _snack(photosFailed ? l10n.owSubmittedNoPhotos : l10n.owSubmitted);
     } catch (e) {
       if (!mounted) return;
-      _snack('Could not save: $e');
+      _snack(l10n.owCouldNotSave);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -235,10 +236,10 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
                         },
                   child: Text(
                     _busy
-                        ? 'Saving…'
+                        ? l10n.commonSaving
                         : _step == _steps - 1
-                            ? 'Submit for verification'
-                            : 'Next',
+                            ? l10n.owSubmitForVerification
+                            : l10n.commonNext,
                   ),
                 ),
               ),
@@ -250,8 +251,9 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
   }
 
   Future<void> _addPhotos() async {
+    final l10n = AppLocalizations.of(context);
     if (_photos.length >= PhotoRules.maxGroundPhotos) {
-      _snack('You can add up to ${PhotoRules.maxGroundPhotos} photos.');
+      _snack(l10n.owMaxPhotos(PhotoRules.maxGroundPhotos));
       return;
     }
     try {
@@ -262,12 +264,12 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
         contentType: picked.contentType,
       );
       if (problem != null) {
-        _snack(problem);
+        _snack(formErrorText(l10n, problem) ?? problem);
         return;
       }
       setState(() => _photos.add(picked));
     } catch (e) {
-      if (mounted) _snack('Could not open the gallery: $e');
+      if (mounted) _snack(l10n.owGalleryError);
     }
   }
 
@@ -278,13 +280,13 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const _StepTitle('Basics'),
+            _StepTitle(l10n.owStepBasics),
             TextFormField(
               controller: _name,
               textCapitalization: TextCapitalization.words,
               decoration: InputDecoration(labelText: l10n.ground_name),
               validator: (v) => (v == null || v.trim().length < 3)
-                  ? 'Enter at least 3 characters'
+                  ? l10n.frmMin3
                   : null,
             ),
             const SizedBox(height: 12),
@@ -292,7 +294,7 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
               controller: _city,
               decoration: InputDecoration(labelText: l10n.city),
               validator: (v) => (v == null || v.trim().isEmpty)
-                  ? 'City is required'
+                  ? l10n.owCityRequired
                   : null,
             ),
             const SizedBox(height: 12),
@@ -305,7 +307,7 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
                 alignLabelWithHint: true,
               ),
               validator: (v) => (v == null || v.trim().length < 8)
-                  ? 'Enter the full address'
+                  ? l10n.owFullAddress
                   : null,
             ),
           ],
@@ -315,7 +317,7 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const _StepTitle('Pricing & hours'),
+            _StepTitle(l10n.owStepPricing),
             Row(
               children: [
                 Expanded(
@@ -391,7 +393,7 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const _StepTitle('Pitch & amenities'),
+            _StepTitle(l10n.owStepPitch),
             Text(
               l10n.pitch_type,
               style: const TextStyle(fontSize: 13, color: AppTheme.textSecondary),
@@ -402,7 +404,7 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
               children: [
                 for (final p in AppConstants.pitchTypes)
                   ChoiceChip(
-                    label: Text(p[0].toUpperCase() + p.substring(1)),
+                    label: Text(pitchTypeText(l10n, p)),
                     selected: _pitchType == p,
                     onSelected: (_) => setState(() => _pitchType = p),
                   ),
@@ -420,7 +422,7 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
               children: [
                 for (final a in AppConstants.standardAmenities)
                   FilterChip(
-                    label: Text(a.replaceAll('_', ' ')),
+                    label: Text(amenityText(l10n, a)),
                     selected: _amenities.contains(a),
                     onSelected: (on) => setState(() {
                       if (on) {
@@ -455,23 +457,25 @@ class _OwnerCreateGroundScreenState extends State<OwnerCreateGroundScreen> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const _StepTitle('Review & submit'),
+            _StepTitle(l10n.owStepReview),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   children: [
-                    _ReviewRow('Name', _name.text.trim()),
-                    _ReviewRow('City', _city.text.trim()),
-                    _ReviewRow('Address', _address.text.trim()),
-                    _ReviewRow('Weekday', '₹${_weekday.text.trim()} / hr'),
-                    _ReviewRow('Weekend', '₹${_weekend.text.trim()} / hr'),
-                    _ReviewRow('Hours', '${_hhmm(_open)} – ${_hhmm(_close)}'),
-                    _ReviewRow('Slot length', '$_slotMinutes min'),
-                    _ReviewRow('Pitch', _pitchType),
+                    _ReviewRow(l10n.owName, _name.text.trim()),
+                    _ReviewRow(l10n.city, _city.text.trim()),
+                    _ReviewRow(l10n.address, _address.text.trim()),
+                    _ReviewRow(l10n.owWeekday, l10n.hourlyRate(int.tryParse(_weekday.text.trim()) ?? 0)),
+                    _ReviewRow(l10n.owWeekend, l10n.hourlyRate(int.tryParse(_weekend.text.trim()) ?? 0)),
+                    _ReviewRow(l10n.owHours, '${_hhmm(_open)} – ${_hhmm(_close)}'),
+                    _ReviewRow(l10n.slot_length, l10n.minutesShort(_slotMinutes)),
+                    _ReviewRow(l10n.owPitch, pitchTypeText(l10n, _pitchType)),
                     _ReviewRow(
-                      'Amenities',
-                      _amenities.isEmpty ? 'None' : _amenities.join(', '),
+                      l10n.amenities,
+                      _amenities.isEmpty
+                          ? l10n.owNone
+                          : _amenities.map((a) => amenityText(l10n, a)).join(', '),
                     ),
                   ],
                 ),

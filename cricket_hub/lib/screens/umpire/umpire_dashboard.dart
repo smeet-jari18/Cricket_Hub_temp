@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/label_text.dart';
 import '../../models/umpire_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/umpire_service.dart';
@@ -117,7 +118,7 @@ class _Dashboard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  umpire.status.replaceAll('_', ' ').toUpperCase(),
+                  listingStatusText(l10n, umpire.status).toUpperCase(),
                   style: const TextStyle(
                     fontSize: 10,
                     letterSpacing: 1.2,
@@ -143,11 +144,11 @@ class _Dashboard extends StatelessWidget {
                 const SizedBox(height: 16),
                 Row(
                   children: [
-                    _stat('${umpire.matchesOfficiated}', 'matches'),
+                    _stat('${umpire.matchesOfficiated}', l10n.umpMatchesLabel),
                     const SizedBox(width: 28),
-                    _stat('₹${umpire.hourlyRate}', 'per hour'),
+                    _stat('₹${umpire.hourlyRate}', l10n.umpPerHour),
                     const SizedBox(width: 28),
-                    _stat('₹${umpire.dayRate}', 'per day'),
+                    _stat('₹${umpire.dayRate}', l10n.umpPerDay),
                   ],
                 ),
               ],

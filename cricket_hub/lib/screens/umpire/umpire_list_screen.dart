@@ -59,8 +59,8 @@ class _UmpireListScreenState extends State<UmpireListScreen> {
         stream: context.read<UmpireService>().umpiresByCityStream(_city),
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return _msg(Icons.error_outline_rounded, 'Could not load umpires',
-                '${snapshot.error}');
+            return _msg(Icons.error_outline_rounded, l10n.umpLoadError,
+                l10n.checkConnection);
           }
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -69,8 +69,8 @@ class _UmpireListScreenState extends State<UmpireListScreen> {
           if (umpires.isEmpty) {
             return _msg(
               Icons.record_voice_over_outlined,
-              'No umpires in $_city yet',
-              'Verified umpires appear here once they finish onboarding.',
+              l10n.umpEmptyCity(_city),
+              l10n.umpEmptyBody,
             );
           }
           return ListView.separated(
@@ -151,7 +151,7 @@ class _UmpireCard extends StatelessWidget {
                   children: [
                     Text(
                       umpire.displayName.isEmpty
-                          ? 'Umpire'
+                          ? l10n.umpire
                           : umpire.displayName,
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),

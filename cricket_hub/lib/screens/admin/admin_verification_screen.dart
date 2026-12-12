@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/label_text.dart';
 import '../../models/ground_model.dart';
 import '../../models/umpire_model.dart';
 import '../../providers/auth_provider.dart';
@@ -98,10 +99,10 @@ class _AdminTabs extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.menuVerificationQueue),
-          bottom: const TabBar(
+          bottom: TabBar(
             tabs: [
-              Tab(text: 'Grounds'),
-              Tab(text: 'Umpires'),
+              Tab(text: l10n.admTabGrounds),
+              Tab(text: l10n.umpiresTitle),
             ],
           ),
         ),
@@ -140,7 +141,7 @@ class _GroundQueue extends StatelessWidget {
           return _Empty(
             icon: Icons.stadium_outlined,
             title: l10n.no_grounds_waiting,
-            body: 'New submissions from ground owners will appear here.',
+            body: l10n.admGroundsEmptyBody,
           );
         }
         return ListView.builder(
@@ -183,8 +184,8 @@ class _GroundCardState extends State<_GroundCard> {
         SnackBar(
           content: Text(
             approve
-                ? '${widget.ground.name} is live.'
-                : '${widget.ground.name} sent back to the owner.',
+                ? l10n.admGroundLive(widget.ground.name)
+                : l10n.admGroundSentBack(widget.ground.name),
           ),
         ),
       );
@@ -216,9 +217,9 @@ class _GroundCardState extends State<_GroundCard> {
               spacing: 6,
               runSpacing: 6,
               children: [
-                _Pill(g.pitchType.toUpperCase()),
-                _Pill('₹${g.priceWeekdayHourly}/hr'),
-                _Pill('₹${g.priceWeekendHourly}/wknd'),
+                _Pill(pitchTypeText(l10n, g.pitchType).toUpperCase()),
+                _Pill(l10n.hourlyRate(g.priceWeekdayHourly)),
+                _Pill(l10n.admWeekendRate(g.priceWeekendHourly)),
                 _Pill('${g.openTime}–${g.closeTime}'),
               ],
             ),
@@ -235,7 +236,7 @@ class _GroundCardState extends State<_GroundCard> {
                 Expanded(
                   child: FilledButton(
                     onPressed: _busy ? null : () => _decide(approve: true),
-                    child: Text(_busy ? 'Working…' : 'Approve & publish'),
+                    child: Text(_busy ? l10n.commonWorking : l10n.admApprovePublish),
                   ),
                 ),
               ],
@@ -271,7 +272,7 @@ class _UmpireQueue extends StatelessWidget {
           return _Empty(
             icon: Icons.record_voice_over_outlined,
             title: l10n.no_umpires_waiting,
-            body: 'New umpire profiles will appear here for verification.',
+            body: l10n.admUmpiresEmptyBody,
           );
         }
         return ListView.builder(
@@ -314,8 +315,8 @@ class _UmpireCardState extends State<_UmpireCard> {
         SnackBar(
           content: Text(
             approve
-                ? '${widget.umpire.displayName} can take bookings now.'
-                : '${widget.umpire.displayName} sent back for edits.',
+                ? l10n.admUmpireLive(widget.umpire.displayName)
+                : l10n.admUmpireSentBack(widget.umpire.displayName),
           ),
         ),
       );
@@ -375,7 +376,7 @@ class _UmpireCardState extends State<_UmpireCard> {
                 Expanded(
                   child: FilledButton(
                     onPressed: _busy ? null : () => _decide(approve: true),
-                    child: Text(_busy ? 'Working…' : 'Approve umpire'),
+                    child: Text(_busy ? l10n.commonWorking : l10n.admApproveUmpire),
                   ),
                 ),
               ],

@@ -29,8 +29,8 @@ class OwnerEarningsScreen extends StatelessWidget {
               stream: context.read<PayoutService>().payoutWeeksStream(uid),
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
-                  return _msg(Icons.error_outline_rounded, 'Could not load',
-                      '${snapshot.error}');
+                  return _msg(Icons.error_outline_rounded,
+                      l10n.commonCouldNotLoad, l10n.checkConnection);
                 }
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
@@ -39,9 +39,8 @@ class OwnerEarningsScreen extends StatelessWidget {
                 if (weeks.isEmpty) {
                   return _msg(
                     Icons.account_balance_wallet_outlined,
-                    'No payouts yet',
-                    'Your weekly settlement appears here every Monday once '
-                        'you have confirmed bookings.',
+                    l10n.owNoPayouts,
+                    l10n.owNoPayoutsBody,
                   );
                 }
 
@@ -219,7 +218,7 @@ class _WeekCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    week.isSettled ? 'PAID' : 'PENDING',
+                    week.isSettled ? l10n.owPaid : l10n.owPending,
                     style: TextStyle(
                       fontSize: 9,
                       fontWeight: FontWeight.w800,
@@ -233,10 +232,10 @@ class _WeekCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _Cell('Bookings', '${week.bookingCount}'),
-                _Cell('Gross', week.grossDisplay),
-                _Cell('Fee', week.feeDisplay),
-                _Cell('Net', week.netDisplay, bold: true),
+                _Cell(l10n.owBookings, '${week.bookingCount}'),
+                _Cell(l10n.owGross, week.grossDisplay),
+                _Cell(l10n.owFee, week.feeDisplay),
+                _Cell(l10n.owNet, week.netDisplay, bold: true),
               ],
             ),
           ],
