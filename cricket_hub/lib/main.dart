@@ -67,6 +67,7 @@ import 'services/team_service.dart';
 import 'services/tournament_service.dart';
 import 'services/umpire_service.dart';
 import 'core/build_info.dart';
+import 'widgets/route_fallback_screen.dart';
 
 /// ================================================
 /// CricketHub — Phase 1 + Phase 2 + Phase 3
@@ -253,15 +254,28 @@ class CricketHubApp extends StatelessWidget {
           // These three take a typed argument from Navigator.pushNamed, so
           // they are built from ModalRoute here (the remaining Phase-3
           // screens read their own arguments inside build()).
-          GroundDetailScreen.route: (ctx) => GroundDetailScreen(
-                groundId: ModalRoute.of(ctx)!.settings.arguments as String,
-              ),
-          BookingCheckoutScreen.route: (ctx) => BookingCheckoutScreen(
-                args: ModalRoute.of(ctx)!.settings.arguments as CheckoutArgs,
-              ),
-          BookingSuccessScreen.route: (ctx) => BookingSuccessScreen(
-                bookingId: ModalRoute.of(ctx)!.settings.arguments as String,
-              ),
+          //
+          // The argument is missing when the page is opened without going
+          // through the app (a browser refresh, a pasted link) - show a way
+          // home instead of crashing on a null.
+          GroundDetailScreen.route: (ctx) {
+            final arg = ModalRoute.of(ctx)?.settings.arguments;
+            return arg is String
+                ? GroundDetailScreen(groundId: arg)
+                : const RouteFallbackScreen();
+          },
+          BookingCheckoutScreen.route: (ctx) {
+            final arg = ModalRoute.of(ctx)?.settings.arguments;
+            return arg is CheckoutArgs
+                ? BookingCheckoutScreen(args: arg)
+                : const RouteFallbackScreen();
+          },
+          BookingSuccessScreen.route: (ctx) {
+            final arg = ModalRoute.of(ctx)?.settings.arguments;
+            return arg is String
+                ? BookingSuccessScreen(bookingId: arg)
+                : const RouteFallbackScreen();
+          },
 
           GroundCalendarScreen.route: (_) => const GroundCalendarScreen(),
           BookingDetailScreen.route: (_) => const BookingDetailScreen(),
@@ -275,9 +289,12 @@ class CricketHubApp extends StatelessWidget {
           OwnerEarningsScreen.route: (_) => const OwnerEarningsScreen(),
           OwnerQrScannerScreen.route: (_) => const OwnerQrScannerScreen(),
           // Takes a typed argument from Navigator.pushNamed (see _GroundRow).
-          OwnerEditGroundScreen.route: (ctx) => OwnerEditGroundScreen(
-                ground: ModalRoute.of(ctx)!.settings.arguments as Ground,
-              ),
+          OwnerEditGroundScreen.route: (ctx) {
+            final arg = ModalRoute.of(ctx)?.settings.arguments;
+            return arg is Ground
+                ? OwnerEditGroundScreen(ground: arg)
+                : const RouteFallbackScreen();
+          },
 
           // Platform admin
           AdminVerificationScreen.route: (_) =>

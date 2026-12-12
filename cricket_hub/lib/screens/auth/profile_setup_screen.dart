@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
 import '../../providers/auth_provider.dart';
+import '../../core/auth_error_text.dart';
+import '../../core/label_text.dart';
 import '../home/main_shell.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -56,7 +58,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
             bowlingStyle: _bowlingStyle,
           );
       if (!mounted) return;
-      Navigator.pushReplacementNamed(context, MainShell.route);
+      Navigator.pushNamedAndRemoveUntil(
+          context, MainShell.route, (_) => false);
     } catch (_) {
       // AuthProvider displays the save error inline.
     }
@@ -133,7 +136,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                           items: _battingOptions
                               .map((style) => DropdownMenuItem(
                                     value: style,
-                                    child: Text(style),
+                                    child: Text(battingStyleText(l10n, style)),
                                   ))
                               .toList(),
                           onChanged: (value) {
@@ -152,7 +155,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                           items: _bowlingOptions
                               .map((style) => DropdownMenuItem(
                                     value: style,
-                                    child: Text(style),
+                                    child: Text(bowlingStyleText(l10n, style)),
                                   ))
                               .toList(),
                           onChanged: (value) {
@@ -164,7 +167,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         if (auth.errorMessage != null) ...[
                           const SizedBox(height: 12),
                           Text(
-                            auth.errorMessage!,
+                            authErrorText(l10n, auth) ?? '',
                             style: const TextStyle(
                               color: Color(0xFFB42318),
                               fontSize: 12,
@@ -185,8 +188,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                                 )
                               : const Icon(Icons.sports_cricket),
                           label: Text(auth.isLoading
-                              ? 'Saving profile…'
-                              : 'Start playing'),
+                              ? l10n.profileSaving
+                              : l10n.profileStartPlaying),
                         ),
                       ],
                     ),

@@ -1,10 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
 import '../../providers/auth_provider.dart';
-import '../home/main_shell.dart';
-import 'profile_setup_screen.dart';
+import '../../core/auth_error_text.dart';
+import '../splash_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 /// Six-digit phone verification step.
@@ -22,6 +25,28 @@ class _OtpScreenState extends State<OtpScreen> {
   String _verificationId = '';
   String _phoneNumber = '';
 
+  /// Seconds before "Resend code" is offered again.
+  static const int _resendCooldown = 30;
+  int _resendIn = _resendCooldown;
+  Timer? _resendTimer;
+  bool _argsRead = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _startResendTimer();
+  }
+
+  void _startResendTimer() {
+    _resendTimer?.cancel();
+    _resendIn = _resendCooldown;
+    _resendTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) return;
+      setState(() => _resendIn -= 1);
+      if (_resendIn <= 0) timer.cancel();
+    });
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -31,10 +56,22 @@ class _OtpScreenState extends State<OtpScreen> {
       _verificationId = (args['verificationId'] ?? '') as String;
       _phoneNumber = (args['phoneNumber'] ?? '') as String;
     }
+    if (_argsRead) return;
+    _argsRead = true;
+    if (_verificationId.isEmpty) {
+      // Opened without a code request (e.g. the browser tab was refreshed):
+      // there is nothing to verify here, so start again from the beginning.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        Navigator.pushNamedAndRemoveUntil(
+            context, SplashScreen.route, (_) => false);
+      });
+    }
   }
 
   @override
   void dispose() {
+    _resendTimer?.cancel();
     _otpController.dispose();
     super.dispose();
   }
@@ -52,10 +89,26 @@ class _OtpScreenState extends State<OtpScreen> {
     final ok = await auth.verifyOtp(_verificationId, _otpController.text);
     if (!mounted || !ok) return;
 
-    Navigator.pushReplacementNamed(
-      context,
-      auth.needsProfileSetup ? ProfileSetupScreen.route : MainShell.route,
-    );
+    // Clear Login + OTP from the stack. The splash then sends a new player
+    // to profile setup and everyone else home, once the profile has loaded.
+    Navigator.pushNamedAndRemoveUntil(
+        context, SplashScreen.route, (_) => false);
+  }
+
+  void _resend() {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final auth = context.read<AuthProvider>();
+    auth.clearError();
+    auth.sendOtp(_phoneNumber, onCodeSent: (verificationId) {
+      if (!mounted) return;
+      setState(() {
+        _verificationId = verificationId;
+        _otpController.clear();
+      });
+      _startResendTimer();
+      messenger.showSnackBar(SnackBar(content: Text(l10n.otpResent)));
+    });
   }
 
   @override
@@ -108,6 +161,9 @@ class _OtpScreenState extends State<OtpScreen> {
                           controller: _otpController,
                           autofocus: true,
                           keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
                           textInputAction: TextInputAction.done,
                           onSubmitted: (_) => _verify(),
                           maxLength: 6,
@@ -125,7 +181,7 @@ class _OtpScreenState extends State<OtpScreen> {
                         if (auth.errorMessage != null) ...[
                           const SizedBox(height: 12),
                           Text(
-                            auth.errorMessage!,
+                            authErrorText(l10n, auth) ?? '',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               color: Color(0xFFB42318),
@@ -147,8 +203,17 @@ class _OtpScreenState extends State<OtpScreen> {
                                 )
                               : const Icon(Icons.verified_outlined),
                           label: Text(auth.isLoading
-                              ? 'Verifying…'
-                              : 'Verify and continue'),
+                              ? l10n.otpVerifying
+                              : l10n.otpVerifyContinue),
+                        ),
+                        const SizedBox(height: 6),
+                        TextButton(
+                          onPressed: _resendIn > 0 || auth.isLoading
+                              ? null
+                              : _resend,
+                          child: Text(_resendIn > 0
+                              ? l10n.otpResendIn(_resendIn)
+                              : l10n.otpResend),
                         ),
                       ],
                     ),

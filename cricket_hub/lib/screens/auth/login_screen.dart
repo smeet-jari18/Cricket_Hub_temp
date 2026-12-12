@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/player_hero_banner.dart';
-import '../home/main_shell.dart';
+import '../../core/auth_error_text.dart';
+import '../splash_screen.dart';
 import 'otp_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -22,6 +24,10 @@ class _LoginScreenState extends State<LoginScreen> {
   final _phoneController = TextEditingController();
   static const String _countryCode = '+91';
 
+  /// Indian mobile numbers: exactly ten digits, starting 6-9. (`int.tryParse`
+  /// also accepted "+123456789" and "-123456789".)
+  static final RegExp _mobilePattern = RegExp(r'^[6-9][0-9]{9}$');
+
   @override
   void dispose() {
     _phoneController.dispose();
@@ -34,7 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
     auth.clearError();
 
     final phone = _phoneController.text.trim().replaceAll(RegExp(r'\s+'), '');
-    if (phone.length != 10 || int.tryParse(phone) == null) {
+    if (!_mobilePattern.hasMatch(phone)) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.loginErrMobile)),
       );
@@ -105,6 +111,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             controller: _phoneController,
                             keyboardType: TextInputType.phone,
                             maxLength: 10,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
                             textInputAction: TextInputAction.done,
                             onSubmitted: (_) => _sendOtp(),
                             style: const TextStyle(
@@ -134,7 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
-                                      auth.errorMessage!,
+                                      authErrorText(l10n, auth) ?? '',
                                       style: const TextStyle(
                                         color: Color(0xFFB42318),
                                         fontSize: 12,
@@ -159,8 +168,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                 : const Icon(Icons.arrow_forward_rounded,
                                     size: 19),
                             label: Text(auth.isLoading
-                                ? 'Sending code…'
-                                : 'Continue with phone'),
+                                ? l10n.loginSendingCode
+                                : l10n.loginContinuePhone),
                           ),
                         ],
                       ),
@@ -194,8 +203,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                 .read<AuthProvider>()
                                 .signInWithGoogle();
                             if (ok && context.mounted) {
-                              Navigator.pushReplacementNamed(
-                                  context, MainShell.route);
+                              // The splash decides between profile setup
+                              // and home once the profile has loaded.
+                              Navigator.pushNamedAndRemoveUntil(context,
+                                  SplashScreen.route, (_) => false);
                             }
                           },
                     icon: const Icon(Icons.account_circle_outlined),

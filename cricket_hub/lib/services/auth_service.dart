@@ -31,7 +31,7 @@ class AuthService {
   Future<void> sendOtp({
     required String phoneNumber,
     required void Function(String verificationId) onCodeSent,
-    required void Function(String message) onError,
+    required void Function(String message, String code) onError,
   }) async {
     await _auth.verifyPhoneNumber(
       phoneNumber: phoneNumber.trim(),
@@ -44,7 +44,7 @@ class AuthService {
       },
 
       verificationFailed: (FirebaseAuthException e) {
-        onError(e.message ?? 'Phone verification failed. Try again.');
+        onError(e.message ?? 'Phone verification failed. Try again.', e.code);
       },
 
       codeSent: (String verificationId, int? resendToken) {

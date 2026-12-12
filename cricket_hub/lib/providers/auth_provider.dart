@@ -6,6 +6,20 @@ import 'package:flutter/foundation.dart';
 import '../models/app_user.dart';
 import '../services/auth_service.dart';
 
+/// What went wrong, as a code the UI translates (the provider has no
+/// BuildContext, so it must not hold user-facing sentences).
+enum AuthError {
+  profileLoad,
+  sessionRestore,
+  otpSend,
+  otpInvalidPhone,
+  otpTooMany,
+  network,
+  otpWrong,
+  googleSignIn,
+  profileSave,
+}
+
 /// Central auth state for the whole app (Provider).
 /// Screens call: `context.watch<AuthProvider>()`
 class AuthProvider extends ChangeNotifier {
@@ -17,6 +31,7 @@ class AuthProvider extends ChangeNotifier {
   bool _authInitialized = false;
   bool _profileLoaded = false;
   String? _errorMessage;
+  AuthError? _errorCode;
 
   StreamSubscription<User?>? _authSubscription;
   StreamSubscription<AppUser?>? _profileSubscription;
@@ -25,6 +40,10 @@ class AuthProvider extends ChangeNotifier {
   AppUser? get appUser => _appUser;
   bool get isLoading => _loading;
   String? get errorMessage => _errorMessage;
+
+  /// Set for the app's own failures. Null when [errorMessage] is a message
+  /// that came straight from Firebase (e.g. "invalid phone number").
+  AuthError? get errorCode => _errorCode;
   bool get isLoggedIn => _firebaseUser != null;
 
   /// Splash waits for Firebase Auth and, when signed in, the profile document.
@@ -54,6 +73,7 @@ class AuthProvider extends ChangeNotifier {
             onError: (Object error) {
               _profileLoaded = true;
               _errorMessage = 'Could not load your profile. Please try again.';
+              _errorCode = AuthError.profileLoad;
               notifyListeners();
             },
           );
@@ -66,6 +86,7 @@ class AuthProvider extends ChangeNotifier {
         _authInitialized = true;
         _profileLoaded = true;
         _errorMessage = 'Could not restore your sign-in session.';
+        _errorCode = AuthError.sessionRestore;
         notifyListeners();
       },
     );
@@ -83,12 +104,15 @@ class AuthProvider extends ChangeNotifier {
           _setLoading(false);
           onCodeSent(verificationId);
         },
-        onError: (message) {
-          _setError(message);
+        onError: (message, code) {
+          // Firebase's own text is English and often technical ("Error",
+          // "internal-error"), so the screen gets a reason it can translate.
+          debugPrint('sendOtp failed [$code]: $message');
+          _setError(message, _otpSendError(code));
         },
       );
     } catch (e) {
-      _setError('Could not send OTP. Please try again.');
+      _setError('Could not send OTP. Please try again.', AuthError.otpSend);
     }
   }
 
@@ -99,7 +123,7 @@ class AuthProvider extends ChangeNotifier {
       _setLoading(false);
       return true;
     } catch (e) {
-      _setError('Wrong OTP or expired. Please try again.');
+      _setError('Wrong OTP or expired. Please try again.', AuthError.otpWrong);
       return false;
     }
   }
@@ -111,7 +135,8 @@ class AuthProvider extends ChangeNotifier {
       _setLoading(false);
       return true;
     } catch (e) {
-      _setError('Google sign-in failed. Check your connection and try again.');
+      _setError('Google sign-in failed. Check your connection and try again.',
+          AuthError.googleSignIn);
       return false;
     }
   }
@@ -130,7 +155,8 @@ class AuthProvider extends ChangeNotifier {
       );
       _setLoading(false);
     } catch (e) {
-      _setError('Could not save your profile. Please try again.');
+      _setError('Could not save your profile. Please try again.',
+          AuthError.profileSave);
       rethrow;
     }
   }
@@ -139,18 +165,38 @@ class AuthProvider extends ChangeNotifier {
 
   void _setLoading(bool value) {
     _loading = value;
-    if (value) _errorMessage = null;
+    if (value) {
+      _errorMessage = null;
+      _errorCode = null;
+    }
     notifyListeners();
   }
 
-  void _setError(String message) {
+  static AuthError _otpSendError(String code) {
+    switch (code) {
+      case 'invalid-phone-number':
+      case 'missing-phone-number':
+        return AuthError.otpInvalidPhone;
+      case 'too-many-requests':
+      case 'quota-exceeded':
+        return AuthError.otpTooMany;
+      case 'network-request-failed':
+        return AuthError.network;
+      default:
+        return AuthError.otpSend;
+    }
+  }
+
+  void _setError(String message, [AuthError? code]) {
     _loading = false;
     _errorMessage = message;
+    _errorCode = code;
     notifyListeners();
   }
 
   void clearError() {
     _errorMessage = null;
+    _errorCode = null;
     notifyListeners();
   }
 

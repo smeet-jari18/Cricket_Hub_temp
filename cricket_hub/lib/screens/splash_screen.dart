@@ -29,7 +29,10 @@ class SplashScreen extends StatelessWidget {
             : auth.needsProfileSetup
                 ? ProfileSetupScreen.route
                 : MainShell.route;
-        Navigator.pushReplacementNamed(context, destination);
+        // Clear the whole stack: nothing (not the splash, and not a page the
+        // browser restored after a refresh) may stay underneath, or "back to
+        // home" later lands on the wrong screen.
+        Navigator.pushNamedAndRemoveUntil(context, destination, (_) => false);
       });
     }
 
