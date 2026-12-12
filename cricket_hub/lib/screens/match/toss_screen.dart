@@ -163,7 +163,7 @@ class _TossScreenState extends State<TossScreen> {
                           ),
                         )
                       : const Icon(Icons.play_arrow_rounded),
-                  label: Text(_saving ? 'Starting innings…' : 'Start scoring'),
+                  label: Text(_saving ? l10n.tossStarting : l10n.tossStartScoring),
                 ),
                 const SizedBox(height: 8),
                 Text(

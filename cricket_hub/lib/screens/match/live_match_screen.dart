@@ -7,6 +7,9 @@ import '../../models/match_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/match_service.dart';
 import '../../services/notification_service.dart';
+import '../../services/scoring_snapshot_store.dart';
+import '../home/main_shell.dart';
+import 'scoring_dashboard_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 /// Live Match Center: score summary, innings scorecards, commentary and
@@ -39,7 +42,9 @@ class LiveMatchScreen extends StatelessWidget {
                 builder: (context, snapshot) {
                   final isFollowing = snapshot.data ?? false;
                   return IconButton(
-                    tooltip: isFollowing ? 'Turn off match alerts' : 'Follow match alerts',
+                    tooltip: isFollowing
+                        ? l10n.matchAlertsOffTooltip
+                        : l10n.matchAlertsOnTooltip,
                     onPressed: () => _toggleFollow(
                       context,
                       notifications: notifications,
@@ -54,12 +59,15 @@ class LiveMatchScreen extends StatelessWidget {
                 },
               ),
           ],
-          bottom: const TabBar(
+          bottom: TabBar(
             indicatorColor: AppTheme.primary,
+            // Three short labels share the full width evenly; a long
+            // translation shrinks instead of being cut off.
+            labelPadding: const EdgeInsets.symmetric(horizontal: 6),
             tabs: [
-              Tab(text: 'Summary'),
-              Tab(text: 'Scorecard'),
-              Tab(text: 'Commentary'),
+              _FittedTab(l10n.tabSummary),
+              _FittedTab(l10n.tabScorecard),
+              _FittedTab(l10n.tabCommentary),
             ],
           ),
         ),
@@ -82,6 +90,11 @@ class LiveMatchScreen extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
                   child: _LiveScoreHeader(match: match),
                 ),
+                if (match.isLive && uid.isNotEmpty && uid == match.scorerUid)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                    child: _ScorerBar(match: match),
+                  ),
                 const Expanded(
                   child: TabBarView(
                     children: [
@@ -117,8 +130,8 @@ class LiveMatchScreen extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(isFollowing
-              ? 'Match alerts turned off.'
-              : 'You’ll be notified when this match starts or a wicket falls.'),
+              ? l10n.matchAlertsOffSnack
+              : l10n.matchAlertsOnSnack),
         ),
       );
     } catch (error) {
@@ -139,7 +152,15 @@ class _LiveScoreHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final overs = '${match.ballsBowled ~/ 6}.${match.ballsBowled % 6}';
-    final statusColor = match.isLive ? AppTheme.danger : AppTheme.primary;
+    final statusColor = match.isLive
+        ? AppTheme.danger
+        : match.isAbandoned
+            ? AppTheme.textSecondary
+            : AppTheme.primary;
+    // An abandoned match keeps its English result in the database; show the
+    // reader's language instead.
+    final resultText =
+        match.isAbandoned ? l10n.resultAbandoned : match.resultText;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(17),
@@ -163,15 +184,21 @@ class _LiveScoreHeader extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                   decoration: BoxDecoration(
-                    color: match.isLive ? const Color(0xFFFFE4E3) : AppTheme.primaryContainer,
+                    color: match.isLive
+                        ? const Color(0xFFFFE4E3)
+                        : match.isAbandoned
+                            ? AppTheme.border
+                            : AppTheme.primaryContainer,
                     borderRadius: BorderRadius.circular(99),
                   ),
                   child: Text(
                     match.isLive
-                        ? 'LIVE'
+                        ? l10n.badgeLive
                         : match.isCompleted
-                            ? 'FINAL'
-                            : match.status.toUpperCase(),
+                            ? l10n.badgeFinal
+                            : match.isAbandoned
+                                ? l10n.badgeAbandoned
+                                : l10n.badgeUpcoming,
                     style: TextStyle(color: statusColor, fontSize: 10, fontWeight: FontWeight.w800),
                   ),
                 ),
@@ -207,7 +234,7 @@ class _LiveScoreHeader extends StatelessWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.only(bottom: 5),
-                  child: Text('$overs / ${match.totalOvers} ov',
+                  child: Text(l10n.oversOfTotal(overs, match.totalOvers),
                       style: Theme.of(context)
                           .textTheme
                           .bodyMedium
@@ -215,7 +242,7 @@ class _LiveScoreHeader extends StatelessWidget {
                 ),
               ],
             ),
-            if (match.resultText.isNotEmpty) ...[
+            if (resultText.isNotEmpty) ...[
               const SizedBox(height: 10),
               Container(
                 width: double.infinity,
@@ -225,7 +252,7 @@ class _LiveScoreHeader extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
-                  match.resultText,
+                  resultText,
                   style: const TextStyle(color: AppTheme.primary, fontWeight: FontWeight.w700),
                 ),
               ),
@@ -235,16 +262,21 @@ class _LiveScoreHeader extends StatelessWidget {
                 children: [
                   const Icon(Icons.bolt_rounded, color: AppTheme.primary, size: 16),
                   const SizedBox(width: 6),
-                  Text('${match.totalOvers}-over match',
+                  Text(l10n.oversMatchLabel(match.totalOvers),
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
                             color: AppTheme.textSecondary,
                           )),
-                  const Spacer(),
-                  Text(
-                    match.isLive ? 'Updating live' : 'Follow for match alerts',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AppTheme.textSecondary,
-                        ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      match.isLive ? l10n.updatingLive : l10n.followForAlerts,
+                      textAlign: TextAlign.end,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: AppTheme.textSecondary,
+                          ),
+                    ),
                   ),
                 ],
               ),
@@ -300,6 +332,8 @@ class _SummaryTab extends StatelessWidget {
                           ),
                   ),
                 ),
+                // Nothing left to be alerted about once the match is over.
+                if (!match.isCompleted && !match.isAbandoned) ...[
                 const SizedBox(height: 14),
                 Card(
                   child: Padding(
@@ -322,6 +356,7 @@ class _SummaryTab extends StatelessWidget {
                     ),
                   ),
                 ),
+                ],
               ],
             );
           },
@@ -338,13 +373,14 @@ class _InningsSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = (innings['team_name'] ?? 'Team') as String;
+    final l10n = AppLocalizations.of(context);
+    final name = (innings['team_name'] ?? l10n.teamFallback) as String;
     final runs = _int(innings['runs']);
     final wickets = _int(innings['wickets']);
     final balls = _int(innings['legal_balls']);
     final batting = _asMaps(innings['batting']);
-    final topScorer = batting.isEmpty
-        ? 'No batting figures'
+    final Map<String, dynamic>? topScorer = batting.isEmpty
+        ? null
         : batting.reduce((a, b) => _int(a['runs']) >= _int(b['runs']) ? a : b);
     return Card(
       child: Padding(
@@ -357,7 +393,12 @@ class _InningsSummaryCard extends StatelessWidget {
                 children: [
                   Text(name, style: Theme.of(context).textTheme.titleSmall),
                   const SizedBox(height: 5),
-                  Text('${_int(topScorer is Map ? topScorer['runs'] : null)} · ${topScorer is Map ? (topScorer['name'] ?? 'Top scorer') : topScorer}',
+                  Text(
+                      topScorer == null
+                          ? l10n.noBattingFigures
+                          : '${_int(topScorer['runs'])} · ${topScorer['name'] ?? l10n.batterFallback}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary)),
                 ],
               ),
@@ -365,7 +406,7 @@ class _InningsSummaryCard extends StatelessWidget {
             Text('$runs/$wickets',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppTheme.primary)),
             const SizedBox(width: 9),
-            Text('${balls ~/ 6}.${balls % 6} ov',
+            Text(l10n.oversShort('${balls ~/ 6}.${balls % 6}'),
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary)),
           ],
         ),
@@ -464,21 +505,21 @@ class _InningsScorecard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 3),
-            Text('${legalBalls ~/ 6}.${legalBalls % 6} overs',
+            Text(l10n.oversLong('${legalBalls ~/ 6}.${legalBalls % 6}'),
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary)),
             const SizedBox(height: 12),
             _ScoreTable(
-              headings: const ['BATTER', 'R', 'B', '4s', '6s', 'SR'],
+              headings: [l10n.scBatterHeading, 'R', 'B', '4s', '6s', 'SR'],
               rows: batting.map((batter) {
                 final batRuns = _int(batter['runs']);
                 final ballsFaced = _int(batter['balls']);
                 final howOut = (batter['how_out'] ?? '') as String;
                 final dismissal = batter['out'] == true
-                    ? (howOut.isEmpty ? 'out' : howOut)
-                    : 'not out';
+                    ? _dismissalText(l10n, howOut)
+                    : l10n.scNotOut;
                 final strikeRate = ballsFaced == 0 ? '0.0' : (batRuns * 100 / ballsFaced).toStringAsFixed(1);
                 return [
-                  '${(batter['name'] ?? 'Batter') as String}\n$dismissal',
+                  '${(batter['name'] ?? l10n.batterFallback) as String}\n$dismissal',
                   '$batRuns',
                   '$ballsFaced',
                   '${_int(batter['fours'])}',
@@ -492,18 +533,18 @@ class _InningsScorecard extends StatelessWidget {
               label: l10n.extras,
               value: '$extrasTotal  (WD ${extras['wide']}, NB ${extras['no_ball']}, B ${extras['bye']}, LB ${extras['leg_bye']})',
             ),
-            _ScoreLine(label: l10n.total, value: '$runs/$wickets  (${legalBalls ~/ 6}.${legalBalls % 6} ov)', bold: true),
+            _ScoreLine(label: l10n.total, value: '$runs/$wickets  (${l10n.oversShort('${legalBalls ~/ 6}.${legalBalls % 6}')})', bold: true),
             const SizedBox(height: 15),
             Text(l10n.intlBowling, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 7),
             _ScoreTable(
-              headings: const ['BOWLER', 'O', 'R', 'W', 'ECON'],
+              headings: [l10n.scBowlerHeading, 'O', 'R', 'W', l10n.scEconHeading],
               rows: bowling.map((bowler) {
                 final ballsBowled = _int(bowler['legal_balls']);
                 final runsConceded = _int(bowler['runs_conceded']);
                 final economy = ballsBowled == 0 ? '0.00' : (runsConceded * 6 / ballsBowled).toStringAsFixed(2);
                 return [
-                  (bowler['name'] ?? 'Bowler') as String,
+                  (bowler['name'] ?? l10n.bowlerFallback) as String,
                   '${ballsBowled ~/ 6}.${ballsBowled % 6}',
                   '$runsConceded',
                   '${_int(bowler['wickets'])}',
@@ -634,9 +675,13 @@ class _CommentaryTab extends StatelessWidget {
                 ? l10n.extraWide
                 : ball.extraType == 'no_ball'
                     ? l10n.extraNoBall
-                    : ball.extraType.replaceAll('_', ' ');
+                    : ball.extraType == 'bye'
+                        ? l10n.extraBye
+                        : ball.extraType == 'leg_bye'
+                            ? l10n.extraLegBye
+                            : ball.extraType.replaceAll('_', ' ');
             final eventLabel = ball.isWicket
-                ? l10n.wicketEvent(ball.playerOut, ball.wicketType)
+                ? l10n.wicketEvent(ball.playerOut, _dismissalText(l10n, ball.wicketType))
                 : ball.extraType.isNotEmpty
                     ? '$extraName · ${l10n.runsCount(ball.runs)}'
                     : isBoundary
@@ -726,3 +771,166 @@ List<Map<String, dynamic>> _asMaps(Object? value) {
 }
 
 int _int(Object? value) => value is num ? value.toInt() : int.tryParse('$value') ?? 0;
+
+/// The scorecard stores how a batter got out in English; show it translated.
+String _dismissalText(AppLocalizations l10n, String howOut) {
+  switch (howOut.trim().toLowerCase()) {
+    case '':
+      return l10n.scOut;
+    case 'bowled':
+      return l10n.wicketBowled;
+    case 'caught':
+      return l10n.wicketCaught;
+    case 'lbw':
+      return l10n.wicketLbw;
+    case 'run out':
+      return l10n.wicketRunOut;
+    case 'stumped':
+      return l10n.wicketStumped;
+    case 'hit wicket':
+      return l10n.wicketHitWicket;
+    default:
+      return howOut;
+  }
+}
+
+
+/// A tab label that scales down rather than truncating ("Comment…").
+class _FittedTab extends StatelessWidget {
+  final String label;
+
+  const _FittedTab(this.label);
+
+  @override
+  Widget build(BuildContext context) {
+    return Tab(
+      child: FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1)),
+    );
+  }
+}
+
+/// Shown only to the scorer of a live match: pick the scorecard back up, or
+/// close a match that will not be finished so it stops showing as LIVE.
+class _ScorerBar extends StatefulWidget {
+  final CricketMatch match;
+
+  const _ScorerBar({required this.match});
+
+  @override
+  State<_ScorerBar> createState() => _ScorerBarState();
+}
+
+class _ScorerBarState extends State<_ScorerBar> {
+  static const _store = PrefsScoringSnapshotStore();
+  bool? _hasSnapshot;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _check();
+  }
+
+  Future<void> _check() async {
+    final snapshot = await _store.load(widget.match.id);
+    if (mounted) setState(() => _hasSnapshot = snapshot != null);
+  }
+
+  void _resume() {
+    Navigator.pushNamed(
+      context,
+      ScoringDashboardScreen.route,
+      arguments: {'matchId': widget.match.id, 'match': widget.match},
+    );
+  }
+
+  Future<void> _abandon() async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final matchService = context.read<MatchService>();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.scoringAbandonConfirmTitle),
+        content: Text(l10n.scoringAbandonConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppTheme.danger),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l10n.scoringAbandon),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      await matchService.abandonMatch(matchId: widget.match.id);
+      await _store.clear(widget.match.id);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.matchAbandonedSnack)));
+      if (!navigator.canPop()) {
+        navigator.pushNamedAndRemoveUntil(MainShell.route, (_) => false);
+      }
+    } catch (error) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.errCouldNotAbandon('$error'))),
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final hasSnapshot = _hasSnapshot;
+    if (hasSnapshot == null) return const SizedBox.shrink();
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.scorerBarTitle,
+                style: Theme.of(context).textTheme.titleSmall),
+            const SizedBox(height: 3),
+            Text(
+              hasSnapshot
+                  ? l10n.scorerBarResumeBody
+                  : l10n.scorerBarNoSnapshotBody,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: AppTheme.textSecondary, height: 1.35),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                if (hasSnapshot)
+                  FilledButton.icon(
+                    onPressed: _busy ? null : _resume,
+                    icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                    label: Text(l10n.scoringResume),
+                  ),
+                OutlinedButton(
+                  onPressed: _busy ? null : _abandon,
+                  style: OutlinedButton.styleFrom(
+                      foregroundColor: AppTheme.danger),
+                  child: Text(l10n.scoringAbandon),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -3,25 +3,77 @@ import 'package:flutter/foundation.dart';
 import '../models/ball_event.dart';
 import '../models/match_model.dart';
 import '../services/match_service.dart';
+import '../services/scoring_snapshot_store.dart';
 import 'scoring_engine.dart';
 
 /// Bridges the local, immutable scoring engine to Firestore. The first innings
 /// is persisted before the chase starts; match completion writes both innings
 /// and a result in one document update for standings/stat aggregation.
+///
+/// Every change is also mirrored to a [ScoringSnapshotStore] on the phone, so
+/// the scorer can leave the screen and pick the innings up again.
 class ScoringProvider extends ChangeNotifier {
   static const int _sequenceStride = 100000;
 
   final CricketMatch match;
   final MatchService _matchService;
+  final ScoringSnapshotStore? _store;
   late ScoringEngine engine;
   int _inningsNumber = 1;
   final List<Map<String, dynamic>> _completedInnings = [];
+  bool _finished = false;
 
-  ScoringProvider(this.match, this._matchService) {
+  /// [restored] is a snapshot previously produced by [toSnapshot] (see
+  /// [ScoringSnapshotStore.load]); the innings continues from there.
+  ScoringProvider(
+    this.match,
+    this._matchService, {
+    ScoringSnapshotStore? store,
+    Map<String, dynamic>? restored,
+  }) : _store = store {
     engine = _newEngine(inningsNumber: 1);
+    if (restored != null) _restore(restored);
+  }
+
+  void _restore(Map<String, dynamic> snapshot) {
+    try {
+      final innings = (snapshot['innings_number'] as num?)?.toInt() ?? 1;
+      final rawState = snapshot['state'];
+      if (rawState is! Map || (innings != 1 && innings != 2)) return;
+      final completed = ((snapshot['completed_innings'] as List?) ?? const [])
+          .whereType<Map>()
+          .map((entry) => Map<String, dynamic>.from(entry))
+          .toList();
+      if (innings == 2 && completed.isEmpty) return;
+      final state = ScoringState.fromJson(Map<String, dynamic>.from(rawState));
+      _inningsNumber = innings;
+      _completedInnings
+        ..clear()
+        ..addAll(completed);
+      engine = ScoringEngine(state);
+    } catch (_) {
+      // Unreadable snapshot: start the innings fresh rather than crash.
+      _inningsNumber = 1;
+      _completedInnings.clear();
+      engine = _newEngine(inningsNumber: 1);
+    }
+  }
+
+  /// The whole in-progress match as plain JSON.
+  Map<String, dynamic> toSnapshot() => {
+        'innings_number': _inningsNumber,
+        'completed_innings': _completedInnings,
+        'state': engine.state.toJson(),
+        'saved_at': DateTime.now().toUtc().toIso8601String(),
+      };
+
+  void _changed() {
+    if (!_finished) _store?.save(match.id, toSnapshot());
+    notifyListeners();
   }
 
   ScoringState get state => engine.state;
+  bool get canUndo => engine.canUndo;
   String get matchId => match.id;
   int get inningsNumber => _inningsNumber;
   bool get isSecondInnings => _inningsNumber == 2;
@@ -121,6 +173,17 @@ class ScoringProvider extends ChangeNotifier {
 
     final strikerUid = _linkedUidFor(before.striker);
     final bowlerUid = _linkedUidFor(before.currentBowler);
+    // Whoever is newly `out` - on a run-out that can be the non-striker.
+    var playerOut = '';
+    if (wicketType.isNotEmpty) {
+      playerOut = before.striker;
+      for (final batter in after.batsmen.values) {
+        if (batter.out && !(before.batsmen[batter.name]?.out ?? false)) {
+          playerOut = batter.name;
+          break;
+        }
+      }
+    }
     final ball = BallEvent(
       sequence: ((_inningsNumber - 1) * _sequenceStride) + before.nextSequence,
       inningsNumber: _inningsNumber,
@@ -133,7 +196,7 @@ class ScoringProvider extends ChangeNotifier {
       wicketsAfter: after.wickets,
       extraType: extraType,
       wicketType: wicketType,
-      playerOut: wicketType.isNotEmpty ? before.striker : '',
+      playerOut: playerOut,
       bowlerName: before.currentBowler,
       strikerName: before.striker,
       strikerUid: strikerUid,
@@ -153,7 +216,7 @@ class ScoringProvider extends ChangeNotifier {
           bowlerName: after.currentBowler,
         )
         .catchError((_) {});
-    notifyListeners();
+    _changed();
   }
 
   void recordRuns(int runs) {
@@ -197,13 +260,18 @@ class ScoringProvider extends ChangeNotifier {
     _afterAction(before, runs: runs, extraRuns: runs, extraType: 'leg_bye');
   }
 
-  void recordWicket({required String type}) {
+  /// [nonStrikerOut] only applies to a run-out at the bowler's end.
+  void recordWicket({required String type, bool nonStrikerOut = false}) {
     final before = engine.state;
     final normalized = type.trim().toLowerCase();
     final creditBowler = normalized != 'run out' &&
         normalized != 'retired hurt' &&
         normalized != 'obstructing the field';
-    engine.recordWicket(type: type, creditBowler: creditBowler);
+    engine.recordWicket(
+      type: type,
+      creditBowler: creditBowler,
+      nonStrikerOut: nonStrikerOut && normalized == 'run out',
+    );
     _afterAction(before, runs: 0, wicketType: type);
   }
 
@@ -226,22 +294,37 @@ class ScoringProvider extends ChangeNotifier {
           inningsNumber: _inningsNumber,
         )
         .catchError((_) {});
-    notifyListeners();
+    _changed();
   }
 
-  void setOpener(String name) {
-    engine.setOpener(name);
-    notifyListeners();
+  /// Why [name] cannot bat / bowl next; `null` when it is fine.
+  NameIssue? batterIssue(String name) => engine.batterIssue(name);
+  NameIssue? bowlerIssue(String name) => engine.bowlerIssue(name);
+
+  /// Names both openers and the opening bowler in one go. Returns `false`
+  /// and changes nothing unless all three are valid.
+  bool startInnings({
+    required String striker,
+    required String nonStriker,
+    required String bowler,
+  }) {
+    if (engine.batterIssue(striker) != null ||
+        engine.batterIssue(nonStriker) != null ||
+        engine.bowlerIssue(bowler) != null ||
+        ScoringEngine.nameKey(striker) == ScoringEngine.nameKey(nonStriker)) {
+      return false;
+    }
+    engine.setOpener(striker);
+    engine.setSecondOpener(nonStriker);
+    engine.setBowler(bowler);
+    _changed();
+    return true;
   }
 
-  void setSecondOpener(String name) {
-    engine.setSecondOpener(name);
-    notifyListeners();
-  }
-
-  void setBowler(String name) {
-    engine.setBowler(name);
-    notifyListeners();
+  bool setBowler(String name) {
+    final accepted = engine.setBowler(name);
+    if (accepted) _changed();
+    return accepted;
   }
 
   /// Returns `true` when the engine accepted the batter. On `false` the
@@ -249,7 +332,7 @@ class ScoringProvider extends ChangeNotifier {
   /// can keep the dialog open and show what went wrong.
   bool confirmNewBatsman(String name) {
     final accepted = engine.confirmNewBatsman(name);
-    if (accepted) notifyListeners();
+    if (accepted) _changed();
     return accepted;
   }
 
@@ -274,7 +357,19 @@ class ScoringProvider extends ChangeNotifier {
       inningsNumber: 2,
       target: (firstInnings['runs'] as int) + 1,
     );
-    notifyListeners();
+    _changed();
+  }
+
+  /// Stop the match without a result (rain, bad light, a team walked off...).
+  /// The scorecard so far is kept on the match document.
+  Future<void> abandonMatch() async {
+    final innings = [
+      ..._completedInnings,
+      if (engine.state.batsmen.isNotEmpty) _snapshotInnings(),
+    ];
+    _finished = true;
+    await _store?.clear(match.id);
+    await _matchService.abandonMatch(matchId: match.id, innings: innings);
   }
 
   /// Finish the second innings and persist the authoritative result payload.
@@ -308,6 +403,8 @@ class ScoringProvider extends ChangeNotifier {
     }
 
     final current = engine.state;
+    _finished = true;
+    await _store?.clear(match.id);
     _matchService
         .completeMatch(
           matchId: match.id,

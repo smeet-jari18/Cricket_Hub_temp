@@ -126,7 +126,9 @@ class _CreateMatchScreenState extends State<CreateMatchScreen> {
                               excludeId: _teamAId,
                               onChanged: (id) => setState(() => _teamBId = id),
                             ),
-                            if (teams.isEmpty) ...[
+                            // One team is not enough either - the second dropdown would
+                            // be empty with no hint why.
+                            if (teams.length < 2) ...[
                               const SizedBox(height: 14),
                               Container(
                                 padding: const EdgeInsets.all(12),

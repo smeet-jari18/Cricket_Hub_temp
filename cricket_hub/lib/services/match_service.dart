@@ -208,6 +208,23 @@ class MatchService {
     });
   }
 
+  /// Ends a match with no result. Only fields the Firestore rules let the
+  /// scorer change are written; the server recomputes standings from them.
+  Future<void> abandonMatch({
+    required String matchId,
+    List<Map<String, dynamic>>? innings,
+  }) async {
+    await _db.collection(AppConstants.matchesCol).doc(matchId).update({
+      'status': 'abandoned',
+      if (innings != null && innings.isNotEmpty) 'innings': innings,
+      'winner_team_id': null,
+      'result_type': 'no_result',
+      'result_text': 'Match abandoned - no result',
+      'completed_at': FieldValue.serverTimestamp(),
+      'updated_at': FieldValue.serverTimestamp(),
+    });
+  }
+
   Future<void> updateStatus(String matchId, String status) async {
     await _db.collection(AppConstants.matchesCol).doc(matchId).update({
       'status': status,

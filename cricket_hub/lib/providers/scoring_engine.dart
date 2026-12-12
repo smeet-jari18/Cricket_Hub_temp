@@ -19,7 +19,29 @@ import 'package:flutter/foundation.dart';
 ///    bowler/batter is missing, and no scoring after the innings is over
 ///  - runs validated to 0-6 so a single delivery can't corrupt the card
 ///  - `confirmNewBatsman` rejects an already-dismissed / already-batting name
+///
+/// Hardened (tester pass):
+///  - the new batter takes the END of the dismissed batter, so a wicket on the
+///    last ball of an over no longer leaves a dismissed batter on strike
+///  - player names are compared trimmed + case-insensitively ("Rohit" and
+///    "rohit " are the same person)
+///  - one bowler cannot bowl two overs in a row
+///  - a run-out can dismiss the non-striker
+///  - the winning ball is counted in the overs (1.3, not 1.2)
 /// ============================================================
+
+/// Why the engine refused a name. The UI turns this into a localized message.
+enum NameIssue { empty, duplicate, sameAsLastOver }
+
+/// Limits for one delivery, shared by the engine and the scoring dialogs.
+class DeliveryLimits {
+  DeliveryLimits._();
+
+  static const int maxBatRuns = 6;
+  static const int maxWideExtras = 6;
+  static const int minByes = 1;
+  static const int maxByes = 6;
+}
 
 /// Batting stats for one player.
 @immutable
@@ -44,6 +66,26 @@ class BatStats {
 
   String get strikeRate =>
       balls == 0 ? '0.0' : ((runs / balls) * 100).toStringAsFixed(1);
+
+  Map<String, dynamic> toJson() => {
+        'name': name,
+        'runs': runs,
+        'balls': balls,
+        'fours': fours,
+        'sixes': sixes,
+        'out': out,
+        'how_out': howOut,
+      };
+
+  factory BatStats.fromJson(Map<String, dynamic> json) => BatStats(
+        name: (json['name'] ?? '') as String,
+        runs: (json['runs'] as num?)?.toInt() ?? 0,
+        balls: (json['balls'] as num?)?.toInt() ?? 0,
+        fours: (json['fours'] as num?)?.toInt() ?? 0,
+        sixes: (json['sixes'] as num?)?.toInt() ?? 0,
+        out: json['out'] == true,
+        howOut: (json['how_out'] ?? '') as String,
+      );
 
   BatStats copyWith({
     int? runs,
@@ -85,6 +127,20 @@ class BowlStats {
 
   String get economy =>
       legalBalls == 0 ? '0.00' : (runsConceded / (legalBalls / 6)).toStringAsFixed(2);
+
+  Map<String, dynamic> toJson() => {
+        'name': name,
+        'legal_balls': legalBalls,
+        'runs_conceded': runsConceded,
+        'wickets': wickets,
+      };
+
+  factory BowlStats.fromJson(Map<String, dynamic> json) => BowlStats(
+        name: (json['name'] ?? '') as String,
+        legalBalls: (json['legal_balls'] as num?)?.toInt() ?? 0,
+        runsConceded: (json['runs_conceded'] as num?)?.toInt() ?? 0,
+        wickets: (json['wickets'] as num?)?.toInt() ?? 0,
+      );
 
   BowlStats copyWith({int? legalBalls, int? runsConceded, int? wickets}) {
     return BowlStats(
@@ -181,7 +237,12 @@ class ScoringState {
     return (runsNeeded * 6 / ballsLeft).toStringAsFixed(2);
   }
 
-  int get runsNeeded => target == null ? 0 : (target! - totalRuns);
+  /// Never negative: a six with 2 to win must not read "Need -4".
+  int get runsNeeded {
+    if (target == null) return 0;
+    final left = target! - totalRuns;
+    return left < 0 ? 0 : left;
+  }
 
   bool get isAllOut => wickets >= maxWickets;
 
@@ -211,6 +272,79 @@ class ScoringState {
 
   /// True while the scorer must handle a dialog (new batter / bowler).
   bool get needsAttention => pendingNewBatsman || pendingNewBowler;
+
+  // ---------- persistence (resume an interrupted innings) ----------
+
+  /// Everything needed to rebuild this innings after the scoring screen was
+  /// closed. Insertion order of batters/bowlers is kept (it is the batting
+  /// order on the scorecard), so they are stored as lists.
+  Map<String, dynamic> toJson() => {
+        'batting_team_name': battingTeamName,
+        'bowling_team_name': bowlingTeamName,
+        'total_overs': totalOvers,
+        'max_wickets': maxWickets,
+        'total_runs': totalRuns,
+        'wickets': wickets,
+        'legal_balls': legalBalls,
+        'balls_this_over': ballsThisOver,
+        'completed_overs': completedOvers,
+        'batsmen': batsmen.values.map((b) => b.toJson()).toList(),
+        'bowlers': bowlers.values.map((b) => b.toJson()).toList(),
+        'striker': striker,
+        'non_striker': nonStriker,
+        'current_bowler': currentBowler,
+        'this_over_balls': thisOverBalls,
+        'last_over_balls': lastOverBalls,
+        'last_over_number': lastOverNumber,
+        'next_sequence': nextSequence,
+        'pending_new_batsman': pendingNewBatsman,
+        'pending_new_bowler': pendingNewBowler,
+        'over_just_ended': overJustEnded,
+        'target': target,
+        'last_event_text': lastEventText,
+      };
+
+  factory ScoringState.fromJson(Map<String, dynamic> json) {
+    int number(String key, [int fallback = 0]) =>
+        (json[key] as num?)?.toInt() ?? fallback;
+    List<String> strings(String key) =>
+        ((json[key] as List?) ?? const []).map((e) => '$e').toList();
+    final batsmen = <String, BatStats>{};
+    for (final raw in (json['batsmen'] as List?) ?? const []) {
+      final bat = BatStats.fromJson(Map<String, dynamic>.from(raw as Map));
+      if (bat.name.isNotEmpty) batsmen[bat.name] = bat;
+    }
+    final bowlers = <String, BowlStats>{};
+    for (final raw in (json['bowlers'] as List?) ?? const []) {
+      final bowl = BowlStats.fromJson(Map<String, dynamic>.from(raw as Map));
+      if (bowl.name.isNotEmpty) bowlers[bowl.name] = bowl;
+    }
+    return ScoringState(
+      battingTeamName: (json['batting_team_name'] ?? '') as String,
+      bowlingTeamName: (json['bowling_team_name'] ?? '') as String,
+      totalOvers: number('total_overs'),
+      maxWickets: number('max_wickets', 10),
+      totalRuns: number('total_runs'),
+      wickets: number('wickets'),
+      legalBalls: number('legal_balls'),
+      ballsThisOver: number('balls_this_over'),
+      completedOvers: number('completed_overs'),
+      batsmen: batsmen,
+      bowlers: bowlers,
+      striker: (json['striker'] ?? '') as String,
+      nonStriker: (json['non_striker'] ?? '') as String,
+      currentBowler: (json['current_bowler'] ?? '') as String,
+      thisOverBalls: strings('this_over_balls'),
+      lastOverBalls: strings('last_over_balls'),
+      lastOverNumber: number('last_over_number'),
+      nextSequence: number('next_sequence', 1),
+      pendingNewBatsman: json['pending_new_batsman'] == true,
+      pendingNewBowler: json['pending_new_bowler'] == true,
+      overJustEnded: json['over_just_ended'] == true,
+      target: (json['target'] as num?)?.toInt(),
+      lastEventText: (json['last_event_text'] ?? '') as String,
+    );
+  }
 
   // ---------- deep copy helpers (for Undo snapshots) ----------
 
@@ -316,54 +450,110 @@ class ScoringEngine extends ChangeNotifier {
     return true;
   }
 
+  // ---------------- NAMES ----------------
+
+  /// "  Rohit   Sharma " -> "Rohit Sharma".
+  static String cleanName(String name) =>
+      name.trim().replaceAll(RegExp(r'\s+'), ' ');
+
+  /// Comparison key: trimmed, single-spaced, case-insensitive.
+  static String nameKey(String name) => cleanName(name).toLowerCase();
+
+  String? _existingBatter(String name) {
+    final key = nameKey(name);
+    for (final existing in _state.batsmen.keys) {
+      if (nameKey(existing) == key) return existing;
+    }
+    return null;
+  }
+
+  String? _existingBowler(String name) {
+    final key = nameKey(name);
+    for (final existing in _state.bowlers.keys) {
+      if (nameKey(existing) == key) return existing;
+    }
+    return null;
+  }
+
+  /// Why [name] cannot bat next (opener or new batter), or `null` if it can.
+  NameIssue? batterIssue(String name) {
+    if (cleanName(name).isEmpty) return NameIssue.empty;
+    if (_existingBatter(name) != null) return NameIssue.duplicate;
+    return null;
+  }
+
+  /// Why [name] cannot bowl the next over, or `null` if they can.
+  NameIssue? bowlerIssue(String name) {
+    if (cleanName(name).isEmpty) return NameIssue.empty;
+    // Law 17.6: a bowler shall not bowl two consecutive overs.
+    if (_state.overJustEnded &&
+        _state.currentBowler.isNotEmpty &&
+        nameKey(name) == nameKey(_state.currentBowler)) {
+      return NameIssue.sameAsLastOver;
+    }
+    return null;
+  }
+
   // ---------------- SETUP ----------------
 
-  void setOpener(String name) {
-    if (name.trim().isEmpty || _state.batsmen.containsKey(name)) return;
+  /// Returns `false` (state untouched) for an empty or already-used name.
+  bool setOpener(String name) {
+    if (batterIssue(name) != null) return false;
+    final n = cleanName(name);
     final batsmen = _state._copyBatsmen();
-    batsmen[name.trim()] = BatStats(name: name.trim());
-    _apply(_state.copyWith(batsmen: batsmen, striker: name.trim()));
+    batsmen[n] = BatStats(name: n);
+    _apply(_state.copyWith(batsmen: batsmen, striker: n));
+    return true;
   }
 
-  void setSecondOpener(String name) {
-    if (name.trim().isEmpty || _state.batsmen.containsKey(name)) return;
+  /// Returns `false` (state untouched) for an empty or already-used name.
+  bool setSecondOpener(String name) {
+    if (batterIssue(name) != null) return false;
+    final n = cleanName(name);
     final batsmen = _state._copyBatsmen();
-    batsmen[name.trim()] = BatStats(name: name.trim());
-    _apply(_state.copyWith(batsmen: batsmen, nonStriker: name.trim()));
+    batsmen[n] = BatStats(name: n);
+    _apply(_state.copyWith(batsmen: batsmen, nonStriker: n));
+    return true;
   }
 
-  void setBowler(String name) {
-    if (name.trim().isEmpty) return;
+  /// Returns `false` (state untouched) for an empty name, or when the same
+  /// bowler would bowl two overs in a row.
+  bool setBowler(String name) {
+    if (bowlerIssue(name) != null) return false;
+    // "ravi" picks up the existing "Ravi" card instead of starting a new one.
+    final n = _existingBowler(name) ?? cleanName(name);
     final bowlers = _state._copyBowlers();
-    bowlers[name.trim()] =
-        bowlers[name.trim()] ?? BowlStats(name: name.trim());
+    bowlers[n] = bowlers[n] ?? BowlStats(name: n);
     _apply(_state.copyWith(
       bowlers: bowlers,
-      currentBowler: name.trim(),
+      currentBowler: n,
       pendingNewBowler: false,
       overJustEnded: false,
     ));
+    return true;
   }
 
-  /// New batter after a wicket (replaces the striker position).
+  /// New batter after a wicket. They take the end of the batter who was just
+  /// dismissed — NOT always the striker's end: when the wicket falls on the
+  /// last ball of an over the ends have already swapped, and the surviving
+  /// batter is the one on strike.
   ///
   /// Returns `true` when the batter was accepted. Returns `false` and leaves
   /// the innings completely untouched (still `pendingNewBatsman`) for an
   /// invalid name, so the UI can re-prompt instead of silently re-activating
   /// a dismissed batter.
   bool confirmNewBatsman(String name) {
-    final n = name.trim();
-    if (n.isEmpty) return false;
-    // Cannot walk in at both ends.
-    if (n == _state.nonStriker) return false;
-    // Already in this innings - either still batting, or already dismissed.
-    if (_state.batsmen.containsKey(n)) return false;
+    // Empty, or already in this innings - still batting or already dismissed.
+    if (batterIssue(name) != null) return false;
+    final n = cleanName(name);
 
+    final outIsNonStriker = _state.batsmen[_state.nonStriker]?.out ?? false;
     final batsmen = _state._copyBatsmen();
     batsmen[n] = BatStats(name: n);
     var next = _state.copyWith(
       batsmen: batsmen,
-      striker: n,
+      striker: outIsNonStriker ? _state.striker : n,
+      nonStriker: outIsNonStriker ? n : _state.nonStriker,
       pendingNewBatsman: false,
     );
     // Wicket fell on the LAST ball of the over? Then we still need
@@ -383,7 +573,7 @@ class ScoringEngine extends ChangeNotifier {
 
   void recordRuns(int runs) {
     // One delivery yields 0-6 off the bat; anything else is not cricket.
-    if (runs < 0 || runs > 6) return;
+    if (runs < 0 || runs > DeliveryLimits.maxBatRuns) return;
     if (!_readyForBall) return;
     _backup();
 
@@ -428,7 +618,7 @@ class ScoringEngine extends ChangeNotifier {
   /// WIDE: +1 penalty (plus any additional runs run).
   /// NOT a legal ball, batter's ball count unchanged.
   void recordWide({int additional = 0}) {
-    if (additional < 0) return;
+    if (additional < 0 || additional > DeliveryLimits.maxWideExtras) return;
     if (!_readyForBall) return;
     _backup();
 
@@ -457,7 +647,7 @@ class ScoringEngine extends ChangeNotifier {
   /// NO BALL: +1 penalty plus runs off the bat.
   /// NOT a legal ball, but the batter IS credited with runs + ball faced.
   void recordNoBall({int batRuns = 0}) {
-    if (batRuns < 0 || batRuns > 6) return;
+    if (batRuns < 0 || batRuns > DeliveryLimits.maxBatRuns) return;
     if (!_readyForBall) return;
     _backup();
 
@@ -491,7 +681,7 @@ class ScoringEngine extends ChangeNotifier {
 
   /// BYE / LEG BYE: legal ball, runs NOT charged to the bowler.
   void _recordByeLike(int runs, String label) {
-    if (runs <= 0 || runs > 6) return;
+    if (runs < DeliveryLimits.minByes || runs > DeliveryLimits.maxByes) return;
     if (!_readyForBall) return;
     _backup();
 
@@ -525,19 +715,26 @@ class ScoringEngine extends ChangeNotifier {
 
   // ---------------- WICKET ----------------
 
-  void recordWicket({String type = 'bowled', bool creditBowler = true}) {
+  /// [nonStrikerOut] is for run-outs at the bowler's end: the striker still
+  /// faced the ball, but it is the non-striker who walks back.
+  void recordWicket({
+    String type = 'bowled',
+    bool creditBowler = true,
+    bool nonStrikerOut = false,
+  }) {
     if (!_readyForBall) return;
+    final s = _state.striker;
+    final dismissed = nonStrikerOut ? _state.nonStriker : s;
+    final dismissedStats = _state.batsmen[dismissed];
+    if (dismissedStats == null || dismissedStats.out) return;
     _backup();
 
     final batsmen = _state._copyBatsmen();
     final bowlers = _state._copyBowlers();
 
-    final s = _state.striker;
-    batsmen[s] = batsmen[s]!.copyWith(
-      out: true,
-      howOut: type,
-      balls: batsmen[s]!.balls + 1,
-    );
+    // The striker faced the delivery whoever is out.
+    batsmen[s] = batsmen[s]!.copyWith(balls: batsmen[s]!.balls + 1);
+    batsmen[dismissed] = batsmen[dismissed]!.copyWith(out: true, howOut: type);
 
     if (creditBowler) {
       final b = _state.currentBowler;
@@ -559,7 +756,7 @@ class ScoringEngine extends ChangeNotifier {
       thisOverBalls: [..._state.thisOverBalls, 'W'],
       nextSequence: _state.nextSequence + 1,
       pendingNewBatsman: true, // UI must ask: who is the new batter?
-      lastEventText: 'WICKET! $s out ($type)',
+      lastEventText: 'WICKET! $dismissed out ($type)',
     );
 
     next = _afterLegalBall(next, allowBowlerChangePrompt: false);
@@ -589,9 +786,9 @@ class ScoringEngine extends ChangeNotifier {
   /// Common logic after every LEGAL ball: over end checks.
   ScoringState _afterLegalBall(ScoringState s,
       {bool allowBowlerChangePrompt = true}) {
-    // Target chased -> match over, no over-end prompt needed.
-    if (s.isTargetChased) return s.copyWith(pendingNewBowler: false);
-
+    // Target chased -> match over. The winning ball still counts in the overs
+    // (the card must read 1.3, not 1.2); only the over-end prompt is skipped,
+    // which the `isInningsComplete` check below already takes care of.
     var next = s;
 
     if (next.ballsThisOver + 1 >= 6) {

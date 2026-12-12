@@ -147,7 +147,7 @@ class _CreateTeamScreenState extends State<CreateTeamScreen> {
                                   ),
                                 )
                               : const Icon(Icons.add_rounded),
-                          label: Text(_saving ? 'Creating team…' : 'Create team'),
+                          label: Text(_saving ? l10n.teamCreating : l10n.create_team),
                         ),
                       ],
                     ),

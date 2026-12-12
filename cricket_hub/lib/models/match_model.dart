@@ -90,6 +90,7 @@ class CricketMatch {
   bool get isLive => status == 'live';
   bool get isCompleted => status == 'completed';
   bool get isScheduled => status == 'scheduled';
+  bool get isAbandoned => status == 'abandoned';
 
   String get currentBattingTeamName {
     final teamId = currentBattingTeamId.isNotEmpty
