@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../core/app_constants.dart';
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
+import '../../core/ist_clock.dart';
 import '../../models/ground_model.dart';
 import '../../services/ground_service.dart';
 import '../booking/booking_checkout_screen.dart';
@@ -58,8 +60,7 @@ class _CalendarBodyState extends State<_CalendarBody> {
   void initState() {
     super.initState();
     _grounds = context.read<GroundService>();
-    final today = DateTime.now();
-    _selectedDate = DateTime(today.year, today.month, today.day);
+    _selectedDate = istToday();
   }
 
   Ground get _ground => widget.ground;
@@ -108,7 +109,7 @@ class _CalendarBodyState extends State<_CalendarBody> {
 
   /// True when the slot's start already passed (only matters for "today").
   bool _isPast(String key) {
-    final now = DateTime.now();
+    final now = istNow();
     final isToday = _selectedDate.year == now.year &&
         _selectedDate.month == now.month &&
         _selectedDate.day == now.day;
@@ -152,19 +153,61 @@ class _CalendarBodyState extends State<_CalendarBody> {
   // Selection
   // ---------------------------------------------------------------------------
 
-  void _toggleSlot(String key) {
+  /// A booking is one unbroken stretch of time, so the picked slots always
+  /// stay next to each other: tapping further along fills the gap when every
+  /// slot in between is free, otherwise the selection restarts from the tap.
+  void _toggleSlot(String key, GroundSlotDay? day) {
+    final keys = _allSlotKeys();
+    final index = keys.indexOf(key);
+    if (index < 0) return;
+    final picked = [
+      for (var i = 0; i < keys.length; i++)
+        if (_pickedSlots.contains(keys[i])) i,
+    ];
+    var restarted = false;
+
     setState(() {
-      if (!_pickedSlots.remove(key)) _pickedSlots.add(key);
+      if (_pickedSlots.contains(key)) {
+        if (index == picked.first) {
+          _pickedSlots.remove(key);
+        } else {
+          // Dropping a slot also drops everything after it.
+          _pickedSlots.removeWhere((k) => keys.indexOf(k) >= index);
+        }
+        return;
+      }
+      if (picked.isEmpty) {
+        _pickedSlots.add(key);
+        return;
+      }
+      final from = index < picked.first ? index : picked.last + 1;
+      final to = index < picked.first ? picked.first - 1 : index;
+      final gap = keys.sublist(from, to + 1);
+      if (gap.every((k) => _isFree(k, day))) {
+        _pickedSlots.addAll(gap);
+      } else {
+        _pickedSlots
+          ..clear()
+          ..add(key);
+        restarted = true;
+      }
     });
+
+    if (restarted) {
+      final l10n = AppLocalizations.of(context);
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.bkSlotsMustBeAdjacent)));
+    }
   }
 
-  void _goToCheckout() {
+  Future<void> _goToCheckout() async {
     if (_pickedSlots.isEmpty) return;
     final keys = _allSlotKeys().where(_pickedSlots.contains).toList();
     final first = keys.first.split('-');
     final last = keys.last.split('-');
 
-    Navigator.pushNamed(
+    await Navigator.pushNamed(
       context,
       BookingCheckoutScreen.route,
       arguments: CheckoutArgs(
@@ -174,8 +217,12 @@ class _CalendarBodyState extends State<_CalendarBody> {
         slotEnd: last.last,
         amountPaise: _amountPaise,
         platformFeePaise: _platformFeePaise,
+        durationMinutes: keys.length * _ground.slotDurationMinutes,
+        hourlyRate: _hourlyRate,
       ),
     );
+    // Back from checkout: the slots may be booked now, so start clean.
+    if (mounted) setState(_pickedSlots.clear);
   }
 
   @override
@@ -184,9 +231,8 @@ class _CalendarBodyState extends State<_CalendarBody> {
     final dates = List.generate(
       _daysAhead,
       (i) {
-        final today = DateTime.now();
-        return DateTime(today.year, today.month, today.day)
-            .add(Duration(days: i));
+        final today = istToday();
+        return DateTime(today.year, today.month, today.day + i);
       },
     );
 
@@ -219,15 +265,14 @@ class _CalendarBodyState extends State<_CalendarBody> {
                     title: l10n.closedOnThisDate,
                     message: (day?.blockReason?.isNotEmpty ?? false)
                         ? day!.blockReason!
-                        : 'The ground owner has blocked this date.',
+                        : l10n.bkGroundBlockedDate,
                   );
                 }
                 if (keys.isEmpty) {
                   return _EmptyState(
                     icon: Icons.schedule_rounded,
                     title: l10n.noSlotsConfigured,
-                    message:
-                        'This ground has no opening hours set up yet.',
+                    message: l10n.bkGroundNoHours,
                   );
                 }
 
@@ -242,9 +287,10 @@ class _CalendarBodyState extends State<_CalendarBody> {
                     return _SlotTile(
                       slotKey: key,
                       free: free,
+                      past: _isPast(key),
                       picked: picked,
                       rate: _hourlyRate,
-                      onTap: free ? () => _toggleSlot(key) : null,
+                      onTap: free ? () => _toggleSlot(key, day) : null,
                     );
                   },
                 );
@@ -277,8 +323,6 @@ class _DateStrip extends StatelessWidget {
   final DateTime selected;
   final ValueChanged<DateTime> onPick;
 
-  static const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
   bool _sameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
 
@@ -310,7 +354,7 @@ class _DateStrip extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    _weekdays[d.weekday - 1],
+                    formatLocalized(context, 'EEE', d),
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -330,7 +374,7 @@ class _DateStrip extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '${d.month}/${d.year % 100}',
+                    formatLocalized(context, 'MMM', d),
                     style: TextStyle(
                       fontSize: 9,
                       color: isSelected
@@ -352,6 +396,7 @@ class _SlotTile extends StatelessWidget {
   const _SlotTile({
     required this.slotKey,
     required this.free,
+    required this.past,
     required this.picked,
     required this.rate,
     this.onTap,
@@ -359,12 +404,16 @@ class _SlotTile extends StatelessWidget {
 
   final String slotKey;
   final bool free;
+
+  /// The slot's start time is already behind us (only possible today).
+  final bool past;
   final bool picked;
   final int rate;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final parts = slotKey.split('-');
     final label = parts.length == 2 ? '${parts[0]} – ${parts[1]}' : slotKey;
 
@@ -383,7 +432,7 @@ class _SlotTile extends StatelessWidget {
           onTap: onTap,
           leading: Icon(
             !free
-                ? Icons.lock_rounded
+                ? (past ? Icons.history_rounded : Icons.lock_rounded)
                 : picked
                     ? Icons.check_circle_rounded
                     : Icons.circle_outlined,
@@ -398,7 +447,11 @@ class _SlotTile extends StatelessWidget {
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           subtitle: Text(
-            free ? '₹$rate / hour' : 'Already booked',
+            free
+                ? l10n.bkRatePerHour(rate)
+                : past
+                    ? l10n.bkSlotTimeOver
+                    : l10n.bkSlotAlreadyBooked,
             style: const TextStyle(fontSize: 12),
           ),
           trailing: free && !picked
@@ -447,7 +500,7 @@ class _CheckoutBar extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '₹${(amountPaise / 100).round()}',
+                    rupees(amountPaise),
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w800,

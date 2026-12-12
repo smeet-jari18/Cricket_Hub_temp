@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
 import '../../models/booking_model.dart';
 import '../../services/booking_service.dart';
+import '../home/main_shell.dart';
+import 'booking_detail_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 /// Booking confirmation screen with QR code + action buttons.
@@ -19,7 +23,7 @@ class BookingSuccessScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.booking_confirmed_2),
+        title: Text(l10n.booking),
         automaticallyImplyLeading: false,
       ),
       body: StreamBuilder<Booking?>(
@@ -50,15 +54,13 @@ class BookingSuccessScreen extends StatelessWidget {
         const _SuccessHero(),
         const SizedBox(height: 20),
         Text(
-          l10n.booking_confirmed,
+          booking.isPendingPayment ? l10n.bkSlotReserved : l10n.booking_confirmed,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineMedium,
         ),
         const SizedBox(height: 4),
         Text(
-          booking.isPendingPayment
-              ? 'Booking held. Pay cash at the venue.'
-              : 'Show this QR code at the venue.',
+          booking.isPendingPayment ? l10n.bkSuccessCash : l10n.bkSuccessQr,
           textAlign: TextAlign.center,
           style: Theme.of(context)
               .textTheme
@@ -74,7 +76,8 @@ class BookingSuccessScreen extends StatelessWidget {
         const SizedBox(height: 16),
         OutlinedButton(
           onPressed: () {
-            Navigator.popUntil(context, (route) => route.isFirst);
+            Navigator.pushNamedAndRemoveUntil(
+                context, MainShell.route, (_) => false);
           },
           child: Text(l10n.back_to_home),
         ),
@@ -118,6 +121,7 @@ class BookingSuccessScreen extends StatelessWidget {
   }
 
   Widget _detailsCard(BuildContext context, Booking booking) {
+    final l10n = AppLocalizations.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -129,13 +133,17 @@ class BookingSuccessScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 12),
-            _detail('Date', booking.date),
-            _detail('Time', '${booking.slotStart} – ${booking.slotEnd}'),
-            _detail('Total', booking.amountDisplay),
+            _detail(l10n.bkDate, bookingDateText(context, booking.date)),
+            _detail(l10n.bkTime, '${booking.slotStart} – ${booking.slotEnd}'),
             _detail(
-              'Status',
-              booking.isConfirmed ? 'Confirmed' : 'Pending cash payment',
+              l10n.bkDuration,
+              durationText(l10n, booking.durationMinutes),
             ),
+            _detail(
+              booking.isPendingPayment ? l10n.bkAmountDue : l10n.total,
+              booking.amountDisplay,
+            ),
+            _detail(l10n.bkStatus, bookingStatusText(l10n, booking.status)),
           ],
         ),
       ),
@@ -164,37 +172,41 @@ class BookingSuccessScreen extends StatelessWidget {
     );
   }
 
+  /// Only actions that really do something: open the booking, or copy its
+  /// details to paste into a chat with the team.
   Widget _actionsRow(BuildContext context, Booking booking) {
     final l10n = AppLocalizations.of(context);
     return Row(
       children: [
         Expanded(
           child: OutlinedButton.icon(
-            onPressed: () {
-              // Add to calendar.
-            },
-            icon: const Icon(Icons.event_rounded, size: 16),
-            label: Text(l10n.add_to_calendar),
+            onPressed: () => Navigator.pushNamed(
+              context,
+              BookingDetailScreen.route,
+              arguments: booking,
+            ),
+            icon: const Icon(Icons.receipt_long_rounded, size: 16),
+            label: Text(l10n.bkViewBooking),
           ),
         ),
         const SizedBox(width: 8),
         Expanded(
           child: OutlinedButton.icon(
-            onPressed: () {
-              // Open directions.
+            onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              final text = [
+                booking.resourceName,
+                '${bookingDateText(context, booking.date)} · '
+                    '${booking.slotStart} – ${booking.slotEnd}',
+                booking.amountDisplay,
+              ].where((line) => line.isNotEmpty).join('\n');
+              await Clipboard.setData(ClipboardData(text: text));
+              messenger.showSnackBar(
+                SnackBar(content: Text(l10n.bkDetailsCopied)),
+              );
             },
-            icon: const Icon(Icons.directions_rounded, size: 16),
-            label: Text(l10n.directions),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: OutlinedButton.icon(
-            onPressed: () {
-              // Share booking.
-            },
-            icon: const Icon(Icons.ios_share_rounded, size: 16),
-            label: Text(l10n.share),
+            icon: const Icon(Icons.copy_rounded, size: 16),
+            label: Text(l10n.bkCopyDetails),
           ),
         ),
       ],
@@ -221,7 +233,9 @@ class BookingSuccessScreen extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              l10n.bookingStatusLabel(booking.status),
+              l10n.bookingStatusLabel(
+                bookingStatusText(l10n, booking.status),
+              ),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],

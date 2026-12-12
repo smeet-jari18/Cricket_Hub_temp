@@ -127,9 +127,11 @@ class _BodyState extends State<_Body> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final name = widget.args.groundName.isEmpty
-        ? 'this ground'
-        : widget.args.groundName;
+    final name = widget.args.groundName.isNotEmpty
+        ? widget.args.groundName
+        : widget.args.isUmpireReview
+            ? l10n.reviewThisUmpire
+            : l10n.reviewThisGround;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.leave_a_review)),
@@ -155,7 +157,7 @@ class _BodyState extends State<_Body> {
           const SizedBox(height: 8),
           Center(
             child: Text(
-              _rating == 0 ? 'Tap a star' : _ratingLabel(_rating),
+              _rating == 0 ? l10n.reviewTapStar : _ratingLabel(l10n, _rating),
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
@@ -177,25 +179,25 @@ class _BodyState extends State<_Body> {
           const SizedBox(height: 12),
           ElevatedButton(
             onPressed: _busy ? null : _submit,
-            child: Text(_busy ? 'Posting…' : 'Post review'),
+            child: Text(_busy ? l10n.reviewPosting : l10n.reviewPost),
           ),
         ],
       ),
     );
   }
 
-  static String _ratingLabel(int r) {
+  static String _ratingLabel(AppLocalizations l10n, int r) {
     switch (r) {
       case 1:
-        return 'Poor';
+        return l10n.reviewPoor;
       case 2:
-        return 'Below average';
+        return l10n.reviewBelowAverage;
       case 3:
-        return 'Decent';
+        return l10n.reviewDecent;
       case 4:
-        return 'Good';
+        return l10n.reviewGood;
       default:
-        return 'Excellent';
+        return l10n.reviewExcellent;
     }
   }
 }

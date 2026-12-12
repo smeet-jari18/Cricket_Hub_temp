@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
 import '../../core/geo.dart';
+import '../../core/label_text.dart';
 import '../../models/ground_model.dart';
 import '../../services/ground_service.dart';
 import 'ground_detail_screen.dart';
@@ -111,18 +112,18 @@ class _GroundListScreenState extends State<GroundListScreen> {
           _cityDropdown(),
           const SizedBox(width: 8),
           if (_pitchType != null) ...[
-            _activeChip(_pitchType!.toUpperCase(),
+            _activeChip(pitchTypeText(l10n, _pitchType!),
                 () => setState(() => _pitchType = null)),
             const SizedBox(width: 8),
           ],
           if (_maxPrice != null) ...[
-            _activeChip('≤ ₹$_maxPrice/hr',
+            _activeChip(l10n.glMaxPriceChip(_maxPrice!),
                 () => setState(() => _maxPrice = null)),
             const SizedBox(width: 8),
           ],
           ..._amenities.map((a) => Padding(
                 padding: const EdgeInsets.only(right: 8),
-                child: _activeChip(a.replaceAll('_', ' '),
+                child: _activeChip(amenityText(l10n, a),
                     () => setState(() => _amenities.remove(a))),
               )),
           PopupMenuButton<String>(
@@ -149,10 +150,10 @@ class _GroundListScreenState extends State<GroundListScreen> {
                       size: 14, color: AppTheme.primary),
                   const SizedBox(width: 4),
                   Text(_sortBy == 'rating'
-                      ? 'Rating'
+                      ? l10n.glSortRating
                       : _sortBy == 'price'
-                          ? 'Price'
-                          : 'Distance'),
+                          ? l10n.glSortPrice
+                          : l10n.glSortDistance),
                   const Icon(Icons.arrow_drop_down_rounded, size: 18),
                 ],
               ),
@@ -420,7 +421,7 @@ class GroundCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
-                            ground.pitchType,
+                            pitchTypeText(l10n, ground.pitchType),
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
@@ -434,7 +435,16 @@ class GroundCard extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          l10n.hourlyRate(ground.priceWeekdayHourly),
+                          // Weekends can cost more or less than weekdays, so
+                          // the card shows the cheaper of the two as "from".
+                          ground.priceWeekendHourly == ground.priceWeekdayHourly
+                              ? l10n.hourlyRate(ground.priceWeekdayHourly)
+                              : l10n.glFromRate(
+                                  ground.priceWeekendHourly <
+                                          ground.priceWeekdayHourly
+                                      ? ground.priceWeekendHourly
+                                      : ground.priceWeekdayHourly,
+                                ),
                           style: Theme.of(context)
                               .textTheme
                               .titleMedium

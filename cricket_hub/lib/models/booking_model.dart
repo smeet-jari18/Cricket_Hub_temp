@@ -91,27 +91,52 @@ class Booking {
     return '₹${rupees.toStringAsFixed(0)}';
   }
 
-  /// Refund amount in paise given current time. Policy:
-  ///   >= 24h before slot: 100%
-  ///   12-24h before:       50%
-  ///   < 12h before:         0%
-  int computeRefundAmountPaise({DateTime? now}) {
-    final current = now ?? DateTime.now();
-    DateTime slotStartDate;
+  /// Money was actually collected online. Cash bookings and unpaid holds
+  /// have nothing to refund. Mirrors `isPaidOnline` in
+  /// `functions/booking_domain.js`.
+  bool get isPaidOnline =>
+      paymentMethod == 'razorpay' &&
+      (paymentStatus == 'authorized' || paymentStatus == 'captured') &&
+      (razorpayPaymentId ?? '').isNotEmpty;
+
+  /// The instant the slot starts. Slot times are Indian Standard Time
+  /// wherever the phone happens to be, same as on the server.
+  DateTime? get slotStartInstant {
     try {
       final datePart = DateTime.parse(date);
       final parts = slotStart.split(':');
-      slotStartDate = DateTime(
+      return DateTime.utc(
         datePart.year,
         datePart.month,
         datePart.day,
         int.parse(parts[0]),
         int.parse(parts[1]),
-      );
+      ).subtract(const Duration(hours: 5, minutes: 30));
     } catch (_) {
-      return 0;
+      return null;
     }
-    final hours = slotStartDate.difference(current).inHours;
+  }
+
+  /// True once the slot has started.
+  bool hasStarted({DateTime? now}) {
+    final start = slotStartInstant;
+    if (start == null) return false;
+    return !start.isAfter((now ?? DateTime.now()).toUtc());
+  }
+
+  /// Refund amount in paise given current time. Policy:
+  ///   >= 24h before slot: 100%
+  ///   12-24h before:       50%
+  ///   < 12h before:         0%
+  /// Only money paid online is refunded. The server decides the real amount
+  /// (`refundAmountPaise` in `functions/booking_domain.js`); this is the
+  /// same rule so the cancel dialog can say what to expect.
+  int computeRefundAmountPaise({DateTime? now}) {
+    if (!isPaidOnline) return 0;
+    final start = slotStartInstant;
+    if (start == null) return 0;
+    final current = (now ?? DateTime.now()).toUtc();
+    final hours = start.difference(current).inMinutes / 60.0;
     if (hours >= 24) return amountPaise;
     if (hours >= 12) return (amountPaise / 2).round();
     return 0;

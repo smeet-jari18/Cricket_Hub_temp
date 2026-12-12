@@ -90,7 +90,8 @@ class BookingService {
   }
 
   /// Cash-on-Ground alternative. Skips Razorpay; owner confirms cash receipt.
-  Future<void> createCashOnGroundBooking({
+  /// Returns the new bookingId.
+  Future<String> createCashOnGroundBooking({
     required String groundId,
     required String groundName,
     required String ownerUid,
@@ -106,7 +107,7 @@ class BookingService {
     String? notes,
   }) async {
     final callable = _functions.httpsCallable('createBookingHold');
-    await callable.call({
+    final response = await callable.call({
       'kind': 'ground',
       'resourceId': groundId,
       'resourceName': groundName,
@@ -124,6 +125,8 @@ class BookingService {
       'notes': notes ?? '',
       'paymentMethod': 'cod',
     });
+    final data = Map<String, dynamic>.from(response.data as Map);
+    return data['bookingId'] as String;
   }
 
   // ---------------------------------------------------------------------------

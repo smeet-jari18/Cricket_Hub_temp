@@ -11,6 +11,8 @@ class CheckoutArgs {
     required this.slotEnd,
     required this.amountPaise,
     required this.platformFeePaise,
+    required this.durationMinutes,
+    required this.hourlyRate,
   });
 
   final Ground ground;
@@ -20,6 +22,12 @@ class CheckoutArgs {
   final int amountPaise;
   final int platformFeePaise;
 
+  /// Length of the whole booking — every picked slot, not just one.
+  final int durationMinutes;
+
+  /// ₹ per hour on [dateIso] (weekday or weekend rate).
+  final int hourlyRate;
+
   /// Build CheckoutArgs from a Ground + date + slot.
   factory CheckoutArgs.forSlot({
     required Ground ground,
@@ -27,9 +35,9 @@ class CheckoutArgs {
     required String slotStart,
     required String slotEnd,
   }) {
-    final hours = ground.slotDurationMinutes ~/ 60;
+    final hourlyRate = ground.hourlyRateFor(DateTime.parse(dateIso));
     final amountPaise =
-        ground.hourlyRateFor(DateTime.parse(dateIso)) * 100 * hours;
+        (hourlyRate * 100 * ground.slotDurationMinutes / 60).round();
     final platformFeePaise = (amountPaise * AppConstants.platformFeePct).round();
     return CheckoutArgs(
       ground: ground,
@@ -38,6 +46,8 @@ class CheckoutArgs {
       slotEnd: slotEnd,
       amountPaise: amountPaise,
       platformFeePaise: platformFeePaise,
+      durationMinutes: ground.slotDurationMinutes,
+      hourlyRate: hourlyRate,
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
 import '../../models/booking_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/booking_service.dart';
@@ -57,9 +58,16 @@ class _BodyState extends State<_Body> {
 
   Booking get _b => widget.booking;
 
-  bool get _canCancel => !_b.isCancelled && !_b.isCompleted;
-
   String? get _uid => context.read<AuthProvider>().firebaseUser?.uid;
+
+  /// Only the organizer may cancel (the server refuses anyone else), and
+  /// only a booking that is still open.
+  bool get _canCancel =>
+      _uid != null &&
+      _uid == _b.organizerUid &&
+      !_b.isCancelled &&
+      !_b.isCompleted &&
+      _b.status != 'no_show';
 
   /// Ground owner, booking already confirmed, match is over.
   bool get _canMarkCompleted =>
@@ -120,17 +128,25 @@ class _BodyState extends State<_Body> {
   Future<void> _cancel() async {
     final l10n = AppLocalizations.of(context);
     final refundPaise = _b.computeRefundAmountPaise();
-    final refund = '₹${(refundPaise / 100).round()}';
+    final refund = rupees(refundPaise);
+    // Promise a refund only for money that was really paid online; an unpaid
+    // cash booking has nothing to give back.
+    final String message;
+    if (!_b.isPaidOnline) {
+      message = l10n.bkCancelNothingPaid;
+    } else if (refundPaise >= _b.amountPaise) {
+      message = l10n.bkCancelRefundFull(refund);
+    } else if (refundPaise > 0) {
+      message = l10n.bkCancelRefundPartial(refund);
+    } else {
+      message = l10n.bkCancelRefundNone;
+    }
 
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.cancel_this_booking),
-        content: Text(
-          refundPaise > 0
-              ? 'You will get $refund back, based on how close the slot is.'
-              : 'This slot is less than 12 hours away, so the refund is ₹0.',
-        ),
+        content: Text(message),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -158,7 +174,7 @@ class _BodyState extends State<_Body> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.errCouldNotCancel('$e'))),
+        SnackBar(content: Text(bookingErrorText(l10n, e))),
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -190,6 +206,9 @@ class _BodyState extends State<_Body> {
     final l10n = AppLocalizations.of(context);
     final uid = context.watch<AuthProvider>().appUser?.uid;
     final isOrganizer = uid != null && uid == _b.organizerUid;
+    // "Total paid" would be a lie for a cash booking nobody has paid yet.
+    final moneyCollected = _b.isPaidOnline ||
+        (_b.paymentMethod == 'cod' && (_b.isConfirmed || _b.isCompleted));
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.booking_details)),
@@ -201,46 +220,57 @@ class _BodyState extends State<_Body> {
           _Section(
             title: l10n.when_where,
             rows: [
-              ('Ground', _b.resourceName.isEmpty ? '—' : _b.resourceName),
-              ('Date', _b.date),
-              ('Time', '${_b.slotStart} – ${_b.slotEnd}'),
-              ('Duration', '${_b.durationMinutes} min'),
+              (
+                _b.isUmpireBooking ? l10n.umpire : l10n.bkGround,
+                _b.resourceName.isEmpty ? '—' : _b.resourceName,
+              ),
+              (l10n.bkDate, bookingDateText(context, _b.date)),
+              (l10n.bkTime, '${_b.slotStart} – ${_b.slotEnd}'),
+              (l10n.bkDuration, durationText(l10n, _b.durationMinutes)),
             ],
           ),
           const SizedBox(height: 12),
           _Section(
             title: l10n.money,
             rows: [
-              ('Total paid', _b.amountDisplay),
-              ('Platform fee', _b.platformFeeDisplay),
-              ('Owner payout',
-                  '₹${(_b.payoutAmountPaise / 100).round()}'),
-              ('Method', _b.paymentMethod == 'cod'
-                  ? 'Cash on ground'
-                  : 'Razorpay (online)'),
-              ('Payment', _b.paymentStatus.replaceAll('_', ' ')),
+              (moneyCollected ? l10n.bkTotalPaid : l10n.bkAmountDue,
+                  _b.amountDisplay),
+              // The split is the owner's / umpire's business, not the
+              // player's: they pay the amount above and nothing more.
+              if (!isOrganizer) ...[
+                (l10n.bkPlatformFee, _b.platformFeeDisplay),
+                (
+                  _b.isUmpireBooking ? l10n.bkUmpirePayout : l10n.bkOwnerPayout,
+                  rupees(_b.payoutAmountPaise),
+                ),
+              ],
+              (l10n.bkMethod, paymentMethodText(l10n, _b)),
+              (l10n.bkPayment, paymentStatusText(l10n, _b)),
             ],
           ),
           const SizedBox(height: 12),
           _Section(
             title: l10n.people,
             rows: [
-              ('Organizer', _b.organizerName.isEmpty ? '—' : _b.organizerName),
-              ('Ground owner',
-                  _b.counterpartyName.isEmpty ? '—' : _b.counterpartyName),
+              (l10n.bkOrganizer,
+                  _b.organizerName.isEmpty ? '—' : _b.organizerName),
+              (
+                _b.isUmpireBooking ? l10n.umpire : l10n.ground_owner,
+                _b.counterpartyName.isEmpty ? '—' : _b.counterpartyName,
+              ),
             ],
           ),
           if (_b.notes != null && _b.notes!.isNotEmpty) ...[
             const SizedBox(height: 12),
-            _Section(title: l10n.notes, rows: [('Note', _b.notes!)]),
+            _Section(title: l10n.notes, rows: [(l10n.bkNote, _b.notes!)]),
           ],
           if (_b.refundAmountPaise > 0) ...[
             const SizedBox(height: 12),
             _Section(
               title: l10n.refund,
               rows: [
-                ('Amount', '₹${(_b.refundAmountPaise / 100).round()}'),
-                ('Status', _b.refundStatus),
+                (l10n.bkAmount, rupees(_b.refundAmountPaise)),
+                (l10n.bkStatus, refundStatusText(l10n, _b.refundStatus)),
               ],
             ),
           ],
@@ -254,7 +284,7 @@ class _BodyState extends State<_Body> {
               onPressed: _openReview,
               icon: const Icon(Icons.star_outline_rounded),
               label: Text(
-                _b.isUmpireBooking ? 'Rate this umpire' : 'Rate this ground',
+                _b.isUmpireBooking ? l10n.bkRateUmpire : l10n.bkRateGround,
               ),
             ),
           if (_canConfirmCash) ...[
@@ -263,7 +293,7 @@ class _BodyState extends State<_Body> {
               onPressed: _busy ? null : _confirmCash,
               icon: const Icon(Icons.payments_rounded),
               label: Text(
-                _busy ? 'Confirming…' : 'Cash received — confirm booking',
+                _busy ? l10n.bkConfirming : l10n.bkCashReceivedConfirm,
               ),
             ),
             const SizedBox(height: 4),
@@ -278,7 +308,7 @@ class _BodyState extends State<_Body> {
             FilledButton.icon(
               onPressed: _busy ? null : _markCompleted,
               icon: const Icon(Icons.sports_cricket_rounded),
-              label: Text(_busy ? 'Closing…' : 'Match played — close booking'),
+              label: Text(_busy ? l10n.bkClosing : l10n.bkMatchPlayedClose),
             ),
           ],
           if (_canCancel) ...[
@@ -287,7 +317,7 @@ class _BodyState extends State<_Body> {
               onPressed: _busy ? null : _cancel,
               icon: const Icon(Icons.close_rounded, color: AppTheme.danger),
               label: Text(
-                _busy ? 'Cancelling…' : 'Cancel booking',
+                _busy ? l10n.bkCancelling : l10n.cancel_booking,
                 style: const TextStyle(color: AppTheme.danger),
               ),
             ),
@@ -323,6 +353,7 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
@@ -335,7 +366,7 @@ class _Header extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            booking.status.replaceAll('_', ' ').toUpperCase(),
+            bookingStatusText(l10n, booking.status).toUpperCase(),
             style: TextStyle(
               fontSize: 11,
               letterSpacing: 1.2,

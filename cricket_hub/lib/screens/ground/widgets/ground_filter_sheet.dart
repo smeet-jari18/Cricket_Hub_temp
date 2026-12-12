@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/app_constants.dart';
 import '../../../core/app_theme.dart';
+import '../../../core/label_text.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
 /// Bottom sheet for filter selection. Returns a Map or null on cancel.
@@ -53,12 +54,12 @@ class _GroundFilterSheetState extends State<GroundFilterSheet> {
               const SizedBox(height: 8),
               Text(l10n.filtersTitle, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 16),
-              _section('Pitch type'),
+              _section(l10n.pitch_type),
               Wrap(
                 spacing: 8,
                 children: _pitchTypes
                     .map((p) => _chip(
-                          label: p,
+                          label: pitchTypeText(l10n, p),
                           selected: _pitchType == p,
                           onTap: () => setState(
                               () => _pitchType = _pitchType == p ? null : p),
@@ -66,7 +67,7 @@ class _GroundFilterSheetState extends State<GroundFilterSheet> {
                     .toList(),
               ),
               const SizedBox(height: 20),
-              _section('Max price (₹/hour)'),
+              _section(l10n.glFilterMaxPrice),
               RangeSlider(
                 values: _priceRange,
                 min: 0,
@@ -79,13 +80,13 @@ class _GroundFilterSheetState extends State<GroundFilterSheet> {
                 onChanged: (v) => setState(() => _priceRange = v),
               ),
               const SizedBox(height: 12),
-              _section('Amenities'),
+              _section(l10n.amenities),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: AppConstants.standardAmenities
                     .map((a) => _chip(
-                          label: a.replaceAll('_', ' '),
+                          label: amenityText(l10n, a),
                           selected: _amenities.contains(a),
                           onTap: () => setState(() {
                             if (_amenities.contains(a)) {

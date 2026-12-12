@@ -3,7 +3,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/app_constants.dart';
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
+import '../../core/label_text.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/booking_service.dart';
 import '../../services/payment_service.dart';
@@ -32,7 +35,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
   /// The ground owner's display name, read from `users/{ownerUid}` so bookings
   /// don't all say "Ground Owner". Falls back gracefully when the profile
   /// hasn't been filled in.
-  String _ownerName = 'Ground owner';
+  String _ownerName = '';
 
   @override
   void initState() {
@@ -58,40 +61,40 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final args = widget.args;
-    final total = args.amountPaise + args.platformFeePaise;
+    // The platform fee is a commission taken out of the owner's payout, not
+    // a surcharge: the player pays exactly the slot price, which is also what
+    // the server charges (`amount_paise`).
+    final total = args.amountPaise;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.confirmBooking)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
         children: [
-          _section('Order summary'),
+          _section(l10n.bkOrderSummary),
           _orderCard(args),
           const SizedBox(height: 20),
-          _section('Payment method'),
+          _section(l10n.bkPaymentMethod),
           RadioGroup<String>(
             groupValue: _paymentMethod,
             onChanged: (v) =>
                 setState(() => _paymentMethod = v ?? 'razorpay'),
             child: Column(
               children: [
-                _paymentRadio('razorpay', 'Online (UPI / Card / NetBanking)',
-                    'Razorpay secure checkout', Icons.credit_card_rounded),
+                _paymentRadio('razorpay', l10n.bkPayOnline, l10n.bkPayOnlineSub,
+                    Icons.credit_card_rounded),
                 const SizedBox(height: 8),
-                _paymentRadio('cod', 'Cash on Ground',
-                    'Pay at the venue. Booking is held until owner confirms.',
+                _paymentRadio('cod', l10n.bkPayCash, l10n.bkPayCashSub,
                     Icons.payments_outlined),
               ],
             ),
           ),
           const SizedBox(height: 20),
-          _section('Add a note'),
+          _section(l10n.bkAddNote),
           TextField(
             minLines: 2,
             maxLines: 4,
-            decoration: const InputDecoration(
-              hintText: 'e.g., "Tournament semi-final, expect 25 players"',
-            ),
+            decoration: InputDecoration(hintText: l10n.bkNoteHint),
             onChanged: (v) => setState(() => _notes = v),
           ),
           const SizedBox(height: 20),
@@ -118,8 +121,8 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
                     child: CircularProgressIndicator(
                         strokeWidth: 2, color: Colors.white))
                 : Text(_paymentMethod == 'cod'
-                    ? 'Confirm booking (Cash on Ground)'
-                    : 'Pay & Book  •  ₹${(total / 100).round()}'),
+                    ? l10n.bkConfirmCash
+                    : l10n.bkPayAndBook(rupees(total))),
           ),
         ),
       ),
@@ -132,6 +135,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
       );
 
   Widget _orderCard(CheckoutArgs args) {
+    final l10n = AppLocalizations.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -141,16 +145,15 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
             Text(args.ground.name,
                 style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 4),
-            Text('${args.ground.city} • ${args.ground.pitchType}',
+            Text('${args.ground.city} • ${pitchTypeText(l10n, args.ground.pitchType)}',
                 style: Theme.of(context)
                     .textTheme
                     .bodySmall
                     ?.copyWith(color: AppTheme.textSecondary)),
             const Divider(height: 24),
-            _row('Date', _humanDate(args.dateIso)),
-            _row('Time', '${args.slotStart} – ${args.slotEnd}'),
-            _row(
-                'Duration', '${args.ground.slotDurationMinutes ~/ 60} hours'),
+            _row(l10n.bkDate, bookingDateText(context, args.dateIso)),
+            _row(l10n.bkTime, '${args.slotStart} – ${args.slotEnd}'),
+            _row(l10n.bkDuration, durationText(l10n, args.durationMinutes)),
           ],
         ),
       ),
@@ -158,16 +161,33 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
   }
 
   Widget _priceCard(CheckoutArgs args, int total) {
+    final l10n = AppLocalizations.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _priceRow('Subtotal', args.amountPaise),
-            const SizedBox(height: 8),
-            _priceRow('Platform fee (5%)', args.platformFeePaise),
+            _priceRow(
+              l10n.bkGroundCharges(
+                durationText(l10n, args.durationMinutes),
+                args.hourlyRate,
+              ),
+              args.amountPaise,
+            ),
             const Divider(height: 24),
-            _priceRow('Total', total, bold: true),
+            _priceRow(l10n.bkTotalToPay, total, bold: true),
+            const SizedBox(height: 8),
+            Text(
+              l10n.bkFeeIncluded(
+                (AppConstants.platformFeePct * 100).round(),
+                rupees(args.platformFeePaise),
+              ),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: AppTheme.textSecondary),
+            ),
           ],
         ),
       ),
@@ -178,12 +198,15 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label,
-            style: TextStyle(
-              fontWeight: bold ? FontWeight.w800 : FontWeight.w500,
-              color: bold ? AppTheme.textPrimary : AppTheme.textSecondary,
-            )),
-        Text('₹${(paise / 100).round()}',
+        Expanded(
+          child: Text(label,
+              style: TextStyle(
+                fontWeight: bold ? FontWeight.w800 : FontWeight.w500,
+                color: bold ? AppTheme.textPrimary : AppTheme.textSecondary,
+              )),
+        ),
+        const SizedBox(width: 12),
+        Text(rupees(paise),
             style: TextStyle(
               fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
               fontSize: bold ? 18 : 14,
@@ -228,7 +251,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
                       )),
                   Text(
                       dimmed
-                          ? 'Available in the Android / iOS app only'
+                          ? AppLocalizations.of(context).bkOnlineAppOnly
                           : subtitle,
                       style: Theme.of(context)
                           .textTheme
@@ -258,34 +281,27 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
             Text(label,
                 style:
                     const TextStyle(color: AppTheme.textSecondary, fontSize: 13)),
-            Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
+            const SizedBox(width: 12),
+            Flexible(
+              child: Text(value,
+                  textAlign: TextAlign.end,
+                  style: const TextStyle(fontWeight: FontWeight.w600)),
+            ),
           ],
         ),
       );
-
-  String _humanDate(String iso) {
-    try {
-      final d = DateTime.parse(iso);
-      const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-      ];
-      return '${d.day} ${months[d.month - 1]} ${d.year}';
-    } catch (_) {
-      return iso;
-    }
-  }
 
   // ---------------------------------------------------------------------------
   // Payment flow
   // ---------------------------------------------------------------------------
 
   Future<void> _onPay() async {
+    final l10n = AppLocalizations.of(context);
     setState(() => _processing = true);
     final auth = context.read<AuthProvider>();
     final user = auth.appUser;
     if (user == null) {
-      _snack('Please sign in to book');
+      _snack(l10n.bkSignInToBook);
       setState(() => _processing = false);
       return;
     }
@@ -295,7 +311,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
 
     try {
       if (_paymentMethod == 'cod') {
-        await bookingService.createCashOnGroundBooking(
+        final bookingId = await bookingService.createCashOnGroundBooking(
           groundId: args.ground.id,
           groundName: args.ground.name,
           ownerUid: args.ground.ownerUid,
@@ -305,14 +321,19 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
           date: args.dateIso,
           slotStart: args.slotStart,
           slotEnd: args.slotEnd,
-          durationMinutes: args.ground.slotDurationMinutes,
+          durationMinutes: args.durationMinutes,
           amountPaise: args.amountPaise,
           platformFeePaise: args.platformFeePaise,
           notes: _notes,
         );
         if (!mounted) return;
-        _snack('Booking held. Pay at the venue.');
-        Navigator.pop(context);
+        // Same confirmation screen as an online payment, so the player sees
+        // the booking they just made instead of landing back on the calendar.
+        Navigator.pushReplacementNamed(
+          context,
+          BookingSuccessScreen.route,
+          arguments: bookingId,
+        );
         return;
       }
 
@@ -327,7 +348,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
         date: args.dateIso,
         slotStart: args.slotStart,
         slotEnd: args.slotEnd,
-        durationMinutes: args.ground.slotDurationMinutes,
+        durationMinutes: args.durationMinutes,
         amountPaise: args.amountPaise,
         platformFeePaise: args.platformFeePaise,
         notes: _notes,
@@ -349,7 +370,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
         organizerEmail:
             context.read<AuthProvider>().firebaseUser?.email ?? '',
         organizerPhone: user.phoneNumber,
-        description: 'Ground booking at ${args.ground.name}',
+        description: l10n.bkRazorpayDescription(args.ground.name),
       );
 
       final payment = await session.completion;
@@ -361,10 +382,14 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
           arguments: bookingId,
         );
       } else {
-        _snack(payment.reason.isEmpty ? 'Payment failed' : payment.reason);
+        _snack(
+          payment.reason.isEmpty ? l10n.bkPaymentNotCompleted : payment.reason,
+        );
       }
     } catch (e) {
-      _snack('Could not start checkout. Try again.');
+      // Says why (slot just taken, time passed, price changed…) instead of a
+      // bare "try again" that can never succeed.
+      if (mounted) _snack(bookingErrorText(l10n, e));
     } finally {
       if (mounted) setState(() => _processing = false);
     }

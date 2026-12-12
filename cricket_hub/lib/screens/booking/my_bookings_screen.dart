@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
 import '../../models/booking_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/booking_service.dart';
@@ -29,13 +30,13 @@ class MyBookingsScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.menuMyBookings),
-          bottom: const TabBar(
+          bottom: TabBar(
             labelColor: AppTheme.primary,
             unselectedLabelColor: AppTheme.textSecondary,
             indicatorColor: AppTheme.primary,
             tabs: [
-              Tab(text: 'As organizer'),
-              Tab(text: 'On my grounds'),
+              Tab(text: l10n.bkTabMine),
+              Tab(text: l10n.bkTabIncoming),
             ],
           ),
         ),
@@ -47,17 +48,15 @@ class MyBookingsScreen extends StatelessWidget {
                     stream: context
                         .read<BookingService>()
                         .organizerBookingsStream(uid),
-                    emptyTitle: 'No bookings yet',
-                    emptyMessage:
-                        'Browse grounds from the menu and book your first slot.',
+                    emptyTitle: l10n.bkEmptyMineTitle,
+                    emptyMessage: l10n.bkEmptyMineBody,
                   ),
                   _BookingList(
                     stream: context
                         .read<BookingService>()
                         .counterpartyBookingsStream(uid),
-                    emptyTitle: 'No incoming bookings',
-                    emptyMessage:
-                        'Bookings made on grounds you own will show up here.',
+                    emptyTitle: l10n.bkEmptyIncomingTitle,
+                    emptyMessage: l10n.bkEmptyIncomingBody,
                   ),
                 ],
               ),
@@ -119,6 +118,7 @@ class _BookingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Card(
       child: InkWell(
         onTap: () => Navigator.pushNamed(
@@ -136,7 +136,7 @@ class _BookingCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       booking.resourceName.isEmpty
-                          ? 'Booking'
+                          ? l10n.booking
                           : booking.resourceName,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
@@ -150,11 +150,14 @@ class _BookingCard extends StatelessWidget {
                   const Icon(Icons.event_rounded,
                       size: 15, color: AppTheme.textSecondary),
                   const SizedBox(width: 6),
-                  Text(
-                    '${booking.date} · ${booking.slotStart}–${booking.slotEnd}',
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: AppTheme.textSecondary,
+                  Expanded(
+                    child: Text(
+                      '${bookingDateText(context, booking.date)} · '
+                      '${booking.slotStart}–${booking.slotEnd}',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: AppTheme.textSecondary,
+                      ),
                     ),
                   ),
                 ],
@@ -171,7 +174,7 @@ class _BookingCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    booking.paymentStatus.replaceAll('_', ' '),
+                    paymentStatusText(l10n, booking),
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppTheme.textSecondary,
@@ -215,7 +218,7 @@ class _StatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        status.replaceAll('_', ' '),
+        bookingStatusText(AppLocalizations.of(context), status),
         style: TextStyle(
           fontSize: 10,
           fontWeight: FontWeight.w800,

@@ -1,8 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/booking_text.dart';
+import '../../core/label_text.dart';
 import '../../models/ground_model.dart';
 import '../../models/review_model.dart';
 import '../../services/ground_service.dart';
@@ -47,7 +50,7 @@ class _GroundDetailScreenState extends State<GroundDetailScreen>
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = 'Couldn\'t load ground';
+        _error = 'load';
         _loading = false;
       });
     }
@@ -65,8 +68,8 @@ class _GroundDetailScreenState extends State<GroundDetailScreen>
     return Scaffold(
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          : _error != null
-              ? Center(child: Text(_error!))
+          : _error != null || _ground == null
+              ? _loadFailed(context)
               : _buildContent(context),
       bottomNavigationBar: _ground == null
           ? null
@@ -77,11 +80,14 @@ class _GroundDetailScreenState extends State<GroundDetailScreen>
                   children: [
                     Expanded(
                       child: Column(
+                        // Without this the column asks for the full screen
+                        // height and the bar swallows the whole page.
+                        mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(l10n.hourlyRate(_ground!.priceWeekdayHourly),
                               style: Theme.of(context).textTheme.titleLarge),
-                          Text(l10n.weekdayAndPitch(_ground!.pitchType),
+                          Text(l10n.weekdayAndPitch(pitchTypeText(l10n, _ground!.pitchType)),
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall
@@ -109,7 +115,66 @@ class _GroundDetailScreenState extends State<GroundDetailScreen>
     );
   }
 
+  Widget _loadFailed(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return SafeArea(
+      child: Column(
+        children: [
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: BackButton(onPressed: () => Navigator.maybePop(context)),
+          ),
+          Expanded(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.cloud_off_rounded,
+                        size: 48, color: AppTheme.textSecondary),
+                    const SizedBox(height: 12),
+                    Text(l10n.bkCouldNotLoadGround,
+                        textAlign: TextAlign.center),
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: () {
+                        setState(() {
+                          _loading = true;
+                          _error = null;
+                        });
+                        _load();
+                      },
+                      child: Text(l10n.retry),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Puts the ground's name, address and price on the clipboard so it can be
+  /// pasted into any chat.
+  Future<void> _copyGroundDetails(Ground g) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final text = [
+      g.name,
+      [g.address, g.city].where((part) => part.isNotEmpty).join(', '),
+      l10n.hourlyRate(g.priceWeekdayHourly),
+    ].where((line) => line.isNotEmpty).join('\n');
+    await Clipboard.setData(ClipboardData(text: text));
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.bkGroundDetailsCopied)),
+    );
+  }
+
   Widget _buildContent(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final g = _ground!;
     return CustomScrollView(
       slivers: [
@@ -119,11 +184,9 @@ class _GroundDetailScreenState extends State<GroundDetailScreen>
           flexibleSpace: FlexibleSpaceBar(background: _heroCarousel(g)),
           actions: [
             IconButton(
-                onPressed: () {/* share */},
+                tooltip: l10n.share,
+                onPressed: () => _copyGroundDetails(g),
                 icon: const Icon(Icons.ios_share_rounded)),
-            IconButton(
-                onPressed: () {/* save */},
-                icon: const Icon(Icons.bookmark_border_rounded)),
           ],
         ),
         SliverToBoxAdapter(
@@ -171,7 +234,7 @@ class _GroundDetailScreenState extends State<GroundDetailScreen>
                     Text(g.avgRating.toStringAsFixed(1),
                         style: const TextStyle(fontWeight: FontWeight.w700)),
                     if (g.reviewCount > 0)
-                      Text('  (${g.reviewCount} reviews)',
+                      Text('  ${l10n.bkReviewCount(g.reviewCount)}',
                           style: const TextStyle(
                               color: AppTheme.textSecondary, fontSize: 12)),
                   ],
@@ -234,6 +297,7 @@ class _TabBarDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       color: AppTheme.background,
       child: TabBar(
@@ -241,11 +305,13 @@ class _TabBarDelegate extends SliverPersistentHeaderDelegate {
         indicatorColor: AppTheme.primary,
         labelColor: AppTheme.primary,
         unselectedLabelColor: AppTheme.textSecondary,
-        tabs: const [
-          Tab(text: 'Overview'),
-          Tab(text: 'Calendar'),
-          Tab(text: 'Reviews'),
-          Tab(text: 'Location'),
+        // Four tabs on a narrow phone: let the labels shrink, not clip.
+        labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+        tabs: [
+          Tab(child: FittedBox(child: Text(l10n.bkTabOverview))),
+          Tab(child: FittedBox(child: Text(l10n.bkTabCalendar))),
+          Tab(child: FittedBox(child: Text(l10n.bkTabReviews))),
+          Tab(child: FittedBox(child: Text(l10n.location))),
         ],
       ),
     );
@@ -286,7 +352,7 @@ class OverviewTab extends StatelessWidget {
                 .map((a) => Chip(
                       avatar: const Icon(Icons.check_circle_outline,
                           size: 14, color: AppTheme.primary),
-                      label: Text(a.replaceAll('_', ' ')),
+                      label: Text(amenityText(l10n, a)),
                       backgroundColor: AppTheme.primaryContainer,
                     ))
                 .toList(),
@@ -299,23 +365,24 @@ class OverviewTab extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                _priceLine(context, 'Weekday hourly',
+                _priceLine(context, l10n.weekday_rate_per_hour,
                     '₹${ground.priceWeekdayHourly}'),
                 const Divider(height: 24),
-                _priceLine(context, 'Weekend hourly',
+                _priceLine(context, l10n.weekend_rate_per_hour,
                     '₹${ground.priceWeekendHourly}'),
                 if (ground.priceFullDay > 0) ...[
                   const Divider(height: 24),
-                  _priceLine(context, 'Full day', '₹${ground.priceFullDay}'),
+                  _priceLine(
+                      context, l10n.full_day_rate, '₹${ground.priceFullDay}'),
                 ],
               ],
             ),
           ),
         ),
         const SizedBox(height: 16),
-        _metaRow('Opens', ground.openTime),
-        _metaRow('Closes', ground.closeTime),
-        _metaRow('Slot duration', '${ground.slotDurationMinutes} min'),
+        _metaRow(l10n.opens, ground.openTime),
+        _metaRow(l10n.closes, ground.closeTime),
+        _metaRow(l10n.slot_length, durationText(l10n, ground.slotDurationMinutes)),
       ],
     );
   }
@@ -423,9 +490,8 @@ class ReviewsTab extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     ground.reviewCount > 0
-                        ? '${ground.reviewCount} rating(s) recorded, but the '
-                            'written reviews are still loading.'
-                        : 'Reviews appear here after a booking is completed.',
+                        ? l10n.bkRatingsNoText(ground.reviewCount)
+                        : l10n.bkReviewsAfterBooking,
                     style: Theme.of(context)
                         .textTheme
                         .bodySmall
@@ -456,7 +522,9 @@ class ReviewsTab extends StatelessWidget {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            r.reviewerName.isEmpty ? 'Player' : r.reviewerName,
+                            r.reviewerName.isEmpty
+                                ? l10n.menuPlayer
+                                : r.reviewerName,
                             style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -465,8 +533,8 @@ class ReviewsTab extends StatelessWidget {
                         ),
                         if (r.createdAt != null)
                           Text(
-                            '${r.createdAt!.day}/${r.createdAt!.month}/'
-                            '${r.createdAt!.year % 100}',
+                            formatLocalized(
+                                context, 'd MMM yyyy', r.createdAt!),
                             style: const TextStyle(
                               fontSize: 10,
                               color: AppTheme.textSecondary,
@@ -516,9 +584,18 @@ class LocationTab extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           OutlinedButton.icon(
-            onPressed: () {/* maps */},
-            icon: const Icon(Icons.directions_rounded, size: 18),
-            label: Text(l10n.get_directions),
+            onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              final address = [ground.address, ground.city]
+                  .where((part) => part.isNotEmpty)
+                  .join(', ');
+              await Clipboard.setData(ClipboardData(text: address));
+              messenger.showSnackBar(
+                SnackBar(content: Text(l10n.bkAddressCopied)),
+              );
+            },
+            icon: const Icon(Icons.copy_rounded, size: 18),
+            label: Text(l10n.bkCopyAddress),
           ),
         ],
       ),
