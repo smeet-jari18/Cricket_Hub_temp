@@ -44,11 +44,14 @@ generated from this one file; nothing is hand-edited.
 | Target | File | Look |
 |---|---|---|
 | Splash screen | `assets/images/logo.png` | artwork as-is, transparent |
-| Native launch window | `android/…/drawable-nodpi/launch_logo.png` | artwork as-is |
+| Native launch window (Android < 12) | `android/…/drawable-nodpi/launch_logo.png` | artwork as-is |
+| System splash (Android 12+) | `android/…/drawable-nodpi/splash_icon.png` | artwork with the margin Android's circle needs |
 | Android launcher | `android/…/mipmap-*/ic_launcher.png` | artwork on a white tile |
-| Android 8+ adaptive | `drawable-*/ic_launcher_foreground.png` + `#FFFFFF` background | same artwork, maskable |
+| Android 8+ adaptive | `drawable-*/ic_launcher_foreground.png` + `#FFFFFF` background | same artwork, inside the safe zone |
 | iOS AppIcon | `ios/…/AppIcon.appiconset/*.png` | artwork, opaque (App Store rule) |
+| macOS / Windows | `macos/…/AppIcon.appiconset/*.png`, `windows/runner/resources/app_icon.ico` | artwork on a rounded white tile |
 | Web / PWA / favicon | `web/icons/*`, `web/favicon.png` | artwork on a white tile |
+| Preview sheet | `docs/branding/logo_sizes.png` | every icon above, cut the way each platform cuts it |
 
 ```bash
 python3 tools/make_icons.py            # regenerate everything
@@ -60,6 +63,12 @@ flutter clean && flutter run           # launcher caches mipmaps, so clean first
 New artwork? Overwrite `assets/branding/logo_source.png` and rerun. The script
 removes the white page by un-premultiplying it, so the ring keeps smooth edges
 instead of a pale halo.
+
+**Margins.** The orange dot sticks out past the ring, so the mark is sized by
+the circle that holds all of it, not by its bounding box, and that circle
+stays inside each platform's safe zone (`FILL` in the script). A round
+launcher mask can no longer cut the dot. `test/brand_assets_test.dart` checks
+this on the generated files. Needs `pip install pillow numpy`.
 
 ## Ship se pehle: CricAPI key check (2 second)
 

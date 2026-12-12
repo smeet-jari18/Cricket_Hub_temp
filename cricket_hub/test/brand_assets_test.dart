@@ -1,5 +1,5 @@
 import 'dart:io';
-
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
@@ -43,6 +43,68 @@ void main() {
             'stretched legacy bitmap');
   });
 
+  test('no launcher shape can cut the adaptive icon', () async {
+    // Android shows the middle 72dp of the 108dp foreground and cuts it to a
+    // circle, squircle or rounded square. Only a centred circle 66dp wide is
+    // safe under all of them. The orange dot used to sit outside it, so round
+    // launchers sliced it off.
+    for (final density in ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi']) {
+      final path =
+          'android/app/src/main/res/drawable-$density/ic_launcher_foreground.png';
+      final reach = await _reachFromCentre(File(path));
+      expect(reach, lessThanOrEqualTo(66 / 108),
+          reason: '$path: the mark reaches outside the adaptive safe zone');
+      expect(reach, greaterThan(0.45),
+          reason: '$path: the mark is too small to read on a home screen');
+    }
+  });
+
+  test('the Android 12 splash icon fits the circle the system shows', () async {
+    // Android 12+ shows a circle two thirds the width of the splash icon and
+    // drops everything outside it.
+    const path = 'android/app/src/main/res/drawable-nodpi/splash_icon.png';
+    expect(File(path).existsSync(), isTrue, reason: '$path missing');
+    expect(await _reachFromCentre(File(path)), lessThanOrEqualTo(2 / 3),
+        reason: '$path: the mark reaches outside the splash circle');
+
+    for (final values in ['values-v31', 'values-night-v31']) {
+      final styles = File('android/app/src/main/res/$values/styles.xml');
+      expect(styles.existsSync(), isTrue, reason: '${styles.path} missing');
+      expect(styles.readAsStringSync(), contains('@drawable/splash_icon'),
+          reason: '${styles.path} must use the padded splash icon');
+    }
+  });
+
+  test('the maskable web icons stay inside the maskable safe zone', () async {
+    // W3C: only a centred circle 80% of the icon wide is guaranteed visible.
+    for (final size in [192, 512]) {
+      final path = 'web/icons/Icon-maskable-$size.png';
+      expect(await _reachFromCentre(File(path), onWhite: true),
+          lessThanOrEqualTo(0.8),
+          reason: '$path: the mark reaches outside the maskable safe zone');
+    }
+  });
+
+  test('desktop icons carry the logo, not the Flutter placeholder', () async {
+    for (final size in [16, 32, 64, 128, 256, 512, 1024]) {
+      final icon = File(
+          'macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_$size.png');
+      expect(icon.existsSync(), isTrue, reason: '${icon.path} missing');
+      expect(_pngWidth(icon.readAsBytesSync()), size);
+    }
+    // The placeholder is blue; the logo's ring is teal and its dot is orange.
+    final big = File(
+        'macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png');
+    expect(await _hasOrange(big), isTrue,
+        reason: '${big.path} does not contain the orange dot');
+
+    final ico = File('windows/runner/resources/app_icon.ico').readAsBytesSync();
+    expect(ico.length, greaterThan(1000));
+    // ICONDIR: reserved 0, type 1, then the number of images.
+    expect([ico[0], ico[1], ico[2], ico[3]], [0, 0, 1, 0]);
+    expect(ico[4], greaterThanOrEqualTo(4), reason: 'app_icon.ico needs several sizes');
+  });
+
   test('the iOS icon set is complete and has no alpha channel', () {
     // App Store Connect rejects icons with transparency, so this is a release
     // blocker, not a style note.
@@ -80,6 +142,51 @@ void main() {
     // disappears, the icons become unreproducible.
     expect(File('assets/branding/logo_source.png').existsSync(), isTrue);
   });
+}
+
+Future<ByteData> _rgba(File file) async {
+  final codec = await ui.instantiateImageCodec(file.readAsBytesSync());
+  final image = (await codec.getNextFrame()).image;
+  expect(image.width, image.height, reason: '${file.path} is not square');
+  return (await image.toByteData(format: ui.ImageByteFormat.rawStraightRgba))!;
+}
+
+/// How far the artwork reaches from the centre of a square icon, as a
+/// fraction of its width measured across (1.0 = touches the edge mid-side).
+/// With [onWhite] the icon is opaque and anything not white is artwork.
+Future<double> _reachFromCentre(File file, {bool onWhite = false}) async {
+  final pixels = await _rgba(file);
+  final side = math.sqrt(pixels.lengthInBytes / 4).round();
+  final centre = side / 2;
+  var reach = 0.0;
+  for (var y = 0; y < side; y++) {
+    for (var x = 0; x < side; x++) {
+      final i = (y * side + x) * 4;
+      final inked = onWhite
+          ? pixels.getUint8(i) < 235 ||
+              pixels.getUint8(i + 1) < 235 ||
+              pixels.getUint8(i + 2) < 235
+          : pixels.getUint8(i + 3) > 24;
+      if (!inked) continue;
+      final dx = x + 0.5 - centre, dy = y + 0.5 - centre;
+      reach = math.max(reach, math.sqrt(dx * dx + dy * dy));
+    }
+  }
+  return reach * 2 / side;
+}
+
+Future<bool> _hasOrange(File file) async {
+  final pixels = await _rgba(file);
+  for (var i = 0; i < pixels.lengthInBytes; i += 4) {
+    if (pixels.getUint8(i + 3) > 200 &&
+        pixels.getUint8(i) > 220 &&
+        pixels.getUint8(i + 1) > 70 &&
+        pixels.getUint8(i + 1) < 150 &&
+        pixels.getUint8(i + 2) < 60) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /// Width from the PNG IHDR chunk (bytes 16–19), no image package needed.
