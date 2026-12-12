@@ -4,7 +4,7 @@
   "description": "CricketHub Phase 2 + Phase 3 server-side functions: tournaments, fixtures, career stats, marketplace bookings, Razorpay payments.",
   "main": "index.js",
   "engines": {
-    "node": "20"
+    "node": "22"
   },
   "scripts": {
     "test": "node --test test/*.test.js",
