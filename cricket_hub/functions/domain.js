@@ -509,6 +509,148 @@ function buildTournamentLeaders(matches, limit = 10) {
 }
 
 /**
+ * Fixture documents (Firestore field names) for a tournament, ready to be
+ * written under tournaments/{id}/fixtures. Round-robin fixtures are all
+ * playable; a knockout bracket also contains byes and later rounds that are
+ * still waiting for their teams.
+ */
+function buildTournamentFixtures(format, teamValues) {
+  const teams = (Array.isArray(teamValues) ? teamValues : []).map(asTeam);
+  if (format === 'knockout') {
+    const bracket = generateKnockoutBracket(teams);
+    return {
+      roundCount: bracket.totalRounds,
+      fixtures: bracket.fixtures.map((fixture) => ({
+        id: fixture.id,
+        round_number: fixture.roundNumber,
+        round_name: fixture.roundName,
+        fixture_number: fixture.fixtureNumber,
+        status: fixture.status,
+        team_a_id: fixture.teamAId,
+        team_a_name: fixture.teamAName,
+        team_b_id: fixture.teamBId,
+        team_b_name: fixture.teamBName,
+        winner_team_id: fixture.winnerTeamId,
+        winner_team_name: fixture.winnerTeamName,
+        is_bye: fixture.isBye,
+        next_fixture_id: fixture.nextFixtureId,
+        winner_slot: fixture.winnerSlot,
+      })),
+    };
+  }
+  const fixtures = generateRoundRobinFixtures(teams).map((fixture) => ({
+    id: `r${fixture.roundNumber}_m${fixture.fixtureNumber}`,
+    round_number: fixture.roundNumber,
+    round_name: `Round ${fixture.roundNumber}`,
+    fixture_number: fixture.fixtureNumber,
+    status: 'scheduled',
+    team_a_id: fixture.teamAId,
+    team_a_name: fixture.teamAName,
+    team_b_id: fixture.teamBId,
+    team_b_name: fixture.teamBName,
+    winner_team_id: null,
+    winner_team_name: null,
+    is_bye: false,
+    next_fixture_id: null,
+    winner_slot: null,
+  }));
+  return {
+    roundCount: fixtures.reduce((max, fixture) => Math.max(max, fixture.round_number), 0),
+    fixtures,
+  };
+}
+
+/** Fixtures that are (or will be) an actual match - not byes or empty slots. */
+function isPlayableFixture(fixture) {
+  return fixture?.status !== 'bye' && fixture?.status !== 'empty' && fixture?.is_bye !== true;
+}
+
+/**
+ * The result of a finished match with team names instead of ids. A finished
+ * match that produced no winner and no tie (abandoned, or ended before both
+ * innings) is a no-result.
+ */
+function summarizeResult(match) {
+  const names = {
+    [String(match?.team_a_id || '')]: String(match?.team_a_name || ''),
+    [String(match?.team_b_id || '')]: String(match?.team_b_name || ''),
+  };
+  const result = deriveResult(match);
+  if (!result || result.type === 'no_result') {
+    return {
+      type: 'no_result',
+      winnerTeamId: null,
+      winnerTeamName: null,
+      text: match?.status === 'abandoned' ? 'Match abandoned - no result' : 'No result',
+    };
+  }
+  if (result.type === 'tie') {
+    return { type: 'tie', winnerTeamId: null, winnerTeamName: null, text: 'Match tied' };
+  }
+  const winnerName = names[result.winnerTeamId] || result.winnerTeamId;
+  return {
+    type: 'win',
+    winnerTeamId: result.winnerTeamId,
+    winnerTeamName: winnerName,
+    text: result.text.startsWith(result.winnerTeamId)
+      ? `${winnerName}${result.text.slice(result.winnerTeamId.length)}`
+      : result.text,
+  };
+}
+
+/**
+ * What a knockout fixture becomes once `winner` arrives in `slot`
+ * ('team_a' | 'team_b'). It is ready to play when both teams are known.
+ */
+function placeKnockoutWinner(nextFixture, slot, winner) {
+  const side = slot === 'team_b' ? 'team_b' : 'team_a';
+  const other = side === 'team_a' ? 'team_b' : 'team_a';
+  const update = {
+    [`${side}_id`]: String(winner.id),
+    [`${side}_name`]: String(winner.name || winner.id),
+  };
+  if (nextFixture?.[`${other}_id`] && nextFixture.status === 'awaiting_teams') {
+    update.status = 'scheduled';
+  }
+  return update;
+}
+
+/** One line for the player's "recent matches" list. */
+function recentMatchEntry(match, contribution, result, matchId) {
+  const teamA = String(match?.team_a_id || '');
+  const teamB = String(match?.team_b_id || '');
+  const playedFor = (contribution.team_ids || []).find((id) => id === teamA || id === teamB) || '';
+  const opponent = playedFor === teamA
+    ? String(match?.team_b_name || '')
+    : playedFor === teamB ? String(match?.team_a_name || '') : '';
+  let outcome = 'No result';
+  if (result.type === 'tie') outcome = 'Tied';
+  else if (result.type === 'win' && playedFor) outcome = result.winnerTeamId === playedFor ? 'Won' : 'Lost';
+  else if (result.type === 'win') outcome = 'Played';
+  return {
+    match_id: String(matchId || ''),
+    opponent: opponent ? `vs ${opponent}` : 'Match',
+    runs: safeNumber(contribution.runs),
+    wickets: safeNumber(contribution.wickets),
+    result: outcome,
+  };
+}
+
+/**
+ * Career stats after adding one match: the merged totals plus the newest
+ * entries of the recent-matches list (newest first).
+ */
+function careerStatsAfterMatch(current, contribution, recentEntry, limit = 10) {
+  const next = mergeCareerStats(current || {}, contribution);
+  const previous = Array.isArray(current?.recent_matches) ? current.recent_matches : [];
+  next.recent_matches = [
+    recentEntry,
+    ...previous.filter((entry) => entry?.match_id !== recentEntry.match_id),
+  ].slice(0, limit);
+  return next;
+}
+
+/**
  * "New booking" push payload for the listing owner / umpire.
  *
  * Pure so it can be unit-tested without Firestore or FCM. Returns null when
@@ -554,13 +696,19 @@ module.exports = {
   DEFAULT_POINTS,
   bookingCreatedNotification,
   buildCareerContributions,
+  buildTournamentFixtures,
   buildTournamentLeaders,
   calculateNRR,
   calculateStandings,
+  careerStatsAfterMatch,
   deriveResult,
   effectiveBalls,
   generateKnockoutBracket,
   generateRoundRobinFixtures,
+  isPlayableFixture,
   mergeCareerStats,
   normalizePlayerName,
+  placeKnockoutWinner,
+  recentMatchEntry,
+  summarizeResult,
 };

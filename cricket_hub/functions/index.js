@@ -7,10 +7,10 @@
  *   createBookingHold, createRazorpayOrder, verifyRazorpayPayment,
  *   razorpayWebhook, onBookingCancelled, validateBookingQR,
  *   expireStaleHolds, aggregateGroundRating, weeklyPayoutDigest,
- *   onBookingCompleted.
+ *   onBookingCompleted, releaseSlotsOnCancel.
  *
- * Phase 1/2 exports (auth, tournaments, stats, push) live in
- * cricket_hub/functions/index.js — merge the contents during deployment.
+ * Tournaments & career stats (bottom of this file):
+ *   generateTournamentFixtures, resolveKnockoutTie, onMatchUpdated.
  *
  * References:
  *   docs/CricketHub_TRD_Phase3.md
@@ -30,7 +30,21 @@ const {
   onDocumentUpdated,
 } = require('firebase-functions/v2/firestore');
 const { onSchedule } = require('firebase-functions/v2/scheduler');
-const { bookingCreatedNotification } = require('./domain');
+const {
+  bookingCreatedNotification,
+  buildCareerContributions,
+  buildTournamentFixtures,
+  buildTournamentLeaders,
+  calculateStandings,
+  careerStatsAfterMatch,
+  isPlayableFixture,
+  mergeCareerStats,
+  normalizePlayerName,
+  placeKnockoutWinner,
+  recentMatchEntry,
+  summarizeResult,
+} = require('./domain');
+const rules = require('./booking_domain');
 
 const Razorpay = require('razorpay');
 const jwt = require('jsonwebtoken');
@@ -45,7 +59,6 @@ const RAZORPAY_KEY_SECRET = defineSecret('RAZORPAY_KEY_SECRET');
 const RAZORPAY_WEBHOOK_SECRET = defineSecret('RAZORPAY_WEBHOOK_SECRET');
 const QR_JWT_SECRET = defineSecret('QR_JWT_SECRET');
 
-const PLATFORM_FEE_PCT = 0.05;
 const HOLD_DURATION_MIN = 10;
 
 // ===========================================================================
@@ -56,6 +69,39 @@ function requireUid(request) {
   const uid = request.auth?.uid;
   if (!uid) throw new HttpsError('unauthenticated', 'Sign in to continue.');
   return uid;
+}
+
+/** Runs a pure booking rule, turning its failure into an HttpsError. */
+function bookingRule(fn) {
+  try {
+    return fn();
+  } catch (error) {
+    if (error instanceof rules.BookingRuleError) {
+      throw new HttpsError(error.code, error.message);
+    }
+    throw error;
+  }
+}
+
+function slotDocRef(booking) {
+  return db
+    .collection(booking.kind === 'ground' ? 'grounds' : 'umpires')
+    .doc(booking.resource_id)
+    .collection(booking.kind === 'ground' ? 'slots' : 'availability')
+    .doc(booking.date);
+}
+
+/**
+ * Field updates that hand a booking's slots back. Only the slots the map
+ * still assigns to this booking are freed, so a late cancellation can never
+ * release a slot that has since gone to someone else.
+ */
+function releaseSlotUpdates(slotMap, booking, bookingId) {
+  const updates = {};
+  for (const key of rules.keysOwnedByBooking(slotMap, booking, bookingId)) {
+    updates[`slots.${key}`] = { status: 'available' };
+  }
+  return updates;
 }
 
 function isoDate(d) {
@@ -130,21 +176,17 @@ exports.createBookingHold = onCall(
     const date = String(data.date || '');
     const slotStart = String(data.slotStart || '');
     const slotEnd = String(data.slotEnd || '');
-    const slotKey = `${slotStart}-${slotEnd}`;
     const paymentMethod = String(data.paymentMethod || 'razorpay');
-    const amountPaise = Number(data.amountPaise || 0);
-    const platformFeePaise = Number(data.platformFeePaise || 0);
-    const payoutAmountPaise = Number(
-      data.payoutAmountPaise || amountPaise - platformFeePaise
-    );
     const notes = String(data.notes || '');
 
     if (!resourceId || !date || !slotStart || !slotEnd) {
       throw new HttpsError('invalid-argument', 'resourceId, date, slotStart and slotEnd are required.');
     }
-    if (amountPaise <= 0) {
-      throw new HttpsError('invalid-argument', 'amountPaise must be > 0.');
+    if (!['razorpay', 'cod'].includes(paymentMethod)) {
+      throw new HttpsError('invalid-argument', 'paymentMethod must be "razorpay" or "cod".');
     }
+    // No bookings for a time that has already started (checked in IST).
+    bookingRule(() => rules.assertBookableTime(date, slotStart));
 
     // Idempotency: if there's already a held booking for the same
     // (organizer, resource, date, slot) and the hold is still fresh,
@@ -169,72 +211,82 @@ exports.createBookingHold = onCall(
       }
     }
 
-    // Atomic slot reservation via Firestore transaction.
-    const slotRef = db
+    const resourceRef = db
       .collection(kind === 'ground' ? 'grounds' : 'umpires')
-      .doc(resourceId)
+      .doc(resourceId);
+    const slotRef = resourceRef
       .collection(kind === 'ground' ? 'slots' : 'availability')
       .doc(date);
 
+    // Atomic slot reservation via Firestore transaction.
     const result = await db.runTransaction(async (tx) => {
-      const slotDoc = await tx.get(slotRef);
-      let slotMap;
-      let blocked = false;
+      const [resourceDoc, slotDoc] = await Promise.all([
+        tx.get(resourceRef),
+        tx.get(slotRef),
+      ]);
+      if (!resourceDoc.exists) {
+        throw new HttpsError('not-found', kind === 'ground' ? 'Ground not found.' : 'Umpire not found.');
+      }
+      const resource = resourceDoc.data();
+      if (resource.status !== 'active' || !resource.verified) {
+        throw new HttpsError(
+          'failed-precondition',
+          kind === 'ground' ? 'Ground is not bookable.' : 'Umpire is not bookable.',
+        );
+      }
 
-      if (!slotDoc.exists) {
-        // First read for this date — generate the slot map on the fly.
-        if (kind === 'ground') {
-          const groundDoc = await tx.get(db.collection('grounds').doc(resourceId));
-          if (!groundDoc.exists) {
-            throw new HttpsError('not-found', 'Ground not found.');
-          }
-          const ground = groundDoc.data();
-          if (ground.status !== 'active' || !ground.verified) {
-            throw new HttpsError('failed-precondition', 'Ground is not bookable.');
-          }
-          slotMap = generateSlotsForGround(ground);
-          tx.create(slotRef, {
-            date,
-            slots: slotMap,
-            blocked: false,
-            generated_at: FieldValue.serverTimestamp(),
-            updated_at: FieldValue.serverTimestamp(),
-          });
-        } else {
-          slotMap = {};
-          tx.create(slotRef, {
-            date,
-            slots: slotMap,
-            blocked: false,
-            updated_at: FieldValue.serverTimestamp(),
-          });
-        }
+      // What is being booked and what it costs comes from the ground /
+      // umpire document. The app's own numbers are only compared against it,
+      // so a tampered request cannot book for ₹1 or invent a slot.
+      let slotKeys;
+      let durationMinutes;
+      let amountPaise;
+      if (kind === 'ground') {
+        slotKeys = bookingRule(() => rules.expandGroundSlotKeys(resource, slotStart, slotEnd));
+        durationMinutes = slotKeys.length * Number(resource.slot_duration_minutes || 120);
+        amountPaise = bookingRule(() => rules.groundPricePaise(resource, date, durationMinutes));
       } else {
-        const data = slotDoc.data();
-        blocked = Boolean(data.blocked);
-        slotMap = data.slots || {};
+        const window = bookingRule(() => rules.umpireWindowFor(slotStart, slotEnd));
+        slotKeys = [`${slotStart}-${slotEnd}`];
+        durationMinutes = window.minutes;
+        amountPaise = bookingRule(() => rules.umpirePricePaise(resource, window));
+      }
+      bookingRule(() => rules.assertQuotedPrice(data.amountPaise, amountPaise));
+      const platformFeePaise = rules.platformFeePaise(amountPaise);
+      const payoutAmountPaise = amountPaise - platformFeePaise;
+
+      let slotMap = {};
+      if (slotDoc.exists) {
+        const day = slotDoc.data();
+        if (day.blocked) {
+          throw new HttpsError('failed-precondition', 'This date is blocked.');
+        }
+        slotMap = day.slots || {};
       }
 
-      if (blocked) {
-        throw new HttpsError('failed-precondition', 'This date is blocked.');
+      // Every slot in the range must be free - not just a combined
+      // "06:00-09:00" key that never matched the stored one-hour slots.
+      const now = new Date();
+      for (const key of slotKeys) {
+        const reason = rules.slotBlockReason(slotMap[key], organizerUid, now);
+        if (reason) throw new HttpsError('aborted', reason);
       }
-
-      const entry = slotMap[slotKey];
-      const status = entry?.status || 'available';
-      if (status === 'booked') {
-        throw new HttpsError('aborted', 'This slot is already booked.');
-      }
-      if (status === 'blocked') {
-        throw new HttpsError('aborted', 'This slot is closed.');
-      }
-      if (status === 'held' && entry.held_by !== organizerUid) {
-        const heldUntil = entry.held_until?.toDate?.() ?? new Date(0);
-        if (heldUntil > new Date()) {
-          throw new HttpsError('aborted', 'Someone else is booking this slot. Try again in 10 minutes.');
+      if (kind === 'umpire') {
+        // Umpire windows overlap (Full day covers Afternoon), so also refuse
+        // a window that collides with one already taken.
+        for (const [key, entry] of Object.entries(slotMap)) {
+          if (slotKeys.includes(key) || !rules.rangesOverlap(key, slotKeys[0])) continue;
+          const reason = rules.slotBlockReason(entry, organizerUid, now);
+          if (reason) {
+            throw new HttpsError('aborted', 'The umpire is already taken for part of this window.');
+          }
         }
       }
 
       const bookingRef = db.collection('bookings').doc();
+      const holdUntil = Timestamp.fromDate(
+        new Date(Date.now() + HOLD_DURATION_MIN * 60_000),
+      );
 
       // COD money changes hands at the ground, so the slot is committed the
       // moment the booking is created — not a 10-minute hold. A plain 'held'
@@ -245,15 +297,27 @@ exports.createBookingHold = onCall(
         : {
             status: 'held',
             held_by: organizerUid,
-            held_until: Timestamp.fromDate(
-              new Date(Date.now() + HOLD_DURATION_MIN * 60_000),
-            ),
+            held_until: holdUntil,
             booking_id: bookingRef.id,
           };
-      tx.update(slotRef, {
-        [`slots.${slotKey}`]: newEntry,
-        updated_at: FieldValue.serverTimestamp(),
-      });
+      const lockedSlots = Object.fromEntries(slotKeys.map((key) => [key, newEntry]));
+
+      if (!slotDoc.exists) {
+        // First booking for this date — create the day's slot map.
+        const generated = kind === 'ground' ? generateSlotsForGround(resource) : {};
+        tx.create(slotRef, {
+          date,
+          slots: { ...generated, ...lockedSlots },
+          blocked: false,
+          ...(kind === 'ground' ? { generated_at: FieldValue.serverTimestamp() } : {}),
+          updated_at: FieldValue.serverTimestamp(),
+        });
+      } else {
+        const updates = { updated_at: FieldValue.serverTimestamp() };
+        for (const key of slotKeys) updates[`slots.${key}`] = newEntry;
+        tx.update(slotRef, updates);
+      }
+
       const qrToken = jwt.sign(
         {
           booking_id: bookingRef.id,
@@ -270,21 +334,27 @@ exports.createBookingHold = onCall(
       tx.create(bookingRef, {
         kind,
         resource_id: resourceId,
-        resource_name: String(data.resourceName || 'Ground'),
+        resource_name: String(resource.name || resource.display_name || data.resourceName || 'Ground'),
         organizer_uid: organizerUid,
         organizer_name: String(data.organizerName || ''),
-        counterparty_uid: String(data.counterpartyUid || ''),
+        // The counterparty is whoever owns the resource - never a uid the
+        // caller supplied.
+        counterparty_uid: kind === 'ground'
+          ? String(resource.owner_uid || '')
+          : String(resource.user_uid || resourceId),
         counterparty_name: String(data.counterpartyName || ''),
         date,
         slot_start: slotStart,
         slot_end: slotEnd,
-        duration_minutes: Number(data.durationMinutes || 120),
+        slot_keys: slotKeys,
+        duration_minutes: durationMinutes,
         amount_paise: amountPaise,
         platform_fee_paise: platformFeePaise,
         payout_amount_paise: payoutAmountPaise,
         payment_method: paymentMethod,
         payment_status: 'pending',
         status: paymentMethod === 'cod' ? 'pending_payment' : 'held',
+        ...(paymentMethod === 'cod' ? {} : { hold_until: holdUntil }),
         qr_token: qrToken,
         notes: notes.slice(0, 500),
         refund_amount_paise: 0,
@@ -301,10 +371,10 @@ exports.createBookingHold = onCall(
         ts: FieldValue.serverTimestamp(),
       });
 
-      return { bookingId: bookingRef.id };
+      return { bookingId: bookingRef.id, amountPaise };
     });
 
-    return { bookingId: result.bookingId, held: false };
+    return { bookingId: result.bookingId, amountPaise: result.amountPaise, held: false };
   },
 );
 
@@ -327,6 +397,11 @@ exports.createRazorpayOrder = onCall(
     }
     if (booking.status !== 'held') {
       throw new HttpsError('failed-precondition', `Booking is ${booking.status}, not in 'held' state.`);
+    }
+    // After the 10-minute hold the slot may already belong to someone else.
+    const holdUntil = booking.hold_until?.toDate?.() ?? null;
+    if (holdUntil && holdUntil <= new Date()) {
+      throw new HttpsError('failed-precondition', 'Your hold on this slot has expired. Please pick the slot again.');
     }
 
     const razorpay = new Razorpay({
@@ -402,18 +477,11 @@ exports.verifyRazorpayPayment = onCall(
         updated_at: FieldValue.serverTimestamp(),
       });
 
-      const slotRef = db
-        .collection(b.kind === 'ground' ? 'grounds' : 'umpires')
-        .doc(b.resource_id)
-        .collection(b.kind === 'ground' ? 'slots' : 'availability')
-        .doc(b.date);
-      tx.update(slotRef, {
-        [`slots.${b.slot_start}-${b.slot_end}.status`]: 'booked',
-        [`slots.${b.slot_start}-${b.slot_end}.booking_id`]: bookingId,
-        [`slots.${b.slot_start}-${b.slot_end}.held_by`]: FieldValue.delete(),
-        [`slots.${b.slot_start}-${b.slot_end}.held_until`]: FieldValue.delete(),
-        updated_at: FieldValue.serverTimestamp(),
-      });
+      const slotUpdates = { updated_at: FieldValue.serverTimestamp() };
+      for (const key of rules.slotKeysForBooking(b)) {
+        slotUpdates[`slots.${key}`] = { status: 'booked', booking_id: bookingId };
+      }
+      tx.update(slotDocRef(b), slotUpdates);
 
       tx.create(bookingRef.collection('audit').doc(), {
         actor_uid: uid,
@@ -536,25 +604,25 @@ exports.razorpayWebhook = onRequest(
           .limit(1)
           .get();
         if (!snap.empty) {
-          const doc = snap.docs[0];
-          await doc.ref.update({
-            payment_status: 'failed',
-            status: 'cancelled',
-            cancellation_reason: 'payment_failed',
-            updated_at: FieldValue.serverTimestamp(),
-          });
-          const b = doc.data();
-          const slotRef = db
-            .collection(b.kind === 'ground' ? 'grounds' : 'umpires')
-            .doc(b.resource_id)
-            .collection(b.kind === 'ground' ? 'slots' : 'availability')
-            .doc(b.date);
-          await slotRef.update({
-            [`slots.${b.slot_start}-${b.slot_end}.status`]: 'available',
-            [`slots.${b.slot_start}-${b.slot_end}.held_by`]: FieldValue.delete(),
-            [`slots.${b.slot_start}-${b.slot_end}.held_until`]: FieldValue.delete(),
-            [`slots.${b.slot_start}-${b.slot_end}.booking_id`]: FieldValue.delete(),
-            updated_at: FieldValue.serverTimestamp(),
+          const bookingRef = snap.docs[0].ref;
+          await db.runTransaction(async (tx) => {
+            const bookingSnap = await tx.get(bookingRef);
+            const b = bookingSnap.data();
+            // A failed attempt must not undo a booking that was paid for on a
+            // retry, or one that is already closed.
+            if (!b || b.status !== 'held') return;
+            const slotRef = slotDocRef(b);
+            const slotSnap = await tx.get(slotRef);
+            tx.update(bookingRef, {
+              payment_status: 'failed',
+              status: 'cancelled',
+              cancellation_reason: 'payment_failed',
+              updated_at: FieldValue.serverTimestamp(),
+            });
+            const released = releaseSlotUpdates(slotSnap.data()?.slots, b, bookingRef.id);
+            if (Object.keys(released).length > 0) {
+              tx.update(slotRef, { ...released, updated_at: FieldValue.serverTimestamp() });
+            }
           });
         }
       } else if (event === 'refund.processed' && paymentId) {
@@ -605,15 +673,15 @@ exports.onBookingCancelled = onCall(
         throw new HttpsError('permission-denied', 'Not your booking.');
       }
       if (['cancelled', 'completed', 'no_show'].includes(b.status)) {
-        return { ok: true, alreadyCancelled: true, booking: b };
+        return { ok: true, alreadyCancelled: true, booking: b, refundAmountPaise: 0 };
       }
+      const slotRef = slotDocRef(b);
+      const slotSnap = await tx.get(slotRef);
 
-      // Refund policy: >=24h = 100%, 12-24h = 50%, <12h = 0%.
-      const slotDateTime = new Date(`${b.date}T${b.slot_start}:00+05:30`);
-      const hoursUntil = (slotDateTime.getTime() - Date.now()) / 3_600_000;
-      let refundAmountPaise = 0;
-      if (hoursUntil >= 24) refundAmountPaise = b.amount_paise;
-      else if (hoursUntil >= 12) refundAmountPaise = Math.round(b.amount_paise / 2);
+      // Refund policy: >=24h = 100%, 12-24h = 50%, <12h = 0% - and only for
+      // money that was actually collected online. A cash booking that was
+      // never paid has nothing to refund.
+      const refundAmountPaise = rules.refundAmountPaise(b);
 
       tx.update(bookingRef, {
         status: 'cancelled',
@@ -633,27 +701,15 @@ exports.onBookingCancelled = onCall(
         ts: FieldValue.serverTimestamp(),
       });
 
-      const slotRef = db
-        .collection(b.kind === 'ground' ? 'grounds' : 'umpires')
-        .doc(b.resource_id)
-        .collection(b.kind === 'ground' ? 'slots' : 'availability')
-        .doc(b.date);
-      tx.update(slotRef, {
-        [`slots.${b.slot_start}-${b.slot_end}.status`]: 'available',
-        [`slots.${b.slot_start}-${b.slot_end}.booking_id`]: FieldValue.delete(),
-        [`slots.${b.slot_start}-${b.slot_end}.held_by`]: FieldValue.delete(),
-        [`slots.${b.slot_start}-${b.slot_end}.held_until`]: FieldValue.delete(),
-        updated_at: FieldValue.serverTimestamp(),
-      });
+      const released = releaseSlotUpdates(slotSnap.data()?.slots, b, bookingId);
+      if (Object.keys(released).length > 0) {
+        tx.update(slotRef, { ...released, updated_at: FieldValue.serverTimestamp() });
+      }
 
       return { ok: true, alreadyCancelled: false, booking: b, refundAmountPaise };
     });
 
-    if (
-      !result.alreadyCancelled &&
-      result.refundAmountPaise > 0 &&
-      result.booking.payment_method === 'razorpay'
-    ) {
+    if (!result.alreadyCancelled && result.refundAmountPaise > 0) {
       try {
         const razorpay = new Razorpay({
           key_id: RAZORPAY_KEY_ID.value(),
@@ -680,7 +736,7 @@ exports.onBookingCancelled = onCall(
       }
     }
 
-    return { cancelled: true, refundAmountPaise: result.refundAmountPaise };
+    return { cancelled: true, refundAmountPaise: result.refundAmountPaise || 0 };
   },
 );
 
@@ -751,17 +807,34 @@ exports.expireStaleHolds = onSchedule(
         const data = slotDoc.data();
         const slots = data.slots || {};
         const updates = {};
+        const expiredBookingIds = new Set();
         for (const [key, entry] of Object.entries(slots)) {
           if (entry?.status === 'held' && entry.held_until?.toDate?.() < now) {
             updates[`slots.${key}.status`] = 'available';
             updates[`slots.${key}.held_by`] = FieldValue.delete();
             updates[`slots.${key}.held_until`] = FieldValue.delete();
             updates[`slots.${key}.booking_id`] = FieldValue.delete();
+            if (entry.booking_id) expiredBookingIds.add(entry.booking_id);
             released += 1;
           }
         }
         if (Object.keys(updates).length > 0) {
           await slotRef.update({ ...updates, updated_at: FieldValue.serverTimestamp() });
+        }
+        // The booking behind an expired hold was never paid. Close it so it
+        // does not sit in "My bookings" as "waiting for payment" forever.
+        for (const bookingId of expiredBookingIds) {
+          const bookingRef = db.collection('bookings').doc(bookingId);
+          await db.runTransaction(async (tx) => {
+            const snap = await tx.get(bookingRef);
+            if (!snap.exists || snap.data().status !== 'held') return;
+            tx.update(bookingRef, {
+              status: 'cancelled',
+              cancellation_reason: 'hold_expired',
+              cancelled_at: FieldValue.serverTimestamp(),
+              updated_at: FieldValue.serverTimestamp(),
+            });
+          });
         }
       }
     }
@@ -909,6 +982,482 @@ exports.onBookingCompleted = onDocumentUpdated(
         'How was the ground? Leave a review to help the community.',
         { type: 'review_prompt', bookingId }
       );
+    }
+  },
+);
+
+// ===========================================================================
+// FIRESTORE: releaseSlotsOnCancel
+//
+// An umpire declining a request flips the booking to `cancelled` straight
+// from the app (firestore.rules allow exactly that write), which never went
+// through `onBookingCancelled` - so the window stayed locked for everyone
+// else. Whatever path cancels a booking, its slots are handed back here.
+// ===========================================================================
+exports.releaseSlotsOnCancel = onDocumentUpdated(
+  { document: 'bookings/{bookingId}', region: 'asia-south1' },
+  async (event) => {
+    const before = event.data?.before.data();
+    const after = event.data?.after.data();
+    if (!before || !after) return;
+    if (after.status !== 'cancelled' || before.status === 'cancelled') return;
+    if (!after.resource_id || !after.date) return;
+
+    const bookingId = event.params.bookingId;
+    const slotRef = slotDocRef(after);
+    await db.runTransaction(async (tx) => {
+      const slotSnap = await tx.get(slotRef);
+      if (!slotSnap.exists) return;
+      const updates = releaseSlotUpdates(slotSnap.data().slots || {}, after, bookingId);
+      if (Object.keys(updates).length === 0) return;
+      tx.update(slotRef, { ...updates, updated_at: FieldValue.serverTimestamp() });
+    });
+  },
+);
+
+// ===========================================================================
+// TOURNAMENTS & CAREER STATS
+//
+// Fixtures, tournament matches, points tables, leaderboards and career stats
+// are server-owned (see firestore.rules). The scorer only ever writes the
+// match document; everything else is derived from it here.
+// ===========================================================================
+
+const BATCH_LIMIT = 400;
+
+function isFinishedMatch(status) {
+  return status === 'completed' || status === 'abandoned';
+}
+
+function tournamentMatchDoc(tournamentId, tournament, fixture, scorerName) {
+  return {
+    status: 'scheduled',
+    team_a_id: fixture.team_a_id,
+    team_b_id: fixture.team_b_id,
+    team_a_name: fixture.team_a_name,
+    team_b_name: fixture.team_b_name,
+    total_overs: Number(tournament.total_overs || 20),
+    // The organizer scores tournament matches.
+    scorer_uid: tournament.admin_uid,
+    scorer_name: scorerName,
+    tournament_admin_uid: tournament.admin_uid,
+    tournament_id: tournamentId,
+    fixture_id: fixture.id,
+    stage: fixture.round_name,
+    round_number: fixture.round_number,
+    fixture_number: fixture.fixture_number,
+    scheduled_at: null,
+    innings: [],
+    current_innings_number: 1,
+    current_runs: 0,
+    current_wickets: 0,
+    legal_balls: 0,
+    created_at: FieldValue.serverTimestamp(),
+  };
+}
+
+function tournamentMatchId(tournamentId, fixtureId) {
+  return `${tournamentId}_${fixtureId}`;
+}
+
+/**
+ * Sends the winner of a knockout fixture into the next round and, once both
+ * teams of that fixture are known, creates its match. `fixtures` is the
+ * id -> data map already read in this transaction and is kept up to date.
+ */
+function advanceKnockoutWinner(tx, tournamentRef, tournament, fixtures, fixture, winner, scorerName) {
+  const nextId = fixture.next_fixture_id;
+  if (!nextId || !fixtures.has(nextId)) return;
+  const next = fixtures.get(nextId);
+  const update = placeKnockoutWinner(next, fixture.winner_slot, winner);
+  const merged = { ...next, ...update, id: nextId };
+  if (update.status === 'scheduled') {
+    update.match_id = tournamentMatchId(tournamentRef.id, nextId);
+    merged.match_id = update.match_id;
+    tx.set(
+      db.collection('matches').doc(update.match_id),
+      tournamentMatchDoc(tournamentRef.id, tournament, merged, scorerName),
+    );
+  }
+  tx.update(tournamentRef.collection('fixtures').doc(nextId), {
+    ...update,
+    updated_at: FieldValue.serverTimestamp(),
+  });
+  fixtures.set(nextId, merged);
+}
+
+function tournamentStatusFor(fixtures) {
+  const playable = [...fixtures.values()].filter(isPlayableFixture);
+  return playable.length > 0 && playable.every((fixture) => fixture.status === 'completed')
+    ? 'completed'
+    : 'ongoing';
+}
+
+// ===========================================================================
+// CALLABLE: generateTournamentFixtures
+// ===========================================================================
+exports.generateTournamentFixtures = onCall(
+  { enforceAppCheck: false },
+  async (request) => {
+    const uid = requireUid(request);
+    const tournamentId = String(request.data?.tournamentId || '');
+    if (!tournamentId) {
+      throw new HttpsError('invalid-argument', 'tournamentId is required.');
+    }
+    const tournamentRef = db.collection('tournaments').doc(tournamentId);
+
+    // Claim the job first so two taps cannot build two schedules.
+    const tournament = await db.runTransaction(async (tx) => {
+      const snap = await tx.get(tournamentRef);
+      if (!snap.exists) throw new HttpsError('not-found', 'Tournament not found.');
+      const data = snap.data();
+      if (data.admin_uid !== uid) {
+        throw new HttpsError('permission-denied', 'Only the organizer can generate fixtures.');
+      }
+      if (!['not_generated', 'failed'].includes(data.fixture_generation_status || 'not_generated')) {
+        throw new HttpsError('failed-precondition', 'Fixtures have already been generated.');
+      }
+      if (!Array.isArray(data.teams) || data.teams.length < 2) {
+        throw new HttpsError('failed-precondition', 'Add at least two teams first.');
+      }
+      tx.update(tournamentRef, {
+        fixture_generation_status: 'generating',
+        updated_at: FieldValue.serverTimestamp(),
+      });
+      return data;
+    });
+
+    try {
+      const plan = buildTournamentFixtures(tournament.format, tournament.teams);
+      const adminDoc = await db.collection('users').doc(uid).get();
+      const scorerName = String(adminDoc.data()?.display_name || '');
+
+      const writes = [];
+      for (const fixture of plan.fixtures) {
+        const { id, ...fields } = fixture;
+        const matchId = fixture.status === 'scheduled' ? tournamentMatchId(tournamentId, id) : '';
+        writes.push([tournamentRef.collection('fixtures').doc(id), {
+          ...fields,
+          tournament_id: tournamentId,
+          match_id: matchId,
+          result_text: null,
+          scheduled_at: null,
+          created_at: FieldValue.serverTimestamp(),
+          updated_at: FieldValue.serverTimestamp(),
+        }]);
+        if (matchId) {
+          writes.push([
+            db.collection('matches').doc(matchId),
+            tournamentMatchDoc(tournamentId, tournament, fixture, scorerName),
+          ]);
+        }
+      }
+      for (let i = 0; i < writes.length; i += BATCH_LIMIT) {
+        const batch = db.batch();
+        for (const [ref, data] of writes.slice(i, i + BATCH_LIMIT)) batch.set(ref, data);
+        await batch.commit();
+      }
+
+      const fixtureCount = plan.fixtures.filter(isPlayableFixture).length;
+      await tournamentRef.update({
+        fixture_generation_status: 'generated',
+        fixture_count: fixtureCount,
+        round_count: plan.roundCount,
+        status: 'upcoming',
+        points_table: calculateStandings(tournament.teams, [], tournament.points_config),
+        leaderboards: { orange_cap: [], purple_cap: [] },
+        updated_at: FieldValue.serverTimestamp(),
+      });
+      return { fixtureCount, roundCount: plan.roundCount };
+    } catch (error) {
+      logger.error('generateTournamentFixtures failed', { tournamentId, error: String(error) });
+      // 'failed' lets the organizer fix the teams and try again.
+      await tournamentRef.update({
+        fixture_generation_status: 'failed',
+        updated_at: FieldValue.serverTimestamp(),
+      }).catch(() => {});
+      if (error instanceof HttpsError) throw error;
+      throw new HttpsError('failed-precondition', String(error?.message || 'Could not generate fixtures.'));
+    }
+  },
+);
+
+// ===========================================================================
+// CALLABLE: resolveKnockoutTie
+// A tied or abandoned knockout match has no winner to send forward, so the
+// organizer picks who advances (super over, bowl-out, toss...).
+// ===========================================================================
+exports.resolveKnockoutTie = onCall(
+  { enforceAppCheck: false },
+  async (request) => {
+    const uid = requireUid(request);
+    const tournamentId = String(request.data?.tournamentId || '');
+    const fixtureId = String(request.data?.fixtureId || '');
+    const winnerTeamId = String(request.data?.winnerTeamId || '');
+    if (!tournamentId || !fixtureId || !winnerTeamId) {
+      throw new HttpsError('invalid-argument', 'tournamentId, fixtureId and winnerTeamId are required.');
+    }
+    const tournamentRef = db.collection('tournaments').doc(tournamentId);
+    const adminDoc = await db.collection('users').doc(uid).get();
+
+    await db.runTransaction(async (tx) => {
+      const [tournamentSnap, fixturesSnap] = await Promise.all([
+        tx.get(tournamentRef),
+        tx.get(tournamentRef.collection('fixtures')),
+      ]);
+      if (!tournamentSnap.exists) throw new HttpsError('not-found', 'Tournament not found.');
+      const tournament = tournamentSnap.data();
+      if (tournament.admin_uid !== uid) {
+        throw new HttpsError('permission-denied', 'Only the organizer can resolve a tie.');
+      }
+      const fixtures = new Map(fixturesSnap.docs.map((doc) => [doc.id, { ...doc.data(), id: doc.id }]));
+      const fixture = fixtures.get(fixtureId);
+      if (!fixture) throw new HttpsError('not-found', 'Fixture not found.');
+      if (fixture.status !== 'needs_tiebreak') {
+        throw new HttpsError('failed-precondition', 'This fixture does not need a tie-break.');
+      }
+      if (![fixture.team_a_id, fixture.team_b_id].includes(winnerTeamId)) {
+        throw new HttpsError('invalid-argument', 'The winner must be one of the two teams.');
+      }
+      const winnerName = winnerTeamId === fixture.team_a_id ? fixture.team_a_name : fixture.team_b_name;
+      const resolved = {
+        status: 'completed',
+        winner_team_id: winnerTeamId,
+        winner_team_name: winnerName,
+        result_text: `${fixture.result_text || 'No result'} · ${winnerName} advances on tie-break`,
+      };
+      tx.update(tournamentRef.collection('fixtures').doc(fixtureId), {
+        ...resolved,
+        updated_at: FieldValue.serverTimestamp(),
+      });
+      fixtures.set(fixtureId, { ...fixture, ...resolved });
+
+      advanceKnockoutWinner(
+        tx, tournamentRef, tournament, fixtures, fixture,
+        { id: winnerTeamId, name: winnerName },
+        String(adminDoc.data()?.display_name || ''),
+      );
+      tx.update(tournamentRef, {
+        status: tournamentStatusFor(fixtures),
+        updated_at: FieldValue.serverTimestamp(),
+      });
+    });
+    return { ok: true };
+  },
+);
+
+/** A tournament match went live: reflect it on the fixture and tournament. */
+async function markFixtureLive(match) {
+  if (!match.tournament_id || !match.fixture_id) return;
+  const tournamentRef = db.collection('tournaments').doc(match.tournament_id);
+  const fixtureRef = tournamentRef.collection('fixtures').doc(match.fixture_id);
+  await db.runTransaction(async (tx) => {
+    const [tournamentSnap, fixtureSnap] = await Promise.all([tx.get(tournamentRef), tx.get(fixtureRef)]);
+    if (!tournamentSnap.exists || !fixtureSnap.exists) return;
+    if (fixtureSnap.data().status === 'scheduled') {
+      tx.update(fixtureRef, { status: 'live', updated_at: FieldValue.serverTimestamp() });
+    }
+    if (['draft', 'upcoming'].includes(tournamentSnap.data().status)) {
+      tx.update(tournamentRef, { status: 'ongoing', updated_at: FieldValue.serverTimestamp() });
+    }
+  });
+}
+
+/**
+ * Adds a finished match to the career stats of everyone who played in it.
+ *
+ * A scorecard only has names. A row is credited to an account when the app
+ * linked it (`player_uid`, the scorer's own name) or when the name is the
+ * team admin's own profile name. Everyone else is kept per team + name in
+ * `player_stats`, so nothing is lost - it just is not on an account yet.
+ * Matching names across all users would hand one "Rahul" another's runs.
+ */
+async function applyCareerStats(matchId) {
+  const matchRef = db.collection('matches').doc(matchId);
+  const first = (await matchRef.get()).data();
+  if (!first || first.stats_applied === true) return;
+
+  // team id -> { uid, nameKey } of the team admin.
+  const admins = {};
+  for (const teamId of [first.team_a_id, first.team_b_id].filter(Boolean)) {
+    const team = (await db.collection('teams').doc(String(teamId)).get()).data();
+    if (!team?.admin_uid) continue;
+    const user = (await db.collection('users').doc(String(team.admin_uid)).get()).data();
+    const nameKey = normalizePlayerName(user?.player_name_key || user?.display_name);
+    if (nameKey) admins[teamId] = { uid: String(team.admin_uid), nameKey };
+  }
+
+  await db.runTransaction(async (tx) => {
+    const match = (await tx.get(matchRef)).data();
+    // The flag makes a retried or duplicated trigger a no-op.
+    if (!match || match.stats_applied === true || !isFinishedMatch(match.status)) return;
+
+    const result = summarizeResult(match);
+    const players = buildCareerContributions(match).map((contribution) => {
+      const nameKey = normalizePlayerName(contribution.display_name);
+      let uid = contribution.player_uid;
+      if (!uid) {
+        const teamId = contribution.team_ids.find((id) => admins[id]?.nameKey === nameKey);
+        if (teamId) uid = admins[teamId].uid;
+      }
+      const teamId = contribution.team_ids[0] || '';
+      const statsId = uid
+        ? `user_${uid}`
+        : `name_${crypto.createHash('sha1').update(`${teamId}|${nameKey}`).digest('hex')}`;
+      return { contribution, nameKey, uid, teamId, statsRef: db.collection('player_stats').doc(statsId) };
+    });
+
+    const uids = [...new Set(players.map((player) => player.uid).filter(Boolean))];
+    const userRefs = uids.map((uid) => db.collection('users').doc(uid));
+    const statsRefs = [...new Map(players.map((player) => [player.statsRef.path, player.statsRef])).values()];
+    const refs = [...userRefs, ...statsRefs];
+    const snaps = refs.length > 0 ? await tx.getAll(...refs) : [];
+    const current = new Map(snaps.map((snap) => [snap.ref.path, snap.exists ? snap.data() : null]));
+    const existingUsers = new Set(
+      userRefs.filter((ref) => current.get(ref.path)).map((ref) => ref.path),
+    );
+
+    // Running totals, so a person who appears twice (uid row + name row) is
+    // merged once per row but counted as one match.
+    const careers = new Map();
+    const statsDocs = new Map();
+    for (const player of players) {
+      const entry = recentMatchEntry(match, player.contribution, result, matchId);
+      if (player.uid) {
+        const path = db.collection('users').doc(player.uid).path;
+        if (existingUsers.has(path)) {
+          const seen = careers.has(path);
+          const base = seen ? careers.get(path) : (current.get(path).career_stats || {});
+          const added = seen ? { ...player.contribution, matches_played: 0 } : player.contribution;
+          const merged = careerStatsAfterMatch(base, added, entry);
+          if (seen) {
+            const previous = base.recent_matches?.[0] || {};
+            merged.recent_matches[0] = {
+              ...entry,
+              runs: entry.runs + Number(previous.runs || 0),
+              wickets: entry.wickets + Number(previous.wickets || 0),
+            };
+          }
+          careers.set(path, merged);
+        }
+      }
+      const statsPath = player.statsRef.path;
+      const seen = statsDocs.has(statsPath);
+      const base = seen ? statsDocs.get(statsPath) : (current.get(statsPath) || {});
+      const added = seen ? { ...player.contribution, matches_played: 0 } : player.contribution;
+      statsDocs.set(statsPath, {
+        ...mergeCareerStats(base, added),
+        display_name: player.contribution.display_name,
+        name_key: player.nameKey,
+        team_id: player.teamId,
+        linked_uid: player.uid || null,
+      });
+    }
+
+    for (const ref of userRefs) {
+      if (careers.has(ref.path)) {
+        tx.update(ref, { career_stats: careers.get(ref.path), updated_at: FieldValue.serverTimestamp() });
+      }
+    }
+    for (const ref of statsRefs) {
+      tx.set(ref, { ...statsDocs.get(ref.path), updated_at: FieldValue.serverTimestamp() });
+    }
+    tx.update(matchRef, {
+      stats_applied: true,
+      stats_applied_at: FieldValue.serverTimestamp(),
+    });
+  });
+}
+
+/**
+ * A tournament match finished: close its fixture, move the winner on in a
+ * knockout, and rebuild the points table and leaderboards from every match
+ * of the tournament (so it is always the whole truth, never an increment).
+ */
+async function applyTournamentResult(matchId) {
+  const matchRef = db.collection('matches').doc(matchId);
+  await db.runTransaction(async (tx) => {
+    const match = (await tx.get(matchRef)).data();
+    if (!match || !match.tournament_id || !match.fixture_id || !isFinishedMatch(match.status)) return;
+
+    const tournamentRef = db.collection('tournaments').doc(String(match.tournament_id));
+    const [tournamentSnap, fixturesSnap, matchesSnap] = await Promise.all([
+      tx.get(tournamentRef),
+      tx.get(tournamentRef.collection('fixtures')),
+      tx.get(db.collection('matches').where('tournament_id', '==', match.tournament_id)),
+    ]);
+    if (!tournamentSnap.exists) return;
+    const tournament = tournamentSnap.data();
+    const fixtures = new Map(fixturesSnap.docs.map((doc) => [doc.id, { ...doc.data(), id: doc.id }]));
+    const fixture = fixtures.get(String(match.fixture_id));
+    if (!fixture) return;
+
+    const result = summarizeResult(match);
+    const knockout = tournament.format === 'knockout';
+    if (!['completed', 'needs_tiebreak'].includes(fixture.status)) {
+      // A knockout cannot move on without a winner.
+      const needsTiebreak = knockout && result.type !== 'win';
+      const closed = {
+        status: needsTiebreak ? 'needs_tiebreak' : 'completed',
+        winner_team_id: result.winnerTeamId,
+        winner_team_name: result.winnerTeamName,
+        result_text: result.text,
+      };
+      tx.update(tournamentRef.collection('fixtures').doc(fixture.id), {
+        ...closed,
+        updated_at: FieldValue.serverTimestamp(),
+      });
+      fixtures.set(fixture.id, { ...fixture, ...closed });
+      if (knockout && result.type === 'win') {
+        advanceKnockoutWinner(
+          tx, tournamentRef, tournament, fixtures, fixture,
+          { id: result.winnerTeamId, name: result.winnerTeamName },
+          String(match.scorer_name || ''),
+        );
+      }
+    }
+
+    const matches = matchesSnap.docs.map((doc) => (doc.id === matchId ? match : doc.data()));
+    tx.update(tournamentRef, {
+      points_table: calculateStandings(tournament.teams, matches, tournament.points_config),
+      leaderboards: buildTournamentLeaders(matches),
+      status: tournamentStatusFor(fixtures),
+      updated_at: FieldValue.serverTimestamp(),
+    });
+  });
+}
+
+// ===========================================================================
+// TRIGGER: onMatchUpdated
+// ===========================================================================
+exports.onMatchUpdated = onDocumentUpdated(
+  { document: 'matches/{matchId}', region: 'asia-south1' },
+  async (event) => {
+    const before = event.data?.before.data();
+    const after = event.data?.after.data();
+    if (!before || !after) return;
+    const matchId = event.params.matchId;
+
+    if (after.status === 'live' && before.status !== 'live') {
+      try {
+        await markFixtureLive(after);
+      } catch (error) {
+        logger.error('markFixtureLive failed', { matchId, error: String(error) });
+      }
+    }
+
+    if (isFinishedMatch(after.status) && !isFinishedMatch(before.status)) {
+      // Independent steps: a problem with one must not block the other.
+      try {
+        await applyCareerStats(matchId);
+      } catch (error) {
+        logger.error('applyCareerStats failed', { matchId, error: String(error) });
+      }
+      try {
+        await applyTournamentResult(matchId);
+      } catch (error) {
+        logger.error('applyTournamentResult failed', { matchId, error: String(error) });
+      }
     }
   },
 );

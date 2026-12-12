@@ -8,7 +8,7 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "check": "node --check index.js && node --check domain.js && npm test"
+    "check": "node --check index.js && node --check domain.js && node --check booking_domain.js && npm test"
   },
   "dependencies": {
     "firebase-admin": "^13.10.0",
