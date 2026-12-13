@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Adaptive-icon background layer: the brand teal (AppTheme.primary).
-         The foreground PNG is the client's artwork with its white page removed
-         and the ring recoloured white. `tools/make_icons.py` writes this value
-         together with the foreground, so the two never get out of step. -->
-    <color name="ic_launcher_background">#006B5C</color>
+    <!-- Adaptive-icon background layer: the tile colour behind the logo.
+         The foreground PNG is the client's artwork with its white page
+         removed, so it needs this colour under it. `tools/make_icons.py`
+         writes this value together with the foreground (white for the
+         original style, brand teal for `on_teal`), so the two never get out
+         of step. -->
+    <color name="ic_launcher_background">#FFFFFF</color>
 </resources>

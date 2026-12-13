@@ -46,17 +46,17 @@ generated from this one file; nothing is hand-edited.
 | Splash screen | `assets/images/logo.png` | artwork as-is, transparent |
 | Native launch window (Android < 12) | `android/…/drawable-nodpi/launch_logo.png` | artwork as-is |
 | System splash (Android 12+) | `android/…/drawable-nodpi/splash_icon.png` | artwork with the margin Android's circle needs |
-| Android launcher | `android/…/mipmap-*/ic_launcher.png` | white ring on a teal tile |
-| Android 8+ adaptive | `drawable-*/ic_launcher_foreground.png` + `#006B5C` background | same, inside the safe zone |
+| Android launcher | `android/…/mipmap-*/ic_launcher.png` | artwork on a white tile |
+| Android 8+ adaptive | `drawable-*/ic_launcher_foreground.png` + `#FFFFFF` background | same, inside the safe zone |
 | iOS AppIcon | `ios/…/AppIcon.appiconset/*.png` | same, opaque (App Store rule) |
 | macOS / Windows | `macos/…/AppIcon.appiconset/*.png`, `windows/runner/resources/app_icon.ico` | same, on a rounded tile |
-| Web / PWA / favicon | `web/icons/*`, `web/favicon.png` | white ring on a teal tile |
+| Web / PWA / favicon | `web/icons/*`, `web/favicon.png` | artwork on a white tile |
 | Preview sheet | `docs/branding/logo_sizes.png` | every icon above, cut the way each platform cuts it |
 
 ```bash
 python3 tools/make_icons.py            # regenerate everything
 python3 tools/make_icons.py --check    # report only
-python3 tools/make_icons.py --style original  # teal ring on a white tile (alt)
+python3 tools/make_icons.py --style on_teal   # white ring on a teal tile (alt)
 flutter clean && flutter run           # launcher caches mipmaps, so clean first
 ```
 
