@@ -82,6 +82,9 @@ void main() {
       'menuLanguageSub',
       // `{location} · {date}` — a pure format shell, same in every language.
       'locationAndDate',
+      // `name@example.com` — the shape of an email address, which is written
+      // the same way whatever the language of the app.
+      'loginEmailHint',
     };
 
     for (final code in ['hi', 'ta']) {

@@ -43,7 +43,7 @@ class CricApiException implements Exception {
 ///   keeps it out of the repo (`.gitignore` cannot protect a hardcoded string).
 ///   In production the sane long-term move is a Cloud Function proxy so the key
 ///   never ships inside the APK; that is a Blaze-plan change, documented in
-///   `PHASE4_ANALYSIS.md`.
+///   `docs/archive/PHASE4_ANALYSIS.md`.
 /// * **Cached for [cacheTtl].** The free tier is ~100 hits/day; a pull-to-refresh
 ///   loop would burn it in minutes. Every screen rebuild reads the cache.
 /// * **Failure is typed, never a raw string.** See [CricApiError].

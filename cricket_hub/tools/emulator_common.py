@@ -70,9 +70,9 @@ def _request(method: str, url: str, body=None, token: str | None = None,
 def create_auth_user(email: str, password: str = "crickethub123") -> tuple[str, str]:
     """Signs up (or signs in) an email/password user on the Auth emulator.
 
-    Returns (uid, idToken). Email auth is used because the emulator's phone
-    flow needs a fake SMS code round-trip; the rules only care about
-    ``request.auth.uid``, so the sign-in method is irrelevant here.
+    Returns (uid, idToken). This is the same sign-in the app uses, so an
+    account made here can also be used on the app's login page while it
+    points at the emulator.
     """
     base = f"http://{AUTH_HOST}/identitytoolkit.googleapis.com/v1/accounts"
     status, res = _request(

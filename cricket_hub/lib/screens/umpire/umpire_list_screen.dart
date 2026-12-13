@@ -172,24 +172,31 @@ class _UmpireCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    '₹${umpire.hourlyRate}',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 15,
+              const SizedBox(width: 8),
+              // Kept narrow so a long "per hour" wraps instead of squeezing
+              // the name and the stars.
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 88),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      '₹${umpire.hourlyRate}',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 15,
+                      ),
                     ),
-                  ),
-                  Text(
-                    l10n.perHour,
-                    style: const TextStyle(
-                      fontSize: 10,
-                      color: AppTheme.textSecondary,
+                    Text(
+                      l10n.perHour,
+                      textAlign: TextAlign.end,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: AppTheme.textSecondary,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),

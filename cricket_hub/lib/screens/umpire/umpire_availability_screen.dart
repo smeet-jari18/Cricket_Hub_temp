@@ -63,10 +63,11 @@ class _BodyState extends State<_Body> {
     final l10n = AppLocalizations.of(context);
     setState(() => _pending.add(iso));
     try {
+      // No `slots` here: in a merge an empty map replaces the stored one, and
+      // that map holds the bookings already taken for this day.
       await _col.doc(iso).set({
         'date': iso,
         'blocked': blocked,
-        'slots': const <String, dynamic>{},
         'updated_at': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
     } catch (e) {

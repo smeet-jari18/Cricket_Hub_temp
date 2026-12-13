@@ -7,7 +7,7 @@
   "navHome": "Home",
   "navMyCricket": "My Cricket",
   "navTours": "Tours",
-  "navInternational": "International",
+  "navInternational": "Intl",
   "navMenu": "Menu",
   "menuProfileTitle": "Your profile",
   "menuSeason": "Your season",
@@ -35,7 +35,7 @@
   "menuLogout": "Log out",
   "menuLogoutTitle": "Log out?",
   "menuLogoutBody": "You can sign back in anytime to return to your teams.",
-  "menuTagline": "CricketHub  ·  Local cricket. Pro level.",
+  "menuTagline": "CricketHub · Local cricket. Pro level.",
   "menuStaff": "Staff",
   "menuVerificationQueue": "Verification queue",
   "menuVerificationQueueSub": "Approve grounds and umpires",
@@ -81,7 +81,6 @@
   "languageHindi": "हिन्दी",
   "languageTamil": "தமிழ்",
   "notificationActionOpen": "OPEN",
-  "offlineBanner": "Offline — scoring continues, syncs automatically",
   "splashTagline": "Local cricket. Pro level.",
   "commonPleaseSignIn": "Please sign in.",
   "myBookingsErrLoad": "Could not load bookings",
@@ -133,17 +132,40 @@
   "addPlayerTooltip": "Add player",
   "loginEyebrow": "Welcome to CricketHub",
   "loginTagline": "Your team. Your ground. Your moment.",
-  "loginErrMobile": "Enter a valid 10-digit mobile number.",
   "loginTitle": "Sign in to play",
-  "loginSubtitle": "Use your mobile number to get a one-time code.",
-  "loginMobileLabel": "Mobile number",
+  "loginSubtitle": "Use your email and password.",
+  "loginCreateTitle": "Create your account",
+  "loginCreateSubtitle": "Sign up with your email and a password.",
+  "loginEmailLabel": "Email",
+  "loginEmailHint": "name@example.com",
+  "loginPasswordLabel": "Password",
+  "loginConfirmPasswordLabel": "Confirm password",
+  "loginPasswordHelp": "At least 8 characters.",
+  "loginShowPassword": "Show password",
+  "loginHidePassword": "Hide password",
+  "loginErrEmail": "Enter a valid email address.",
+  "loginErrPasswordEmpty": "Enter your password.",
+  "loginErrPasswordShort": "Use at least 8 characters.",
+  "loginErrPasswordMismatch": "The two passwords do not match.",
+  "loginSignIn": "Sign in",
+  "loginSigningIn": "Signing in…",
+  "loginCreateAccount": "Create account",
+  "loginCreatingAccount": "Creating account…",
+  "loginForgotPassword": "Forgot password?",
+  "loginNewHere": "New to CricketHub?",
+  "loginHaveAccount": "Already have an account?",
+  "loginResetTitle": "Check your email",
+  "loginResetSent": "If an account exists for {email}, a link to reset the password is on its way. Check your inbox and the spam folder.",
+  "@loginResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "loginOr": "OR",
   "loginGoogle": "Continue with Google",
   "loginTerms": "By continuing, you agree to our Terms of Service and Privacy Policy.",
-  "otpHeadline": "Check your messages",
-  "otpTitle": "Verify number",
-  "otpErrCode": "Enter the 6-digit code.",
-  "otpHint": "The code can take a few seconds to arrive. Keep this screen open.",
   "profileErrName": "Add your name to continue.",
   "profileTitle": "Player profile",
   "profileHeadline": "Introduce yourself",
@@ -163,14 +185,6 @@
   },
   "homeHeroTitle": "Your ground.\nYour game.",
   "loginHeadline": "Every match\nstarts here.",
-  "otpSentTo": "Enter the 6-digit code we sent to {phone}.",
-  "@otpSentTo": {
-    "placeholders": {
-      "phone": {
-        "type": "String"
-      }
-    }
-  },
   "k_0_full_day_booking_not_offered": "0 = full-day booking not offered",
   "k_5_wicket_hauls": "5-WICKET HAULS",
   "about": "About",
@@ -1143,7 +1157,7 @@
   "scoringWhoIsOut": "Who is run out?",
   "scoringStrikerLabel": "Striker",
   "scoringNonStrikerLabel": "Non-striker",
-  "scoringOversCrr": "{overs} overs  ·  CRR {crr}",
+  "scoringOversCrr": "{overs} overs · CRR {crr}",
   "@scoringOversCrr": {
     "placeholders": {
       "overs": {
@@ -1154,7 +1168,7 @@
       }
     }
   },
-  "scoringBowlerFigures": "{overs} ov  ·  {runs, plural, =1{1 run} other{{runs} runs}}  ·  {wickets, plural, =1{1 wkt} other{{wickets} wkts}}",
+  "scoringBowlerFigures": "{overs} ov · {runs, plural, =1{1 run} other{{runs} runs}} · {wickets, plural, =1{1 wkt} other{{wickets} wkts}}",
   "@scoringBowlerFigures": {
     "placeholders": {
       "overs": {
@@ -1219,24 +1233,17 @@
   "bowlerFallback": "Bowler",
   "authErrProfileLoad": "Could not load your profile. Please try again.",
   "authErrSession": "Could not restore your sign-in session.",
-  "authErrOtpSend": "Could not send the code. Please try again.",
-  "authErrOtpWrong": "Wrong or expired code. Please try again.",
   "authErrGoogle": "Google sign-in failed. Check your connection and try again.",
+  "authErrWrongCredentials": "The email or password is not correct.",
+  "authErrEmailInUse": "An account with this email already exists. Sign in instead.",
+  "authErrWeakPassword": "That password is too weak. Choose a longer one.",
+  "authErrInvalidEmail": "That email address is not valid.",
+  "authErrAccountDisabled": "This account has been disabled.",
+  "authErrEmailDisabled": "Email sign-in is not switched on for this app yet.",
+  "authErrEmailSignIn": "Could not sign in. Please try again.",
+  "authErrSignUp": "Could not create the account. Please try again.",
+  "authErrPasswordReset": "Could not send the reset email. Please try again.",
   "authErrProfileSave": "Could not save your profile. Please try again.",
-  "loginSendingCode": "Sending code…",
-  "loginContinuePhone": "Continue with phone",
-  "otpVerifying": "Verifying…",
-  "otpVerifyContinue": "Verify and continue",
-  "otpResend": "Resend code",
-  "otpResendIn": "Resend code in {seconds}s",
-  "@otpResendIn": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "otpResent": "A new code has been sent.",
   "routeFallbackTitle": "This page can't be opened on its own",
   "routeFallbackBody": "It was probably refreshed. Go back to home and open it again from there.",
   "bkSlotTimeOver": "Time over",
@@ -1802,8 +1809,12 @@
     }
   },
   "frmFileEmpty": "That file is empty.",
-  "authErrInvalidPhone": "That mobile number is not valid. Check it and try again.",
   "authErrTooMany": "Too many attempts. Please wait a few minutes and try again.",
   "authErrNetwork": "No internet connection. Check your network and try again.",
-  "scoringBowlerNameHint": "Bowler name"
+  "scoringBowlerNameHint": "Bowler name",
+  "noInternetTitle": "No internet connection",
+  "noInternetBody": "CricketHub needs the internet to show matches, bookings and scores. Turn on mobile data or Wi-Fi, then try again.",
+  "noInternetChecking": "Checking…",
+  "noInternetStillOffline": "Still offline. Check your connection.",
+  "backOnline": "Back online"
 }

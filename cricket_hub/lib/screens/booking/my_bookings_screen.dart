@@ -131,18 +131,25 @@ class _BookingCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
+              // A Wrap, so a long status drops under the name instead of
+              // squeezing it into a narrow column.
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    Text(
                       booking.resourceName.isEmpty
                           ? l10n.booking
                           : booking.resourceName,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
-                  ),
-                  _StatusChip(status: booking.status),
-                ],
+                    _StatusChip(status: booking.status),
+                  ],
+                ),
               ),
               const SizedBox(height: 8),
               Row(
@@ -173,11 +180,16 @@ class _BookingCard extends StatelessWidget {
                       fontSize: 15,
                     ),
                   ),
-                  Text(
-                    paymentStatusText(l10n, booking),
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppTheme.textSecondary,
+                  const SizedBox(width: 12),
+                  // Wraps under itself when the wording is long.
+                  Flexible(
+                    child: Text(
+                      paymentStatusText(l10n, booking),
+                      textAlign: TextAlign.end,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppTheme.textSecondary,
+                      ),
                     ),
                   ),
                 ],

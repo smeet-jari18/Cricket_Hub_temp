@@ -35,7 +35,7 @@
   "menuLogout": "வெளியேறு",
   "menuLogoutTitle": "வெளியேறவா?",
   "menuLogoutBody": "எப்போது வேண்டுமானாலும் மீண்டும் உள்நுழைந்து உங்கள் அணிகளுக்குத் திரும்பலாம்.",
-  "menuTagline": "CricketHub  ·  உள்ளூர் கிரிக்கெட். நிபுணர் நிலை.",
+  "menuTagline": "CricketHub · உள்ளூர் கிரிக்கெட். நிபுணர் நிலை.",
   "menuStaff": "பணியாளர்",
   "menuVerificationQueue": "சரிபார்ப்பு வரிசை",
   "menuVerificationQueueSub": "மைதானங்கள் மற்றும் நடுவர்களை அங்கீகரிக்கவும்",
@@ -81,7 +81,6 @@
   "languageHindi": "हिन्दी",
   "languageTamil": "தமிழ்",
   "notificationActionOpen": "திற",
-  "offlineBanner": "ஆஃப்லைன் — ஸ்கோரிங் தொடரும், தானாக ஒத்திசைக்கும்",
   "splashTagline": "உள்ளூர் கிரிக்கெட். நிபுணர் நிலை.",
   "commonPleaseSignIn": "தயவுசெய்து உள்நுழையவும்.",
   "myBookingsErrLoad": "முன்பதிவுகளை ஏற்ற முடியவில்லை",
@@ -133,17 +132,40 @@
   "addPlayerTooltip": "வீரரைச் சேர்",
   "loginEyebrow": "CricketHub-க்கு வரவேற்கிறோம்",
   "loginTagline": "உங்கள் அணி. உங்கள் மைதானம். உங்கள் தருணம்.",
-  "loginErrMobile": "சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.",
   "loginTitle": "விளையாட உள்நுழையுங்கள்",
-  "loginSubtitle": "ஒருமுறை குறியீட்டிற்கு உங்கள் மொபைல் எண்ணைப் பயன்படுத்தவும்.",
-  "loginMobileLabel": "மொபைல் எண்",
+  "loginSubtitle": "உங்கள் மின்னஞ்சல் மற்றும் கடவுச்சொல்லைப் பயன்படுத்தவும்.",
+  "loginCreateTitle": "உங்கள் கணக்கை உருவாக்குங்கள்",
+  "loginCreateSubtitle": "மின்னஞ்சல் மற்றும் கடவுச்சொல்லுடன் பதிவு செய்யுங்கள்.",
+  "loginEmailLabel": "மின்னஞ்சல்",
+  "loginEmailHint": "name@example.com",
+  "loginPasswordLabel": "கடவுச்சொல்",
+  "loginConfirmPasswordLabel": "கடவுச்சொல்லை மீண்டும் உள்ளிடவும்",
+  "loginPasswordHelp": "குறைந்தது 8 எழுத்துகள்.",
+  "loginShowPassword": "கடவுச்சொல்லைக் காட்டு",
+  "loginHidePassword": "கடவுச்சொல்லை மறை",
+  "loginErrEmail": "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.",
+  "loginErrPasswordEmpty": "உங்கள் கடவுச்சொல்லை உள்ளிடவும்.",
+  "loginErrPasswordShort": "குறைந்தது 8 எழுத்துகளைப் பயன்படுத்தவும்.",
+  "loginErrPasswordMismatch": "இரண்டு கடவுச்சொற்களும் பொருந்தவில்லை.",
+  "loginSignIn": "உள்நுழைக",
+  "loginSigningIn": "உள்நுழைகிறது…",
+  "loginCreateAccount": "கணக்கை உருவாக்கு",
+  "loginCreatingAccount": "கணக்கு உருவாகிறது…",
+  "loginForgotPassword": "கடவுச்சொல் மறந்துவிட்டதா?",
+  "loginNewHere": "CricketHub-க்கு புதியவரா?",
+  "loginHaveAccount": "ஏற்கனவே கணக்கு உள்ளதா?",
+  "loginResetTitle": "உங்கள் மின்னஞ்சலைப் பாருங்கள்",
+  "loginResetSent": "{email} முகவரியில் கணக்கு இருந்தால், கடவுச்சொல்லை மாற்றுவதற்கான இணைப்பு அனுப்பப்பட்டுள்ளது. இன்பாக்ஸ் மற்றும் ஸ்பேம் கோப்புறையைப் பாருங்கள்.",
+  "@loginResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "loginOr": "அல்லது",
   "loginGoogle": "Google மூலம் தொடரவும்",
   "loginTerms": "தொடர்வதன் மூலம் எங்கள் சேவை விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையை ஏற்கிறீர்கள்.",
-  "otpHeadline": "உங்கள் செய்திகளைப் பாருங்கள்",
-  "otpTitle": "எண்ணைச் சரிபார்",
-  "otpErrCode": "6 இலக்கக் குறியீட்டை உள்ளிடவும்.",
-  "otpHint": "குறியீடு வர சில வினாடிகள் ஆகலாம். இந்தத் திரையைத் திறந்தே வைத்திருங்கள்.",
   "profileErrName": "தொடர உங்கள் பெயரைச் சேர்க்கவும்.",
   "profileTitle": "வீரர் சுயவிவரம்",
   "profileHeadline": "உங்களை அறிமுகப்படுத்துங்கள்",
@@ -163,14 +185,6 @@
   },
   "homeHeroTitle": "உங்கள் மைதானம்.\nஉங்கள் ஆட்டம்.",
   "loginHeadline": "ஒவ்வொரு ஆட்டமும்\nஇங்கே தொடங்குகிறது.",
-  "otpSentTo": "{phone} க்கு அனுப்பிய 6 இலக்கக் குறியீட்டை உள்ளிடவும்.",
-  "@otpSentTo": {
-    "placeholders": {
-      "phone": {
-        "type": "String"
-      }
-    }
-  },
   "k_0_full_day_booking_not_offered": "0 = முழுநாள் முன்பதிவு இல்லை",
   "k_5_wicket_hauls": "5 விக்கெட் சாதனைகள்",
   "about": "பற்றி",
@@ -1129,7 +1143,7 @@
   "scoringWhoIsOut": "யார் ரன் அவுட்?",
   "scoringStrikerLabel": "ஸ்ட்ரைக்கர்",
   "scoringNonStrikerLabel": "நான்-ஸ்ட்ரைக்கர்",
-  "scoringOversCrr": "{overs} ஓவர்கள்  ·  CRR {crr}",
+  "scoringOversCrr": "{overs} ஓவர்கள் · CRR {crr}",
   "@scoringOversCrr": {
     "placeholders": {
       "overs": {
@@ -1140,7 +1154,7 @@
       }
     }
   },
-  "scoringBowlerFigures": "{overs} ஓவர்  ·  {runs, plural, =1{1 ரன்} other{{runs} ரன்கள்}}  ·  {wickets, plural, =1{1 விக்கெட்} other{{wickets} விக்கெட்டுகள்}}",
+  "scoringBowlerFigures": "{overs} ஓவர் · {runs, plural, =1{1 ரன்} other{{runs} ரன்கள்}} · {wickets, plural, =1{1 விக்கெட்} other{{wickets} விக்கெட்டுகள்}}",
   "@scoringBowlerFigures": {
     "placeholders": {
       "overs": {
@@ -1205,24 +1219,17 @@
   "bowlerFallback": "பந்துவீச்சாளர்",
   "authErrProfileLoad": "உங்கள் சுயவிவரத்தை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
   "authErrSession": "உங்கள் உள்நுழைவு அமர்வை மீட்டெடுக்க முடியவில்லை.",
-  "authErrOtpSend": "குறியீட்டை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
-  "authErrOtpWrong": "குறியீடு தவறானது அல்லது காலாவதியானது. மீண்டும் முயற்சிக்கவும்.",
   "authErrGoogle": "Google உள்நுழைவு தோல்வியடைந்தது. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+  "authErrWrongCredentials": "மின்னஞ்சல் அல்லது கடவுச்சொல் தவறானது.",
+  "authErrEmailInUse": "இந்த மின்னஞ்சலில் ஏற்கனவே கணக்கு உள்ளது. உள்நுழையுங்கள்.",
+  "authErrWeakPassword": "இந்தக் கடவுச்சொல் பலவீனமானது. நீளமான ஒன்றைத் தேர்ந்தெடுக்கவும்.",
+  "authErrInvalidEmail": "இந்த மின்னஞ்சல் முகவரி சரியானதல்ல.",
+  "authErrAccountDisabled": "இந்தக் கணக்கு முடக்கப்பட்டுள்ளது.",
+  "authErrEmailDisabled": "இந்தச் செயலியில் மின்னஞ்சல் உள்நுழைவு இன்னும் இயக்கப்படவில்லை.",
+  "authErrEmailSignIn": "உள்நுழைய முடியவில்லை. மீண்டும் முயலவும்.",
+  "authErrSignUp": "கணக்கை உருவாக்க முடியவில்லை. மீண்டும் முயலவும்.",
+  "authErrPasswordReset": "மீட்டமைப்பு மின்னஞ்சலை அனுப்ப முடியவில்லை. மீண்டும் முயலவும்.",
   "authErrProfileSave": "உங்கள் சுயவிவரத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
-  "loginSendingCode": "குறியீடு அனுப்பப்படுகிறது…",
-  "loginContinuePhone": "ஃபோன் எண்ணுடன் தொடர்",
-  "otpVerifying": "சரிபார்க்கப்படுகிறது…",
-  "otpVerifyContinue": "சரிபார்த்துத் தொடர்",
-  "otpResend": "குறியீட்டை மீண்டும் அனுப்பு",
-  "otpResendIn": "{seconds} வினாடிகளில் குறியீட்டை மீண்டும் அனுப்பலாம்",
-  "@otpResendIn": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "otpResent": "புதிய குறியீடு அனுப்பப்பட்டது.",
   "routeFallbackTitle": "இந்தப் பக்கத்தைத் தனியாகத் திறக்க முடியாது",
   "routeFallbackBody": "பக்கம் புதுப்பிக்கப்பட்டிருக்கலாம். முகப்புக்குச் சென்று அங்கிருந்து மீண்டும் திறக்கவும்.",
   "bkSlotTimeOver": "நேரம் முடிந்துவிட்டது",
@@ -1788,8 +1795,12 @@
     }
   },
   "frmFileEmpty": "இந்தக் கோப்பு காலியாக உள்ளது.",
-  "authErrInvalidPhone": "இந்த மொபைல் எண் சரியில்லை. சரிபார்த்து மீண்டும் முயலவும்.",
   "authErrTooMany": "அதிக முயற்சிகள். சில நிமிடங்கள் கழித்து மீண்டும் முயலவும்.",
   "authErrNetwork": "இணைய இணைப்பு இல்லை. நெட்வொர்க்கைச் சரிபார்த்து மீண்டும் முயலவும்.",
-  "scoringBowlerNameHint": "பந்துவீச்சாளர் பெயர்"
+  "scoringBowlerNameHint": "பந்துவீச்சாளர் பெயர்",
+  "noInternetTitle": "இணைய இணைப்பு இல்லை",
+  "noInternetBody": "போட்டிகள், முன்பதிவுகள், ஸ்கோர்களைக் காட்ட CricketHub-க்கு இணையம் தேவை. மொபைல் டேட்டா அல்லது வைஃபையை இயக்கி, மீண்டும் முயலவும்.",
+  "noInternetChecking": "சரிபார்க்கிறது…",
+  "noInternetStillOffline": "இன்னும் ஆஃப்லைன். உங்கள் இணைப்பைச் சரிபார்க்கவும்.",
+  "backOnline": "மீண்டும் ஆன்லைன்"
 }

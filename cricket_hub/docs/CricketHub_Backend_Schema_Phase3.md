@@ -255,7 +255,7 @@ Written by Cloud Function `onBookingConfirmed`.
 
 ## Composite Indexes Required (firestore.indexes.json — Phase 3 additions)
 
-See `docs/firestore_indexes_phase3_addendum.json` for the full list.
+The full list is in `firestore.indexes.json` (already includes the Phase 3 indexes).
 
 ---
 

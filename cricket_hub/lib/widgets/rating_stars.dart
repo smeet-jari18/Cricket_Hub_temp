@@ -49,11 +49,16 @@ class RatingStars extends StatelessWidget {
         ],
         if (reviewCount != null) ...[
           const SizedBox(width: 4),
-          Text(
-            '($reviewCount)',
-            style: TextStyle(
-              fontSize: size * 0.75,
-              color: AppTheme.textSecondary,
+          Flexible(
+            child: Text(
+              '($reviewCount)',
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.fade,
+              style: TextStyle(
+                fontSize: size * 0.75,
+                color: AppTheme.textSecondary,
+              ),
             ),
           ),
         ],

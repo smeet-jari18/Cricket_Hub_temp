@@ -25,7 +25,7 @@
 
 ## Firestore Rules
 
-The complete Phase 1+2+3 rules block is in `firestore_rules_phase3_addendum.md`. Copy each `match /...` block into your existing `cricket_hub/firestore.rules`.
+The complete Phase 1+2+3 rules are in `cricket_hub/firestore.rules`. That file is the source of truth; `rules-test/` checks it against the emulator.
 
 ---
 

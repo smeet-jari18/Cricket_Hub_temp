@@ -57,7 +57,7 @@ String playingStyleLine(
     if (battingStyle.trim().isNotEmpty) battingStyleText(l10n, battingStyle),
     if (!isNoBowlingStyle(bowlingStyle)) bowlingStyleText(l10n, bowlingStyle),
   ];
-  return parts.join('  ·  ');
+  return parts.join(' · ');
 }
 
 String pitchTypeText(AppLocalizations l10n, String value) {

@@ -405,12 +405,16 @@ class GroundCard extends StatelessWidget {
                         const Icon(Icons.location_on_outlined,
                             size: 13, color: AppTheme.textSecondary),
                         const SizedBox(width: 2),
-                        Text(
-                          ground.city,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodySmall
-                              ?.copyWith(color: AppTheme.textSecondary),
+                        Flexible(
+                          child: Text(
+                            ground.city,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(color: AppTheme.textSecondary),
+                          ),
                         ),
                         const SizedBox(width: 8),
                         Container(
@@ -432,41 +436,58 @@ class GroundCard extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Text(
-                          // Weekends can cost more or less than weekdays, so
-                          // the card shows the cheaper of the two as "from".
-                          ground.priceWeekendHourly == ground.priceWeekdayHourly
-                              ? l10n.hourlyRate(ground.priceWeekdayHourly)
-                              : l10n.glFromRate(
-                                  ground.priceWeekendHourly <
-                                          ground.priceWeekdayHourly
-                                      ? ground.priceWeekendHourly
-                                      : ground.priceWeekdayHourly,
-                                ),
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium
-                              ?.copyWith(color: AppTheme.primary),
-                        ),
-                        const Spacer(),
-                        const Icon(Icons.star_rounded,
-                            size: 14, color: Color(0xFFFFB400)),
-                        const SizedBox(width: 2),
-                        Text(
-                          ground.avgRating.toStringAsFixed(1),
-                          style: const TextStyle(
-                              fontSize: 13, fontWeight: FontWeight.w700),
-                        ),
-                        if (ground.reviewCount > 0) ...[
-                          const SizedBox(width: 2),
-                          Text('(${ground.reviewCount})',
-                              style: const TextStyle(
-                                  fontSize: 12,
-                                  color: AppTheme.textSecondary)),
+                    // Price on the left, rating on the right. When the two
+                    // do not fit side by side (a five-figure price on a
+                    // 360dp phone) the rating moves to its own line instead
+                    // of running off the card.
+                    SizedBox(
+                      width: double.infinity,
+                      child: Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 8,
+                        runSpacing: 2,
+                        children: [
+                          Text(
+                            // Weekends can cost more or less than weekdays,
+                            // so the card shows the cheaper of the two as
+                            // "from".
+                            ground.priceWeekendHourly ==
+                                    ground.priceWeekdayHourly
+                                ? l10n.hourlyRate(ground.priceWeekdayHourly)
+                                : l10n.glFromRate(
+                                    ground.priceWeekendHourly <
+                                            ground.priceWeekdayHourly
+                                        ? ground.priceWeekendHourly
+                                        : ground.priceWeekdayHourly,
+                                  ),
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(color: AppTheme.primary),
+                          ),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.star_rounded,
+                                  size: 14, color: Color(0xFFFFB400)),
+                              const SizedBox(width: 2),
+                              Text(
+                                ground.avgRating.toStringAsFixed(1),
+                                style: const TextStyle(
+                                    fontSize: 13, fontWeight: FontWeight.w700),
+                              ),
+                              if (ground.reviewCount > 0) ...[
+                                const SizedBox(width: 2),
+                                Text('(${ground.reviewCount})',
+                                    style: const TextStyle(
+                                        fontSize: 12,
+                                        color: AppTheme.textSecondary)),
+                              ],
+                            ],
+                          ),
                         ],
-                      ],
+                      ),
                     ),
                   ],
                 ),

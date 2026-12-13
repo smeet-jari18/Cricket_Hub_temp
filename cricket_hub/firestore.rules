@@ -403,10 +403,12 @@ service cloud.firestore {
 
       match /availability/{dateIso} {
         allow read: if signedIn();
+        // `blocked` is the field the availability screen toggles and the one
+        // createBookingHold writes; without it here every save was denied.
         allow write: if signedIn() &&
           get(/databases/$(database)/documents/umpires/$(uid)).data.user_uid == request.auth.uid &&
           request.resource.data.keys().hasOnly([
-            'date', 'slots', 'updated_at'
+            'date', 'slots', 'blocked', 'block_reason', 'updated_at'
           ]);
       }
     }

@@ -230,10 +230,14 @@ class _SectionHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title, style: Theme.of(context).textTheme.titleLarge),
-        if (trailing != null) trailing!,
+        Expanded(
+          child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+        ),
+        if (trailing != null) ...[
+          const SizedBox(width: 8),
+          trailing!,
+        ],
       ],
     );
   }
@@ -320,7 +324,7 @@ class _FixtureCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      '${l10n.oversCount(match.totalOvers)}  ·  '
+                      '${l10n.oversCount(match.totalOvers)} · '
                       '${_statusText(l10n, match.status)}',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             color: AppTheme.textSecondary,

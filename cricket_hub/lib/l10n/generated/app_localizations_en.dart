@@ -30,7 +30,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navTours => 'Tours';
 
   @override
-  String get navInternational => 'International';
+  String get navInternational => 'Intl';
 
   @override
   String get navMenu => 'Menu';
@@ -117,7 +117,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can sign back in anytime to return to your teams.';
 
   @override
-  String get menuTagline => 'CricketHub  ·  Local cricket. Pro level.';
+  String get menuTagline => 'CricketHub · Local cricket. Pro level.';
 
   @override
   String get menuStaff => 'Staff';
@@ -259,10 +259,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationActionOpen => 'OPEN';
-
-  @override
-  String get offlineBanner =>
-      'Offline — scoring continues, syncs automatically';
 
   @override
   String get splashTagline => 'Local cricket. Pro level.';
@@ -422,16 +418,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginTagline => 'Your team. Your ground. Your moment.';
 
   @override
-  String get loginErrMobile => 'Enter a valid 10-digit mobile number.';
-
-  @override
   String get loginTitle => 'Sign in to play';
 
   @override
-  String get loginSubtitle => 'Use your mobile number to get a one-time code.';
+  String get loginSubtitle => 'Use your email and password.';
 
   @override
-  String get loginMobileLabel => 'Mobile number';
+  String get loginCreateTitle => 'Create your account';
+
+  @override
+  String get loginCreateSubtitle => 'Sign up with your email and a password.';
+
+  @override
+  String get loginEmailLabel => 'Email';
+
+  @override
+  String get loginEmailHint => 'name@example.com';
+
+  @override
+  String get loginPasswordLabel => 'Password';
+
+  @override
+  String get loginConfirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get loginPasswordHelp => 'At least 8 characters.';
+
+  @override
+  String get loginShowPassword => 'Show password';
+
+  @override
+  String get loginHidePassword => 'Hide password';
+
+  @override
+  String get loginErrEmail => 'Enter a valid email address.';
+
+  @override
+  String get loginErrPasswordEmpty => 'Enter your password.';
+
+  @override
+  String get loginErrPasswordShort => 'Use at least 8 characters.';
+
+  @override
+  String get loginErrPasswordMismatch => 'The two passwords do not match.';
+
+  @override
+  String get loginSignIn => 'Sign in';
+
+  @override
+  String get loginSigningIn => 'Signing in…';
+
+  @override
+  String get loginCreateAccount => 'Create account';
+
+  @override
+  String get loginCreatingAccount => 'Creating account…';
+
+  @override
+  String get loginForgotPassword => 'Forgot password?';
+
+  @override
+  String get loginNewHere => 'New to CricketHub?';
+
+  @override
+  String get loginHaveAccount => 'Already have an account?';
+
+  @override
+  String get loginResetTitle => 'Check your email';
+
+  @override
+  String loginResetSent(String email) {
+    return 'If an account exists for $email, a link to reset the password is on its way. Check your inbox and the spam folder.';
+  }
 
   @override
   String get loginOr => 'OR';
@@ -442,19 +500,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get loginTerms =>
       'By continuing, you agree to our Terms of Service and Privacy Policy.';
-
-  @override
-  String get otpHeadline => 'Check your messages';
-
-  @override
-  String get otpTitle => 'Verify number';
-
-  @override
-  String get otpErrCode => 'Enter the 6-digit code.';
-
-  @override
-  String get otpHint =>
-      'The code can take a few seconds to arrive. Keep this screen open.';
 
   @override
   String get profileErrName => 'Add your name to continue.';
@@ -500,11 +545,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginHeadline => 'Every match\nstarts here.';
-
-  @override
-  String otpSentTo(String phone) {
-    return 'Enter the 6-digit code we sent to $phone.';
-  }
 
   @override
   String get k_0_full_day_booking_not_offered =>
@@ -2011,7 +2051,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String scoringOversCrr(String overs, String crr) {
-    return '$overs overs  ·  CRR $crr';
+    return '$overs overs · CRR $crr';
   }
 
   @override
@@ -2028,7 +2068,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$wickets wkts',
       one: '1 wkt',
     );
-    return '$overs ov  ·  $_temp0  ·  $_temp1';
+    return '$overs ov · $_temp0 · $_temp1';
   }
 
   @override
@@ -2123,41 +2163,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrSession => 'Could not restore your sign-in session.';
 
   @override
-  String get authErrOtpSend => 'Could not send the code. Please try again.';
-
-  @override
-  String get authErrOtpWrong => 'Wrong or expired code. Please try again.';
-
-  @override
   String get authErrGoogle =>
       'Google sign-in failed. Check your connection and try again.';
 
   @override
+  String get authErrWrongCredentials => 'The email or password is not correct.';
+
+  @override
+  String get authErrEmailInUse =>
+      'An account with this email already exists. Sign in instead.';
+
+  @override
+  String get authErrWeakPassword =>
+      'That password is too weak. Choose a longer one.';
+
+  @override
+  String get authErrInvalidEmail => 'That email address is not valid.';
+
+  @override
+  String get authErrAccountDisabled => 'This account has been disabled.';
+
+  @override
+  String get authErrEmailDisabled =>
+      'Email sign-in is not switched on for this app yet.';
+
+  @override
+  String get authErrEmailSignIn => 'Could not sign in. Please try again.';
+
+  @override
+  String get authErrSignUp => 'Could not create the account. Please try again.';
+
+  @override
+  String get authErrPasswordReset =>
+      'Could not send the reset email. Please try again.';
+
+  @override
   String get authErrProfileSave =>
       'Could not save your profile. Please try again.';
-
-  @override
-  String get loginSendingCode => 'Sending code…';
-
-  @override
-  String get loginContinuePhone => 'Continue with phone';
-
-  @override
-  String get otpVerifying => 'Verifying…';
-
-  @override
-  String get otpVerifyContinue => 'Verify and continue';
-
-  @override
-  String get otpResend => 'Resend code';
-
-  @override
-  String otpResendIn(int seconds) {
-    return 'Resend code in ${seconds}s';
-  }
-
-  @override
-  String get otpResent => 'A new code has been sent.';
 
   @override
   String get routeFallbackTitle => 'This page can\'t be opened on its own';
@@ -3217,10 +3259,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get frmFileEmpty => 'That file is empty.';
 
   @override
-  String get authErrInvalidPhone =>
-      'That mobile number is not valid. Check it and try again.';
-
-  @override
   String get authErrTooMany =>
       'Too many attempts. Please wait a few minutes and try again.';
 
@@ -3230,4 +3268,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scoringBowlerNameHint => 'Bowler name';
+
+  @override
+  String get noInternetTitle => 'No internet connection';
+
+  @override
+  String get noInternetBody =>
+      'CricketHub needs the internet to show matches, bookings and scores. Turn on mobile data or Wi-Fi, then try again.';
+
+  @override
+  String get noInternetChecking => 'Checking…';
+
+  @override
+  String get noInternetStillOffline => 'Still offline. Check your connection.';
+
+  @override
+  String get backOnline => 'Back online';
 }

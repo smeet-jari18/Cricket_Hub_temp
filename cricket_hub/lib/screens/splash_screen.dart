@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -10,17 +12,64 @@ import '../l10n/generated/app_localizations.dart';
 
 /// Flow 1 of the App Flow doc:
 /// Splash -> (logged in? Home : Login) -> (new user? Profile Setup : Home)
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   static const String route = '/';
+
+  /// How long the logo stays up when the app is opened. Sign-in can take
+  /// longer than this, and then the splash waits for it as before.
+  static const Duration minimumDuration = Duration(seconds: 3);
+
+  // Only the first splash of an app run waits. Login comes back to
+  // this route to be sent on, and must not show the logo for 3 seconds again.
+  static bool _shownOnce = false;
+
+  @visibleForTesting
+  static void resetForTest() => _shownOnce = false;
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  Timer? _hold;
+  bool _started = false;
+  bool _holdOver = true;
+  bool _leaving = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+
+    final firstOfThisRun = !SplashScreen._shownOnce;
+    SplashScreen._shownOnce = true;
+    // After a browser refresh the splash sits under the page the browser
+    // restored. Nobody can see it there, so it sends the user on at once.
+    final visible = ModalRoute.of(context)?.isCurrent ?? true;
+    if (firstOfThisRun && visible) {
+      _holdOver = false;
+      _hold = Timer(SplashScreen.minimumDuration, () {
+        if (mounted) setState(() => _holdOver = true);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _hold?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final auth = context.watch<AuthProvider>();
 
-    if (auth.isReady) {
+    if (auth.isReady && _holdOver && !_leaving) {
+      _leaving = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!context.mounted) return;
 

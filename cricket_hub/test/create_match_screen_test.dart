@@ -45,10 +45,11 @@ class _FakeAuth extends ChangeNotifier implements AuthProvider {
   @override
   bool get needsProfileSetup => false;
   @override
-  Future<void> sendOtp(String phoneNumber,
-          {required void Function(String verificationId) onCodeSent}) async {}
+  Future<bool> signInWithEmail(String email, String password) async => true;
   @override
-  Future<bool> verifyOtp(String verificationId, String smsCode) async => true;
+  Future<bool> signUpWithEmail(String email, String password) async => true;
+  @override
+  Future<bool> sendPasswordReset(String email) async => true;
   @override
   Future<bool> signInWithGoogle() async => true;
   @override

@@ -129,6 +129,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         const SizedBox(height: 14),
                         DropdownButtonFormField<String>(
                           initialValue: _battingStyle,
+                          // Without this the field is as wide as its longest
+                          // option, which is wider than a small phone.
+                          isExpanded: true,
                           decoration: InputDecoration(
                             labelText: l10n.profileBattingStyle,
                             prefixIcon: const Icon(Icons.sports_cricket),
@@ -136,7 +139,10 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                           items: _battingOptions
                               .map((style) => DropdownMenuItem(
                                     value: style,
-                                    child: Text(battingStyleText(l10n, style)),
+                                    child: Text(
+                                      battingStyleText(l10n, style),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ))
                               .toList(),
                           onChanged: (value) {
@@ -148,6 +154,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         const SizedBox(height: 14),
                         DropdownButtonFormField<String>(
                           initialValue: _bowlingStyle,
+                          isExpanded: true,
                           decoration: InputDecoration(
                             labelText: l10n.profileBowlingStyle,
                             prefixIcon: const Icon(Icons.sports_baseball_outlined),
@@ -155,7 +162,10 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                           items: _bowlingOptions
                               .map((style) => DropdownMenuItem(
                                     value: style,
-                                    child: Text(bowlingStyleText(l10n, style)),
+                                    child: Text(
+                                      bowlingStyleText(l10n, style),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ))
                               .toList(),
                           onChanged: (value) {

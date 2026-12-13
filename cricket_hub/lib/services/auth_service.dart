@@ -24,49 +24,36 @@ class AuthService {
         _googleSignIn.initialize();
   }
 
-  // ---------- PHONE (OTP) LOGIN ----------
+  // ---------- EMAIL AND PASSWORD LOGIN ----------
 
-  /// Step 1: send the OTP to this phone number.
-  /// [onCodeSent] gives the verificationId to the OTP screen.
-  Future<void> sendOtp({
-    required String phoneNumber,
-    required void Function(String verificationId) onCodeSent,
-    required void Function(String message, String code) onError,
+  /// Signs in an account that already exists.
+  Future<void> signInWithEmail({
+    required String email,
+    required String password,
   }) async {
-    await _auth.verifyPhoneNumber(
-      phoneNumber: phoneNumber.trim(),
-      timeout: const Duration(seconds: 60),
-
-      // Android can verify automatically; ensure the profile is created too.
-      verificationCompleted: (PhoneAuthCredential credential) async {
-        await _auth.signInWithCredential(credential);
-        await _createUserDocumentIfMissing();
-      },
-
-      verificationFailed: (FirebaseAuthException e) {
-        onError(e.message ?? 'Phone verification failed. Try again.', e.code);
-      },
-
-      codeSent: (String verificationId, int? resendToken) {
-        onCodeSent(verificationId);
-      },
-
-      codeAutoRetrievalTimeout: (String verificationId) {},
+    await _auth.signInWithEmailAndPassword(
+      email: email.trim(),
+      password: password,
     );
-  }
-
-  /// Step 2: check the 6-digit code the user typed.
-  Future<void> verifyOtp({
-    required String verificationId,
-    required String smsCode,
-  }) async {
-    final credential = PhoneAuthProvider.credential(
-      verificationId: verificationId,
-      smsCode: smsCode.trim(),
-    );
-    await _auth.signInWithCredential(credential);
     await _createUserDocumentIfMissing();
   }
+
+  /// Creates a new account and signs it in.
+  Future<void> signUpWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    await _auth.createUserWithEmailAndPassword(
+      email: email.trim(),
+      password: password,
+    );
+    await _createUserDocumentIfMissing();
+  }
+
+  /// Emails a link for choosing a new password. Firebase answers the same
+  /// way whether or not the address has an account.
+  Future<void> sendPasswordReset(String email) =>
+      _auth.sendPasswordResetEmail(email: email.trim());
 
   // ---------- GOOGLE LOGIN ----------
 
@@ -104,6 +91,8 @@ class AuthService {
     final doc = await _db.collection(AppConstants.usersCol).doc(user.uid).get();
     if (!doc.exists) {
       await doc.reference.set({
+        // Sign-in is by email or Google, so this is normally empty. The field
+        // stays because the security rules and the schema list it.
         'phone_number': user.phoneNumber ?? '',
         'display_name': user.displayName ?? '',
         'player_name_key': _playerNameKey(user.displayName ?? ''),

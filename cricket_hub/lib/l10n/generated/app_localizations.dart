@@ -145,7 +145,7 @@ abstract class AppLocalizations {
   /// No description provided for @navInternational.
   ///
   /// In en, this message translates to:
-  /// **'International'**
+  /// **'Intl'**
   String get navInternational;
 
   /// No description provided for @navMenu.
@@ -313,7 +313,7 @@ abstract class AppLocalizations {
   /// No description provided for @menuTagline.
   ///
   /// In en, this message translates to:
-  /// **'CricketHub  ·  Local cricket. Pro level.'**
+  /// **'CricketHub · Local cricket. Pro level.'**
   String get menuTagline;
 
   /// No description provided for @menuStaff.
@@ -585,12 +585,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OPEN'**
   String get notificationActionOpen;
-
-  /// No description provided for @offlineBanner.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline — scoring continues, syncs automatically'**
-  String get offlineBanner;
 
   /// No description provided for @splashTagline.
   ///
@@ -898,12 +892,6 @@ abstract class AppLocalizations {
   /// **'Your team. Your ground. Your moment.'**
   String get loginTagline;
 
-  /// No description provided for @loginErrMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid 10-digit mobile number.'**
-  String get loginErrMobile;
-
   /// No description provided for @loginTitle.
   ///
   /// In en, this message translates to:
@@ -913,14 +901,140 @@ abstract class AppLocalizations {
   /// No description provided for @loginSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Use your mobile number to get a one-time code.'**
+  /// **'Use your email and password.'**
   String get loginSubtitle;
 
-  /// No description provided for @loginMobileLabel.
+  /// No description provided for @loginCreateTitle.
   ///
   /// In en, this message translates to:
-  /// **'Mobile number'**
-  String get loginMobileLabel;
+  /// **'Create your account'**
+  String get loginCreateTitle;
+
+  /// No description provided for @loginCreateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up with your email and a password.'**
+  String get loginCreateSubtitle;
+
+  /// No description provided for @loginEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get loginEmailLabel;
+
+  /// No description provided for @loginEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'name@example.com'**
+  String get loginEmailHint;
+
+  /// No description provided for @loginPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get loginPasswordLabel;
+
+  /// No description provided for @loginConfirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get loginConfirmPasswordLabel;
+
+  /// No description provided for @loginPasswordHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters.'**
+  String get loginPasswordHelp;
+
+  /// No description provided for @loginShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get loginShowPassword;
+
+  /// No description provided for @loginHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get loginHidePassword;
+
+  /// No description provided for @loginErrEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get loginErrEmail;
+
+  /// No description provided for @loginErrPasswordEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get loginErrPasswordEmpty;
+
+  /// No description provided for @loginErrPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get loginErrPasswordShort;
+
+  /// No description provided for @loginErrPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords do not match.'**
+  String get loginErrPasswordMismatch;
+
+  /// No description provided for @loginSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginSignIn;
+
+  /// No description provided for @loginSigningIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in…'**
+  String get loginSigningIn;
+
+  /// No description provided for @loginCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get loginCreateAccount;
+
+  /// No description provided for @loginCreatingAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating account…'**
+  String get loginCreatingAccount;
+
+  /// No description provided for @loginForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get loginForgotPassword;
+
+  /// No description provided for @loginNewHere.
+  ///
+  /// In en, this message translates to:
+  /// **'New to CricketHub?'**
+  String get loginNewHere;
+
+  /// No description provided for @loginHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get loginHaveAccount;
+
+  /// No description provided for @loginResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get loginResetTitle;
+
+  /// No description provided for @loginResetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for {email}, a link to reset the password is on its way. Check your inbox and the spam folder.'**
+  String loginResetSent(String email);
 
   /// No description provided for @loginOr.
   ///
@@ -939,30 +1053,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By continuing, you agree to our Terms of Service and Privacy Policy.'**
   String get loginTerms;
-
-  /// No description provided for @otpHeadline.
-  ///
-  /// In en, this message translates to:
-  /// **'Check your messages'**
-  String get otpHeadline;
-
-  /// No description provided for @otpTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Verify number'**
-  String get otpTitle;
-
-  /// No description provided for @otpErrCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the 6-digit code.'**
-  String get otpErrCode;
-
-  /// No description provided for @otpHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The code can take a few seconds to arrive. Keep this screen open.'**
-  String get otpHint;
 
   /// No description provided for @profileErrName.
   ///
@@ -1035,12 +1125,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every match\nstarts here.'**
   String get loginHeadline;
-
-  /// No description provided for @otpSentTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the 6-digit code we sent to {phone}.'**
-  String otpSentTo(String phone);
 
   /// No description provided for @k_0_full_day_booking_not_offered.
   ///
@@ -3511,13 +3595,13 @@ abstract class AppLocalizations {
   /// No description provided for @scoringOversCrr.
   ///
   /// In en, this message translates to:
-  /// **'{overs} overs  ·  CRR {crr}'**
+  /// **'{overs} overs · CRR {crr}'**
   String scoringOversCrr(String overs, String crr);
 
   /// No description provided for @scoringBowlerFigures.
   ///
   /// In en, this message translates to:
-  /// **'{overs} ov  ·  {runs, plural, =1{1 run} other{{runs} runs}}  ·  {wickets, plural, =1{1 wkt} other{{wickets} wkts}}'**
+  /// **'{overs} ov · {runs, plural, =1{1 run} other{{runs} runs}} · {wickets, plural, =1{1 wkt} other{{wickets} wkts}}'**
   String scoringBowlerFigures(String overs, int runs, int wickets);
 
   /// No description provided for @tabSummary.
@@ -3682,71 +3766,71 @@ abstract class AppLocalizations {
   /// **'Could not restore your sign-in session.'**
   String get authErrSession;
 
-  /// No description provided for @authErrOtpSend.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not send the code. Please try again.'**
-  String get authErrOtpSend;
-
-  /// No description provided for @authErrOtpWrong.
-  ///
-  /// In en, this message translates to:
-  /// **'Wrong or expired code. Please try again.'**
-  String get authErrOtpWrong;
-
   /// No description provided for @authErrGoogle.
   ///
   /// In en, this message translates to:
   /// **'Google sign-in failed. Check your connection and try again.'**
   String get authErrGoogle;
 
+  /// No description provided for @authErrWrongCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'The email or password is not correct.'**
+  String get authErrWrongCredentials;
+
+  /// No description provided for @authErrEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists. Sign in instead.'**
+  String get authErrEmailInUse;
+
+  /// No description provided for @authErrWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That password is too weak. Choose a longer one.'**
+  String get authErrWeakPassword;
+
+  /// No description provided for @authErrInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'That email address is not valid.'**
+  String get authErrInvalidEmail;
+
+  /// No description provided for @authErrAccountDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled.'**
+  String get authErrAccountDisabled;
+
+  /// No description provided for @authErrEmailDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Email sign-in is not switched on for this app yet.'**
+  String get authErrEmailDisabled;
+
+  /// No description provided for @authErrEmailSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sign in. Please try again.'**
+  String get authErrEmailSignIn;
+
+  /// No description provided for @authErrSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the account. Please try again.'**
+  String get authErrSignUp;
+
+  /// No description provided for @authErrPasswordReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the reset email. Please try again.'**
+  String get authErrPasswordReset;
+
   /// No description provided for @authErrProfileSave.
   ///
   /// In en, this message translates to:
   /// **'Could not save your profile. Please try again.'**
   String get authErrProfileSave;
-
-  /// No description provided for @loginSendingCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Sending code…'**
-  String get loginSendingCode;
-
-  /// No description provided for @loginContinuePhone.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue with phone'**
-  String get loginContinuePhone;
-
-  /// No description provided for @otpVerifying.
-  ///
-  /// In en, this message translates to:
-  /// **'Verifying…'**
-  String get otpVerifying;
-
-  /// No description provided for @otpVerifyContinue.
-  ///
-  /// In en, this message translates to:
-  /// **'Verify and continue'**
-  String get otpVerifyContinue;
-
-  /// No description provided for @otpResend.
-  ///
-  /// In en, this message translates to:
-  /// **'Resend code'**
-  String get otpResend;
-
-  /// No description provided for @otpResendIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Resend code in {seconds}s'**
-  String otpResendIn(int seconds);
-
-  /// No description provided for @otpResent.
-  ///
-  /// In en, this message translates to:
-  /// **'A new code has been sent.'**
-  String get otpResent;
 
   /// No description provided for @routeFallbackTitle.
   ///
@@ -5608,12 +5692,6 @@ abstract class AppLocalizations {
   /// **'That file is empty.'**
   String get frmFileEmpty;
 
-  /// No description provided for @authErrInvalidPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'That mobile number is not valid. Check it and try again.'**
-  String get authErrInvalidPhone;
-
   /// No description provided for @authErrTooMany.
   ///
   /// In en, this message translates to:
@@ -5631,6 +5709,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bowler name'**
   String get scoringBowlerNameHint;
+
+  /// No description provided for @noInternetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get noInternetTitle;
+
+  /// No description provided for @noInternetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'CricketHub needs the internet to show matches, bookings and scores. Turn on mobile data or Wi-Fi, then try again.'**
+  String get noInternetBody;
+
+  /// No description provided for @noInternetChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get noInternetChecking;
+
+  /// No description provided for @noInternetStillOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Still offline. Check your connection.'**
+  String get noInternetStillOffline;
+
+  /// No description provided for @backOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Back online'**
+  String get backOnline;
 }
 
 class _AppLocalizationsDelegate

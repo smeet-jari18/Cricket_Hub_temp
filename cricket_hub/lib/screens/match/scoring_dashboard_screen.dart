@@ -8,6 +8,7 @@ import '../../core/app_theme.dart';
 import '../../models/match_model.dart';
 import '../../providers/scoring_engine.dart';
 import '../../providers/scoring_provider.dart';
+import '../../services/connectivity_service.dart';
 import '../../services/match_service.dart';
 import '../../services/scoring_snapshot_store.dart';
 import '../home/main_shell.dart';
@@ -42,6 +43,10 @@ class _ScoringDashboardScreenState extends State<ScoringDashboardScreen> {
   // out.
   bool _leaving = false;
   StreamSubscription<List<ConnectivityResult>>? _connectivitySubscription;
+  // Scoring keeps working offline (writes queue and sync later), so this
+  // screen opts out of the app-wide "No internet" page and shows its own
+  // banner instead.
+  ConnectivityService? _internet;
 
   // Built once (after the saved innings, if any, has been read from disk) -
   // not inside build(), where a rebuild could silently start a new scorecard.
@@ -60,6 +65,7 @@ class _ScoringDashboardScreenState extends State<ScoringDashboardScreen> {
     super.didChangeDependencies();
     if (_loadStarted) return;
     _loadStarted = true;
+    _internet = context.read<ConnectivityService?>()?..allowOffline(this);
     _loadScoring();
   }
 
@@ -114,6 +120,7 @@ class _ScoringDashboardScreenState extends State<ScoringDashboardScreen> {
   @override
   void dispose() {
     _connectivitySubscription?.cancel();
+    _internet?.requireOnline(this);
     _scoring?.dispose();
     super.dispose();
   }
@@ -832,13 +839,13 @@ class _ScoringDashboardScreenState extends State<ScoringDashboardScreen> {
           children: [
             SimpleDialogOption(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: Text('${s.striker}  ·  ${l10n.scoringStrikerLabel}',
+              child: Text('${s.striker} · ${l10n.scoringStrikerLabel}',
                   style: const TextStyle(
                       fontSize: 16, fontWeight: FontWeight.w500)),
             ),
             SimpleDialogOption(
               onPressed: () => Navigator.pop(dialogContext, true),
-              child: Text('${s.nonStriker}  ·  ${l10n.scoringNonStrikerLabel}',
+              child: Text('${s.nonStriker} · ${l10n.scoringNonStrikerLabel}',
                   style: const TextStyle(
                       fontSize: 16, fontWeight: FontWeight.w500)),
             ),
@@ -1014,20 +1021,19 @@ class _ContextBlock extends StatelessWidget {
                     ),
                   ),
                 ),
-                Flexible(
-                  child: Text(
-                    l10n.scoringBowlerFigures(
-                      bowler?.oversDisplay ?? '0.0',
-                      bowler?.runsConceded ?? 0,
-                      bowler?.wickets ?? 0,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.end,
-                    style: const TextStyle(
-                      color: AppTheme.textSecondary,
-                      fontSize: 10,
-                    ),
+                const SizedBox(width: 8),
+                // The figures are short and always shown whole; a long
+                // bowler name is what gets shortened.
+                Text(
+                  l10n.scoringBowlerFigures(
+                    bowler?.oversDisplay ?? '0.0',
+                    bowler?.runsConceded ?? 0,
+                    bowler?.wickets ?? 0,
+                  ),
+                  maxLines: 1,
+                  style: const TextStyle(
+                    color: AppTheme.textSecondary,
+                    fontSize: 10,
                   ),
                 ),
               ],

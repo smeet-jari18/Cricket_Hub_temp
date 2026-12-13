@@ -142,12 +142,14 @@ class _Dashboard extends StatelessWidget {
                   reviewCount: umpire.reviewCount,
                 ),
                 const SizedBox(height: 16),
-                Row(
+                // A Wrap, so the third figure drops to a second line when
+                // the three do not fit side by side.
+                Wrap(
+                  spacing: 28,
+                  runSpacing: 10,
                   children: [
                     _stat('${umpire.matchesOfficiated}', l10n.umpMatchesLabel),
-                    const SizedBox(width: 28),
                     _stat('₹${umpire.hourlyRate}', l10n.umpPerHour),
-                    const SizedBox(width: 28),
                     _stat('₹${umpire.dayRate}', l10n.umpPerDay),
                   ],
                 ),

@@ -9,16 +9,28 @@ String? authErrorText(AppLocalizations l10n, AuthProvider auth) {
       return l10n.authErrProfileLoad;
     case AuthError.sessionRestore:
       return l10n.authErrSession;
-    case AuthError.otpSend:
-      return l10n.authErrOtpSend;
-    case AuthError.otpInvalidPhone:
-      return l10n.authErrInvalidPhone;
-    case AuthError.otpTooMany:
+    case AuthError.emailSignIn:
+      return l10n.authErrEmailSignIn;
+    case AuthError.emailSignUp:
+      return l10n.authErrSignUp;
+    case AuthError.passwordReset:
+      return l10n.authErrPasswordReset;
+    case AuthError.wrongCredentials:
+      return l10n.authErrWrongCredentials;
+    case AuthError.invalidEmail:
+      return l10n.authErrInvalidEmail;
+    case AuthError.emailInUse:
+      return l10n.authErrEmailInUse;
+    case AuthError.weakPassword:
+      return l10n.authErrWeakPassword;
+    case AuthError.accountDisabled:
+      return l10n.authErrAccountDisabled;
+    case AuthError.emailSignInDisabled:
+      return l10n.authErrEmailDisabled;
+    case AuthError.tooManyAttempts:
       return l10n.authErrTooMany;
     case AuthError.network:
       return l10n.authErrNetwork;
-    case AuthError.otpWrong:
-      return l10n.authErrOtpWrong;
     case AuthError.googleSignIn:
       return l10n.authErrGoogle;
     case AuthError.profileSave:

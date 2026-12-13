@@ -18,6 +18,7 @@ ios/Runner/GoogleService-Info.plist
 firebase-debug.log
 firebase-debug.*.log
 functions/node_modules/
+rules-test/node_modules/
 functions/.secret.local
 functions/.env
 functions/.env.local

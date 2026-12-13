@@ -99,8 +99,10 @@ class MenuScreen extends StatelessWidget {
                       const Icon(Icons.insights_rounded,
                           color: AppTheme.primary, size: 20),
                       const SizedBox(width: 8),
-                      Text(l10n.menuCareerStats,
-                          style: Theme.of(context).textTheme.titleMedium),
+                      Expanded(
+                        child: Text(l10n.menuCareerStats,
+                            style: Theme.of(context).textTheme.titleMedium),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 14),

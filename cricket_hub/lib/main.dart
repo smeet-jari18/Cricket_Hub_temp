@@ -19,7 +19,6 @@ import 'providers/auth_provider.dart';
 import 'screens/admin/admin_verification_screen.dart';
 import 'screens/bootstrap_error_screen.dart';
 import 'screens/auth/login_screen.dart';
-import 'screens/auth/otp_screen.dart';
 import 'screens/auth/profile_setup_screen.dart';
 import 'screens/booking/booking_checkout_screen.dart';
 import 'screens/booking/booking_detail_screen.dart';
@@ -56,6 +55,7 @@ import 'screens/umpire/umpire_list_screen.dart';
 import 'screens/umpire/umpire_onboarding_screen.dart';
 import 'services/admin_service.dart';
 import 'services/booking_service.dart';
+import 'services/connectivity_service.dart';
 import 'services/ground_service.dart';
 import 'services/match_service.dart';
 import 'services/notification_service.dart';
@@ -67,6 +67,7 @@ import 'services/team_service.dart';
 import 'services/tournament_service.dart';
 import 'services/umpire_service.dart';
 import 'core/build_info.dart';
+import 'widgets/no_internet_gate.dart';
 import 'widgets/route_fallback_screen.dart';
 
 /// ================================================
@@ -214,6 +215,14 @@ class CricketHubApp extends StatelessWidget {
         // loads the app draws in the device language, which is also the
         // correct default for a first run.
         ChangeNotifierProvider(create: (_) => LocaleProvider()..load()),
+
+        // Internet watch. Not lazy: it has to be listening before the first
+        // screen, and registered before the navigator so it sees the system
+        // back button first (see ConnectivityService.didPopRoute).
+        ChangeNotifierProvider(
+          lazy: false,
+          create: (_) => ConnectivityService()..start(),
+        ),
       ],
       child: Consumer<LocaleProvider>(
         builder: (context, localeProvider, _) => MaterialApp(
@@ -230,11 +239,14 @@ class CricketHubApp extends StatelessWidget {
         supportedLocales: AppLocalizations.supportedLocales,
         localeResolutionCallback: (device, supported) =>
             LocaleProvider.resolve(device ?? const Locale('en')),
+        // The app lives on Firebase: with no connection, cover every screen
+        // with one "No internet" page instead of endless spinners.
+        builder: (context, child) =>
+            NoInternetGate(child: child ?? const SizedBox.shrink()),
         initialRoute: SplashScreen.route,
         routes: {
           SplashScreen.route: (_) => const SplashScreen(),
           LoginScreen.route: (_) => const LoginScreen(),
-          OtpScreen.route: (_) => const OtpScreen(),
           ProfileSetupScreen.route: (_) => const ProfileSetupScreen(),
           MainShell.route: (_) => const MainShell(),
 

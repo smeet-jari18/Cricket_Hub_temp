@@ -207,9 +207,9 @@ class _TournamentCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       '${tournament.isKnockout ? l10n.knockout_2 : l10n.round_robin_2}'
-                      '  ·  ${l10n.teamsCount(tournament.teamIds.length)}'
-                      '  ·  ${l10n.oversCount(tournament.totalOvers)}',
-                      maxLines: 1,
+                      ' · ${l10n.teamsCount(tournament.teamIds.length)}'
+                      ' · ${l10n.oversCount(tournament.totalOvers)}',
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context)
                           .textTheme

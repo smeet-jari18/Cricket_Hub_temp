@@ -21,7 +21,7 @@ class AppTheme {
   static const Color danger = Color(0xFFEF4444);
   static const Color boundaryFour = Color(0xFF10B981);
   static const Color boundarySix = Color(0xFF7C3AED);
-  static const String fontFamily = 'PlusJakartaSans';
+  static const String fontFamily = 'JetBrainsMono';
 
   static ThemeData get light {
     final colorScheme = ColorScheme.fromSeed(

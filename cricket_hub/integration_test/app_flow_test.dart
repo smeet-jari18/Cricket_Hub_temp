@@ -8,9 +8,9 @@
 // app, which calls `Firebase.initializeApp` and needs the emulator suite.
 //
 // Status: scaffold. Test 1 (splash -> login) is the boot smoke test; the
-// deeper Phase-3 flows listed in PHASE3_STATUS.md are still TODO because they
-// need a seeded emulator + a device to execute — writing them without being
-// able to run them once would just be dead code.
+// deeper Phase-3 flows listed in docs/archive/PHASE3_STATUS.md are still TODO
+// because they need a seeded emulator + a device to execute — writing them
+// without being able to run them once would just be dead code.
 
 import 'package:cricket_hub/main.dart' as app;
 import 'package:cricket_hub/screens/auth/login_screen.dart';
@@ -107,7 +107,7 @@ void main() {
 
   // ---------------------------------------------------------------------------
   // TODO (needs a seeded emulator + device):
-  //   T3  login via emulator phone OTP -> MainShell
+  //   T3  login via emulator email and password -> MainShell
   //   T5  ground list -> ground detail -> checkout (COD)
   //   T6  booking appears in My bookings as pending_payment
   //   T9  owner dashboard -> confirm cash -> booking becomes confirmed

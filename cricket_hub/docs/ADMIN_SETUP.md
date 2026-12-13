@@ -80,8 +80,8 @@ firebase deploy --only firestore:rules
 
 ### Step 1 — Us user se app me login karo
 
-Naya admin banane wale ko **pehle apne phone/app me sign-up karna hoga** (phone +
-OTP). Bina account, UID exist nahi karta.
+Naya admin banane wale ko **pehle app me account banana hoga** (email +
+password, ya Google). Bina account, UID exist nahi karta.
 
 ### Step 2 — UID nikaalo
 
@@ -90,7 +90,7 @@ Teen tareeke — koi ek:
 **A. Firebase Console → Authentication (sabse aasan)**
 
 1. https://console.firebase.google.com/project/crickethub-dev/authentication/users
-2. List me us user ko dhundo (phone number se)
+2. List me us user ko dhundo (email se)
 3. **User UID** column copy karo — kuch aisa: `Xk3pQ7vN2mR8sT1uW4yZ`
 
 **B. Firestore me `users` collection se**

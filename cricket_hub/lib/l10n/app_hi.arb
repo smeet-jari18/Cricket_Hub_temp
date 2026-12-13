@@ -35,7 +35,7 @@
   "menuLogout": "लॉग आउट",
   "menuLogoutTitle": "लॉग आउट करें?",
   "menuLogoutBody": "आप कभी भी दोबारा साइन इन करके अपनी टीमों पर लौट सकते हैं।",
-  "menuTagline": "CricketHub  ·  स्थानीय क्रिकेट. प्रो लेवल.",
+  "menuTagline": "CricketHub · स्थानीय क्रिकेट. प्रो लेवल.",
   "menuStaff": "स्टाफ़",
   "menuVerificationQueue": "सत्यापन कतार",
   "menuVerificationQueueSub": "ग्राउंड और अंपायर स्वीकृत करें",
@@ -81,7 +81,6 @@
   "languageHindi": "हिन्दी",
   "languageTamil": "தமிழ்",
   "notificationActionOpen": "खोलें",
-  "offlineBanner": "ऑफ़लाइन — स्कोरिंग चलती रहेगी, अपने आप सिंक हो जाएगी",
   "splashTagline": "स्थानीय क्रिकेट. प्रो लेवल.",
   "commonPleaseSignIn": "कृपया साइन इन करें।",
   "myBookingsErrLoad": "बुकिंग लोड नहीं हो सकीं",
@@ -133,17 +132,40 @@
   "addPlayerTooltip": "खिलाड़ी जोड़ें",
   "loginEyebrow": "CricketHub में आपका स्वागत है",
   "loginTagline": "आपकी टीम। आपका मैदान। आपका पल।",
-  "loginErrMobile": "सही 10 अंकों का मोबाइल नंबर डालें।",
   "loginTitle": "खेलने के लिए साइन इन करें",
-  "loginSubtitle": "वन-टाइम कोड के लिए अपना मोबाइल नंबर डालें।",
-  "loginMobileLabel": "मोबाइल नंबर",
+  "loginSubtitle": "अपना ईमेल और पासवर्ड डालें।",
+  "loginCreateTitle": "अपना खाता बनाएँ",
+  "loginCreateSubtitle": "अपने ईमेल और एक पासवर्ड से साइन अप करें।",
+  "loginEmailLabel": "ईमेल",
+  "loginEmailHint": "name@example.com",
+  "loginPasswordLabel": "पासवर्ड",
+  "loginConfirmPasswordLabel": "पासवर्ड दोबारा डालें",
+  "loginPasswordHelp": "कम से कम 8 अक्षर।",
+  "loginShowPassword": "पासवर्ड दिखाएँ",
+  "loginHidePassword": "पासवर्ड छिपाएँ",
+  "loginErrEmail": "सही ईमेल पता डालें।",
+  "loginErrPasswordEmpty": "अपना पासवर्ड डालें।",
+  "loginErrPasswordShort": "कम से कम 8 अक्षर रखें।",
+  "loginErrPasswordMismatch": "दोनों पासवर्ड एक जैसे नहीं हैं।",
+  "loginSignIn": "साइन इन करें",
+  "loginSigningIn": "साइन इन हो रहा है…",
+  "loginCreateAccount": "खाता बनाएँ",
+  "loginCreatingAccount": "खाता बन रहा है…",
+  "loginForgotPassword": "पासवर्ड भूल गए?",
+  "loginNewHere": "CricketHub पर नए हैं?",
+  "loginHaveAccount": "पहले से खाता है?",
+  "loginResetTitle": "अपना ईमेल देखें",
+  "loginResetSent": "अगर {email} से कोई खाता बना है, तो पासवर्ड बदलने का लिंक भेज दिया गया है। इनबॉक्स और स्पैम फ़ोल्डर देखें।",
+  "@loginResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "loginOr": "या",
   "loginGoogle": "Google से जारी रखें",
   "loginTerms": "जारी रखने पर आप हमारी सेवा शर्तों और गोपनीयता नीति से सहमत होते हैं।",
-  "otpHeadline": "अपने संदेश देखें",
-  "otpTitle": "नंबर सत्यापित करें",
-  "otpErrCode": "6 अंकों का कोड डालें।",
-  "otpHint": "कोड आने में कुछ सेकंड लग सकते हैं। यह स्क्रीन खुली रखें।",
   "profileErrName": "जारी रखने के लिए अपना नाम जोड़ें।",
   "profileTitle": "खिलाड़ी प्रोफ़ाइल",
   "profileHeadline": "अपना परिचय दें",
@@ -163,14 +185,6 @@
   },
   "homeHeroTitle": "आपका मैदान।\nआपका खेल।",
   "loginHeadline": "हर मैच\nयहीं से शुरू होता है।",
-  "otpSentTo": "{phone} पर भेजा गया 6 अंकों का कोड डालें।",
-  "@otpSentTo": {
-    "placeholders": {
-      "phone": {
-        "type": "String"
-      }
-    }
-  },
   "k_0_full_day_booking_not_offered": "0 = पूरे दिन की बुकिंग उपलब्ध नहीं",
   "k_5_wicket_hauls": "5 विकेट हॉल",
   "about": "परिचय",
@@ -1129,7 +1143,7 @@
   "scoringWhoIsOut": "कौन रन आउट हुआ?",
   "scoringStrikerLabel": "स्ट्राइकर",
   "scoringNonStrikerLabel": "नॉन-स्ट्राइकर",
-  "scoringOversCrr": "{overs} ओवर  ·  CRR {crr}",
+  "scoringOversCrr": "{overs} ओवर · CRR {crr}",
   "@scoringOversCrr": {
     "placeholders": {
       "overs": {
@@ -1140,7 +1154,7 @@
       }
     }
   },
-  "scoringBowlerFigures": "{overs} ओवर  ·  {runs, plural, =1{1 रन} other{{runs} रन}}  ·  {wickets, plural, =1{1 विकेट} other{{wickets} विकेट}}",
+  "scoringBowlerFigures": "{overs} ओवर · {runs, plural, =1{1 रन} other{{runs} रन}} · {wickets, plural, =1{1 विकेट} other{{wickets} विकेट}}",
   "@scoringBowlerFigures": {
     "placeholders": {
       "overs": {
@@ -1205,24 +1219,17 @@
   "bowlerFallback": "गेंदबाज़",
   "authErrProfileLoad": "आपकी प्रोफ़ाइल लोड नहीं हो सकी। कृपया फिर कोशिश करें।",
   "authErrSession": "आपका साइन-इन सेशन वापस नहीं आ सका।",
-  "authErrOtpSend": "कोड नहीं भेजा जा सका। कृपया फिर कोशिश करें।",
-  "authErrOtpWrong": "कोड ग़लत है या उसकी समय-सीमा निकल गई। कृपया फिर कोशिश करें।",
   "authErrGoogle": "Google साइन-इन नहीं हो सका। इंटरनेट जाँचकर फिर कोशिश करें।",
+  "authErrWrongCredentials": "ईमेल या पासवर्ड सही नहीं है।",
+  "authErrEmailInUse": "इस ईमेल से खाता पहले से बना है। साइन इन करें।",
+  "authErrWeakPassword": "यह पासवर्ड कमज़ोर है। थोड़ा लंबा पासवर्ड चुनें।",
+  "authErrInvalidEmail": "यह ईमेल पता सही नहीं है।",
+  "authErrAccountDisabled": "यह खाता बंद कर दिया गया है।",
+  "authErrEmailDisabled": "इस ऐप में ईमेल साइन-इन अभी चालू नहीं है।",
+  "authErrEmailSignIn": "साइन इन नहीं हो सका। दोबारा कोशिश करें।",
+  "authErrSignUp": "खाता नहीं बन सका। दोबारा कोशिश करें।",
+  "authErrPasswordReset": "रीसेट ईमेल नहीं भेजा जा सका। दोबारा कोशिश करें।",
   "authErrProfileSave": "आपकी प्रोफ़ाइल सेव नहीं हो सकी। कृपया फिर कोशिश करें।",
-  "loginSendingCode": "कोड भेजा जा रहा है…",
-  "loginContinuePhone": "फ़ोन नंबर से आगे बढ़ें",
-  "otpVerifying": "जाँच हो रही है…",
-  "otpVerifyContinue": "वेरिफ़ाई करके आगे बढ़ें",
-  "otpResend": "कोड दोबारा भेजें",
-  "otpResendIn": "{seconds} सेकंड में कोड दोबारा भेजें",
-  "@otpResendIn": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "otpResent": "नया कोड भेज दिया गया है।",
   "routeFallbackTitle": "यह पेज सीधे नहीं खुल सकता",
   "routeFallbackBody": "शायद पेज रीफ़्रेश हुआ है। होम पर जाकर इसे वहीं से दोबारा खोलें।",
   "bkSlotTimeOver": "समय निकल गया",
@@ -1788,8 +1795,12 @@
     }
   },
   "frmFileEmpty": "यह फ़ाइल खाली है।",
-  "authErrInvalidPhone": "यह मोबाइल नंबर सही नहीं है। जाँचकर दोबारा कोशिश करें।",
   "authErrTooMany": "बहुत ज़्यादा कोशिशें हो गईं। कुछ मिनट रुककर दोबारा कोशिश करें।",
   "authErrNetwork": "इंटरनेट कनेक्शन नहीं है। नेटवर्क जाँचकर दोबारा कोशिश करें।",
-  "scoringBowlerNameHint": "गेंदबाज़ का नाम"
+  "scoringBowlerNameHint": "गेंदबाज़ का नाम",
+  "noInternetTitle": "इंटरनेट कनेक्शन नहीं है",
+  "noInternetBody": "मैच, बुकिंग और स्कोर दिखाने के लिए CricketHub को इंटरनेट चाहिए। मोबाइल डेटा या वाई-फ़ाई चालू करें, फिर दोबारा कोशिश करें।",
+  "noInternetChecking": "जाँच हो रही है…",
+  "noInternetStillOffline": "अब भी ऑफ़लाइन। अपना कनेक्शन जाँचें।",
+  "backOnline": "इंटरनेट वापस आ गया"
 }

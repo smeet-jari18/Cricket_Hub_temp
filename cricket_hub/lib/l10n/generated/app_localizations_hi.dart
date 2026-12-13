@@ -117,7 +117,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'आप कभी भी दोबारा साइन इन करके अपनी टीमों पर लौट सकते हैं।';
 
   @override
-  String get menuTagline => 'CricketHub  ·  स्थानीय क्रिकेट. प्रो लेवल.';
+  String get menuTagline => 'CricketHub · स्थानीय क्रिकेट. प्रो लेवल.';
 
   @override
   String get menuStaff => 'स्टाफ़';
@@ -257,10 +257,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notificationActionOpen => 'खोलें';
-
-  @override
-  String get offlineBanner =>
-      'ऑफ़लाइन — स्कोरिंग चलती रहेगी, अपने आप सिंक हो जाएगी';
 
   @override
   String get splashTagline => 'स्थानीय क्रिकेट. प्रो लेवल.';
@@ -419,16 +415,78 @@ class AppLocalizationsHi extends AppLocalizations {
   String get loginTagline => 'आपकी टीम। आपका मैदान। आपका पल।';
 
   @override
-  String get loginErrMobile => 'सही 10 अंकों का मोबाइल नंबर डालें।';
-
-  @override
   String get loginTitle => 'खेलने के लिए साइन इन करें';
 
   @override
-  String get loginSubtitle => 'वन-टाइम कोड के लिए अपना मोबाइल नंबर डालें।';
+  String get loginSubtitle => 'अपना ईमेल और पासवर्ड डालें।';
 
   @override
-  String get loginMobileLabel => 'मोबाइल नंबर';
+  String get loginCreateTitle => 'अपना खाता बनाएँ';
+
+  @override
+  String get loginCreateSubtitle => 'अपने ईमेल और एक पासवर्ड से साइन अप करें।';
+
+  @override
+  String get loginEmailLabel => 'ईमेल';
+
+  @override
+  String get loginEmailHint => 'name@example.com';
+
+  @override
+  String get loginPasswordLabel => 'पासवर्ड';
+
+  @override
+  String get loginConfirmPasswordLabel => 'पासवर्ड दोबारा डालें';
+
+  @override
+  String get loginPasswordHelp => 'कम से कम 8 अक्षर।';
+
+  @override
+  String get loginShowPassword => 'पासवर्ड दिखाएँ';
+
+  @override
+  String get loginHidePassword => 'पासवर्ड छिपाएँ';
+
+  @override
+  String get loginErrEmail => 'सही ईमेल पता डालें।';
+
+  @override
+  String get loginErrPasswordEmpty => 'अपना पासवर्ड डालें।';
+
+  @override
+  String get loginErrPasswordShort => 'कम से कम 8 अक्षर रखें।';
+
+  @override
+  String get loginErrPasswordMismatch => 'दोनों पासवर्ड एक जैसे नहीं हैं।';
+
+  @override
+  String get loginSignIn => 'साइन इन करें';
+
+  @override
+  String get loginSigningIn => 'साइन इन हो रहा है…';
+
+  @override
+  String get loginCreateAccount => 'खाता बनाएँ';
+
+  @override
+  String get loginCreatingAccount => 'खाता बन रहा है…';
+
+  @override
+  String get loginForgotPassword => 'पासवर्ड भूल गए?';
+
+  @override
+  String get loginNewHere => 'CricketHub पर नए हैं?';
+
+  @override
+  String get loginHaveAccount => 'पहले से खाता है?';
+
+  @override
+  String get loginResetTitle => 'अपना ईमेल देखें';
+
+  @override
+  String loginResetSent(String email) {
+    return 'अगर $email से कोई खाता बना है, तो पासवर्ड बदलने का लिंक भेज दिया गया है। इनबॉक्स और स्पैम फ़ोल्डर देखें।';
+  }
 
   @override
   String get loginOr => 'या';
@@ -439,19 +497,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get loginTerms =>
       'जारी रखने पर आप हमारी सेवा शर्तों और गोपनीयता नीति से सहमत होते हैं।';
-
-  @override
-  String get otpHeadline => 'अपने संदेश देखें';
-
-  @override
-  String get otpTitle => 'नंबर सत्यापित करें';
-
-  @override
-  String get otpErrCode => '6 अंकों का कोड डालें।';
-
-  @override
-  String get otpHint =>
-      'कोड आने में कुछ सेकंड लग सकते हैं। यह स्क्रीन खुली रखें।';
 
   @override
   String get profileErrName => 'जारी रखने के लिए अपना नाम जोड़ें।';
@@ -497,11 +542,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get loginHeadline => 'हर मैच\nयहीं से शुरू होता है।';
-
-  @override
-  String otpSentTo(String phone) {
-    return '$phone पर भेजा गया 6 अंकों का कोड डालें।';
-  }
 
   @override
   String get k_0_full_day_booking_not_offered =>
@@ -2002,7 +2042,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String scoringOversCrr(String overs, String crr) {
-    return '$overs ओवर  ·  CRR $crr';
+    return '$overs ओवर · CRR $crr';
   }
 
   @override
@@ -2019,7 +2059,7 @@ class AppLocalizationsHi extends AppLocalizations {
       other: '$wickets विकेट',
       one: '1 विकेट',
     );
-    return '$overs ओवर  ·  $_temp0  ·  $_temp1';
+    return '$overs ओवर · $_temp0 · $_temp1';
   }
 
   @override
@@ -2114,42 +2154,42 @@ class AppLocalizationsHi extends AppLocalizations {
   String get authErrSession => 'आपका साइन-इन सेशन वापस नहीं आ सका।';
 
   @override
-  String get authErrOtpSend => 'कोड नहीं भेजा जा सका। कृपया फिर कोशिश करें।';
-
-  @override
-  String get authErrOtpWrong =>
-      'कोड ग़लत है या उसकी समय-सीमा निकल गई। कृपया फिर कोशिश करें।';
-
-  @override
   String get authErrGoogle =>
       'Google साइन-इन नहीं हो सका। इंटरनेट जाँचकर फिर कोशिश करें।';
 
   @override
+  String get authErrWrongCredentials => 'ईमेल या पासवर्ड सही नहीं है।';
+
+  @override
+  String get authErrEmailInUse =>
+      'इस ईमेल से खाता पहले से बना है। साइन इन करें।';
+
+  @override
+  String get authErrWeakPassword =>
+      'यह पासवर्ड कमज़ोर है। थोड़ा लंबा पासवर्ड चुनें।';
+
+  @override
+  String get authErrInvalidEmail => 'यह ईमेल पता सही नहीं है।';
+
+  @override
+  String get authErrAccountDisabled => 'यह खाता बंद कर दिया गया है।';
+
+  @override
+  String get authErrEmailDisabled => 'इस ऐप में ईमेल साइन-इन अभी चालू नहीं है।';
+
+  @override
+  String get authErrEmailSignIn => 'साइन इन नहीं हो सका। दोबारा कोशिश करें।';
+
+  @override
+  String get authErrSignUp => 'खाता नहीं बन सका। दोबारा कोशिश करें।';
+
+  @override
+  String get authErrPasswordReset =>
+      'रीसेट ईमेल नहीं भेजा जा सका। दोबारा कोशिश करें।';
+
+  @override
   String get authErrProfileSave =>
       'आपकी प्रोफ़ाइल सेव नहीं हो सकी। कृपया फिर कोशिश करें।';
-
-  @override
-  String get loginSendingCode => 'कोड भेजा जा रहा है…';
-
-  @override
-  String get loginContinuePhone => 'फ़ोन नंबर से आगे बढ़ें';
-
-  @override
-  String get otpVerifying => 'जाँच हो रही है…';
-
-  @override
-  String get otpVerifyContinue => 'वेरिफ़ाई करके आगे बढ़ें';
-
-  @override
-  String get otpResend => 'कोड दोबारा भेजें';
-
-  @override
-  String otpResendIn(int seconds) {
-    return '$seconds सेकंड में कोड दोबारा भेजें';
-  }
-
-  @override
-  String get otpResent => 'नया कोड भेज दिया गया है।';
 
   @override
   String get routeFallbackTitle => 'यह पेज सीधे नहीं खुल सकता';
@@ -3209,10 +3249,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get frmFileEmpty => 'यह फ़ाइल खाली है।';
 
   @override
-  String get authErrInvalidPhone =>
-      'यह मोबाइल नंबर सही नहीं है। जाँचकर दोबारा कोशिश करें।';
-
-  @override
   String get authErrTooMany =>
       'बहुत ज़्यादा कोशिशें हो गईं। कुछ मिनट रुककर दोबारा कोशिश करें।';
 
@@ -3222,4 +3258,20 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get scoringBowlerNameHint => 'गेंदबाज़ का नाम';
+
+  @override
+  String get noInternetTitle => 'इंटरनेट कनेक्शन नहीं है';
+
+  @override
+  String get noInternetBody =>
+      'मैच, बुकिंग और स्कोर दिखाने के लिए CricketHub को इंटरनेट चाहिए। मोबाइल डेटा या वाई-फ़ाई चालू करें, फिर दोबारा कोशिश करें।';
+
+  @override
+  String get noInternetChecking => 'जाँच हो रही है…';
+
+  @override
+  String get noInternetStillOffline => 'अब भी ऑफ़लाइन। अपना कनेक्शन जाँचें।';
+
+  @override
+  String get backOnline => 'इंटरनेट वापस आ गया';
 }

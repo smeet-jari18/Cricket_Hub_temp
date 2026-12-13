@@ -291,6 +291,35 @@ async function run() {
     !(await allowed(updateDoc(doc(asAdmin(), 'grounds/Gr_pending'),
       { name: 'Hijacked' }), 'ground')));
 
+  // -------------------------------------------------- 6d. umpire availability
+  console.log('\n[6d] Umpire availability: the day switch must save');
+  await seed('umpires/' + STRANGER, {
+    user_uid: STRANGER, display_name: 'Day Umpire', status: 'active',
+    verified: true, day_rate: 2000, city: 'Ahmedabad',
+  });
+  // The exact write umpire_availability_screen.dart makes.
+  const dayWrite = (db, iso, blocked) => setDoc(
+    doc(db, `umpires/${STRANGER}/availability/${iso}`),
+    { date: iso, blocked, updated_at: 'now' }, { merge: true });
+  check('umpire CAN block a free day',
+    await allowed(dayWrite(asStranger(), '2027-01-10', true), 'availability'));
+  check('umpire CAN open the day again',
+    await allowed(dayWrite(asStranger(), '2027-01-10', false), 'availability'));
+  // A day createBookingHold already wrote: it carries `blocked` and a booking.
+  await seed(`umpires/${STRANGER}/availability/2027-01-11`, {
+    date: '2027-01-11', blocked: false, updated_at: 'now',
+    slots: { '06:00-09:00': { status: 'booked', booking_id: 'Bk_u1' } },
+  });
+  check('umpire CAN block a day that already has a booking',
+    await allowed(dayWrite(asStranger(), '2027-01-11', true), 'availability'));
+  const bookedDay = await getDoc(
+    doc(asStranger(), `umpires/${STRANGER}/availability/2027-01-11`));
+  check('blocking a day keeps the bookings on it',
+    bookedDay.data()?.slots?.['06:00-09:00']?.booking_id === 'Bk_u1' &&
+      bookedDay.data()?.blocked === true);
+  check('another user CANNOT change an umpire\'s availability',
+    !(await allowed(dayWrite(asBuyer(), '2027-01-12', true), 'availability')));
+
   // -------------------------------------------------- 7. legacy Phase 1/2 still works
   console.log('\n[7] Phase 1/2 rules must not have regressed');
   check('balls subcollection write denied to non-scorer',

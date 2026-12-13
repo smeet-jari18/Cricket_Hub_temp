@@ -11,13 +11,51 @@ import '../services/auth_service.dart';
 enum AuthError {
   profileLoad,
   sessionRestore,
-  otpSend,
-  otpInvalidPhone,
-  otpTooMany,
+  emailSignIn,
+  emailSignUp,
+  passwordReset,
+  wrongCredentials,
+  invalidEmail,
+  emailInUse,
+  weakPassword,
+  accountDisabled,
+  emailSignInDisabled,
+  tooManyAttempts,
   network,
-  otpWrong,
   googleSignIn,
   profileSave,
+}
+
+/// Turns a Firebase Auth error code into a reason the UI can translate.
+/// [fallback] is used for codes the app has no specific wording for.
+AuthError authErrorForCode(String code, {required AuthError fallback}) {
+  switch (code) {
+    // Newer Firebase projects answer `invalid-credential` for both a wrong
+    // password and an unknown email, so nobody can test which emails exist.
+    case 'invalid-credential':
+    case 'wrong-password':
+    case 'user-not-found':
+    case 'INVALID_LOGIN_CREDENTIALS':
+      return AuthError.wrongCredentials;
+    case 'invalid-email':
+    case 'missing-email':
+      return AuthError.invalidEmail;
+    case 'email-already-in-use':
+      return AuthError.emailInUse;
+    case 'weak-password':
+    case 'password-does-not-meet-requirements':
+      return AuthError.weakPassword;
+    case 'user-disabled':
+      return AuthError.accountDisabled;
+    case 'operation-not-allowed':
+      return AuthError.emailSignInDisabled;
+    case 'too-many-requests':
+      return AuthError.tooManyAttempts;
+    case 'network-request-failed':
+      return AuthError.network;
+    default:
+      return fallback;
+  }
 }
 
 /// Central auth state for the whole app (Provider).
@@ -42,7 +80,7 @@ class AuthProvider extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
 
   /// Set for the app's own failures. Null when [errorMessage] is a message
-  /// that came straight from Firebase (e.g. "invalid phone number").
+  /// that came straight from Firebase.
   AuthError? get errorCode => _errorCode;
   bool get isLoggedIn => _firebaseUser != null;
 
@@ -94,36 +132,62 @@ class AuthProvider extends ChangeNotifier {
 
   // ---- wrapped service calls (loading + error state for UI) ----
 
-  Future<void> sendOtp(String phoneNumber,
-      {required void Function(String verificationId) onCodeSent}) async {
+  Future<bool> signInWithEmail(String email, String password) async {
     _setLoading(true);
     try {
-      await _service.sendOtp(
-        phoneNumber: phoneNumber,
-        onCodeSent: (verificationId) {
-          _setLoading(false);
-          onCodeSent(verificationId);
-        },
-        onError: (message, code) {
-          // Firebase's own text is English and often technical ("Error",
-          // "internal-error"), so the screen gets a reason it can translate.
-          debugPrint('sendOtp failed [$code]: $message');
-          _setError(message, _otpSendError(code));
-        },
-      );
+      await _service.signInWithEmail(email: email, password: password);
+      _setLoading(false);
+      return true;
+    } on FirebaseAuthException catch (e) {
+      debugPrint('signInWithEmail failed [${e.code}]');
+      _setError('Could not sign in. Please try again.',
+          authErrorForCode(e.code, fallback: AuthError.emailSignIn));
+      return false;
     } catch (e) {
-      _setError('Could not send OTP. Please try again.', AuthError.otpSend);
+      _setError('Could not sign in. Please try again.', AuthError.emailSignIn);
+      return false;
     }
   }
 
-  Future<bool> verifyOtp(String verificationId, String smsCode) async {
+  Future<bool> signUpWithEmail(String email, String password) async {
     _setLoading(true);
     try {
-      await _service.verifyOtp(verificationId: verificationId, smsCode: smsCode);
+      await _service.signUpWithEmail(email: email, password: password);
       _setLoading(false);
       return true;
+    } on FirebaseAuthException catch (e) {
+      debugPrint('signUpWithEmail failed [${e.code}]');
+      _setError('Could not create the account. Please try again.',
+          authErrorForCode(e.code, fallback: AuthError.emailSignUp));
+      return false;
     } catch (e) {
-      _setError('Wrong OTP or expired. Please try again.', AuthError.otpWrong);
+      _setError('Could not create the account. Please try again.',
+          AuthError.emailSignUp);
+      return false;
+    }
+  }
+
+  /// Returns true when Firebase accepted the request. That does not say an
+  /// account exists for [email]: Firebase keeps that private on purpose.
+  Future<bool> sendPasswordReset(String email) async {
+    _setLoading(true);
+    try {
+      await _service.sendPasswordReset(email);
+      _setLoading(false);
+      return true;
+    } on FirebaseAuthException catch (e) {
+      debugPrint('sendPasswordReset failed [${e.code}]');
+      // An unknown address is not an error the user should be told about.
+      if (e.code == 'user-not-found') {
+        _setLoading(false);
+        return true;
+      }
+      _setError('Could not send the reset email. Please try again.',
+          authErrorForCode(e.code, fallback: AuthError.passwordReset));
+      return false;
+    } catch (e) {
+      _setError('Could not send the reset email. Please try again.',
+          AuthError.passwordReset);
       return false;
     }
   }
@@ -170,21 +234,6 @@ class AuthProvider extends ChangeNotifier {
       _errorCode = null;
     }
     notifyListeners();
-  }
-
-  static AuthError _otpSendError(String code) {
-    switch (code) {
-      case 'invalid-phone-number':
-      case 'missing-phone-number':
-        return AuthError.otpInvalidPhone;
-      case 'too-many-requests':
-      case 'quota-exceeded':
-        return AuthError.otpTooMany;
-      case 'network-request-failed':
-        return AuthError.network;
-      default:
-        return AuthError.otpSend;
-    }
   }
 
   void _setError(String message, [AuthError? code]) {

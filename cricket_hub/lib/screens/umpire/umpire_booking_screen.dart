@@ -278,7 +278,9 @@ class _BookingBodyState extends State<_BookingBody> {
           ),
           const SizedBox(height: 10),
           SizedBox(
-            height: 76,
+            // Day name, date and month, each on its own line. Hindi and
+            // Tamil lines are a little taller than English ones.
+            height: 88,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: _daysShown,

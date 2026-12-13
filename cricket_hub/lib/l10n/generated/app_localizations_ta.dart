@@ -119,7 +119,7 @@ class AppLocalizationsTa extends AppLocalizations {
       'எப்போது வேண்டுமானாலும் மீண்டும் உள்நுழைந்து உங்கள் அணிகளுக்குத் திரும்பலாம்.';
 
   @override
-  String get menuTagline => 'CricketHub  ·  உள்ளூர் கிரிக்கெட். நிபுணர் நிலை.';
+  String get menuTagline => 'CricketHub · உள்ளூர் கிரிக்கெட். நிபுணர் நிலை.';
 
   @override
   String get menuStaff => 'பணியாளர்';
@@ -263,10 +263,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get notificationActionOpen => 'திற';
-
-  @override
-  String get offlineBanner =>
-      'ஆஃப்லைன் — ஸ்கோரிங் தொடரும், தானாக ஒத்திசைக்கும்';
 
   @override
   String get splashTagline => 'உள்ளூர் கிரிக்கெட். நிபுணர் நிலை.';
@@ -430,17 +426,82 @@ class AppLocalizationsTa extends AppLocalizations {
   String get loginTagline => 'உங்கள் அணி. உங்கள் மைதானம். உங்கள் தருணம்.';
 
   @override
-  String get loginErrMobile => 'சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.';
-
-  @override
   String get loginTitle => 'விளையாட உள்நுழையுங்கள்';
 
   @override
   String get loginSubtitle =>
-      'ஒருமுறை குறியீட்டிற்கு உங்கள் மொபைல் எண்ணைப் பயன்படுத்தவும்.';
+      'உங்கள் மின்னஞ்சல் மற்றும் கடவுச்சொல்லைப் பயன்படுத்தவும்.';
 
   @override
-  String get loginMobileLabel => 'மொபைல் எண்';
+  String get loginCreateTitle => 'உங்கள் கணக்கை உருவாக்குங்கள்';
+
+  @override
+  String get loginCreateSubtitle =>
+      'மின்னஞ்சல் மற்றும் கடவுச்சொல்லுடன் பதிவு செய்யுங்கள்.';
+
+  @override
+  String get loginEmailLabel => 'மின்னஞ்சல்';
+
+  @override
+  String get loginEmailHint => 'name@example.com';
+
+  @override
+  String get loginPasswordLabel => 'கடவுச்சொல்';
+
+  @override
+  String get loginConfirmPasswordLabel => 'கடவுச்சொல்லை மீண்டும் உள்ளிடவும்';
+
+  @override
+  String get loginPasswordHelp => 'குறைந்தது 8 எழுத்துகள்.';
+
+  @override
+  String get loginShowPassword => 'கடவுச்சொல்லைக் காட்டு';
+
+  @override
+  String get loginHidePassword => 'கடவுச்சொல்லை மறை';
+
+  @override
+  String get loginErrEmail => 'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.';
+
+  @override
+  String get loginErrPasswordEmpty => 'உங்கள் கடவுச்சொல்லை உள்ளிடவும்.';
+
+  @override
+  String get loginErrPasswordShort =>
+      'குறைந்தது 8 எழுத்துகளைப் பயன்படுத்தவும்.';
+
+  @override
+  String get loginErrPasswordMismatch =>
+      'இரண்டு கடவுச்சொற்களும் பொருந்தவில்லை.';
+
+  @override
+  String get loginSignIn => 'உள்நுழைக';
+
+  @override
+  String get loginSigningIn => 'உள்நுழைகிறது…';
+
+  @override
+  String get loginCreateAccount => 'கணக்கை உருவாக்கு';
+
+  @override
+  String get loginCreatingAccount => 'கணக்கு உருவாகிறது…';
+
+  @override
+  String get loginForgotPassword => 'கடவுச்சொல் மறந்துவிட்டதா?';
+
+  @override
+  String get loginNewHere => 'CricketHub-க்கு புதியவரா?';
+
+  @override
+  String get loginHaveAccount => 'ஏற்கனவே கணக்கு உள்ளதா?';
+
+  @override
+  String get loginResetTitle => 'உங்கள் மின்னஞ்சலைப் பாருங்கள்';
+
+  @override
+  String loginResetSent(String email) {
+    return '$email முகவரியில் கணக்கு இருந்தால், கடவுச்சொல்லை மாற்றுவதற்கான இணைப்பு அனுப்பப்பட்டுள்ளது. இன்பாக்ஸ் மற்றும் ஸ்பேம் கோப்புறையைப் பாருங்கள்.';
+  }
 
   @override
   String get loginOr => 'அல்லது';
@@ -451,19 +512,6 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get loginTerms =>
       'தொடர்வதன் மூலம் எங்கள் சேவை விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையை ஏற்கிறீர்கள்.';
-
-  @override
-  String get otpHeadline => 'உங்கள் செய்திகளைப் பாருங்கள்';
-
-  @override
-  String get otpTitle => 'எண்ணைச் சரிபார்';
-
-  @override
-  String get otpErrCode => '6 இலக்கக் குறியீட்டை உள்ளிடவும்.';
-
-  @override
-  String get otpHint =>
-      'குறியீடு வர சில வினாடிகள் ஆகலாம். இந்தத் திரையைத் திறந்தே வைத்திருங்கள்.';
 
   @override
   String get profileErrName => 'தொடர உங்கள் பெயரைச் சேர்க்கவும்.';
@@ -509,11 +557,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get loginHeadline => 'ஒவ்வொரு ஆட்டமும்\nஇங்கே தொடங்குகிறது.';
-
-  @override
-  String otpSentTo(String phone) {
-    return '$phone க்கு அனுப்பிய 6 இலக்கக் குறியீட்டை உள்ளிடவும்.';
-  }
 
   @override
   String get k_0_full_day_booking_not_offered => '0 = முழுநாள் முன்பதிவு இல்லை';
@@ -2026,7 +2069,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String scoringOversCrr(String overs, String crr) {
-    return '$overs ஓவர்கள்  ·  CRR $crr';
+    return '$overs ஓவர்கள் · CRR $crr';
   }
 
   @override
@@ -2043,7 +2086,7 @@ class AppLocalizationsTa extends AppLocalizations {
       other: '$wickets விக்கெட்டுகள்',
       one: '1 விக்கெட்',
     );
-    return '$overs ஓவர்  ·  $_temp0  ·  $_temp1';
+    return '$overs ஓவர் · $_temp0 · $_temp1';
   }
 
   @override
@@ -2139,43 +2182,43 @@ class AppLocalizationsTa extends AppLocalizations {
       'உங்கள் உள்நுழைவு அமர்வை மீட்டெடுக்க முடியவில்லை.';
 
   @override
-  String get authErrOtpSend =>
-      'குறியீட்டை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
-
-  @override
-  String get authErrOtpWrong =>
-      'குறியீடு தவறானது அல்லது காலாவதியானது. மீண்டும் முயற்சிக்கவும்.';
-
-  @override
   String get authErrGoogle =>
       'Google உள்நுழைவு தோல்வியடைந்தது. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
 
   @override
+  String get authErrWrongCredentials => 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறானது.';
+
+  @override
+  String get authErrEmailInUse =>
+      'இந்த மின்னஞ்சலில் ஏற்கனவே கணக்கு உள்ளது. உள்நுழையுங்கள்.';
+
+  @override
+  String get authErrWeakPassword =>
+      'இந்தக் கடவுச்சொல் பலவீனமானது. நீளமான ஒன்றைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get authErrInvalidEmail => 'இந்த மின்னஞ்சல் முகவரி சரியானதல்ல.';
+
+  @override
+  String get authErrAccountDisabled => 'இந்தக் கணக்கு முடக்கப்பட்டுள்ளது.';
+
+  @override
+  String get authErrEmailDisabled =>
+      'இந்தச் செயலியில் மின்னஞ்சல் உள்நுழைவு இன்னும் இயக்கப்படவில்லை.';
+
+  @override
+  String get authErrEmailSignIn => 'உள்நுழைய முடியவில்லை. மீண்டும் முயலவும்.';
+
+  @override
+  String get authErrSignUp => 'கணக்கை உருவாக்க முடியவில்லை. மீண்டும் முயலவும்.';
+
+  @override
+  String get authErrPasswordReset =>
+      'மீட்டமைப்பு மின்னஞ்சலை அனுப்ப முடியவில்லை. மீண்டும் முயலவும்.';
+
+  @override
   String get authErrProfileSave =>
       'உங்கள் சுயவிவரத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
-
-  @override
-  String get loginSendingCode => 'குறியீடு அனுப்பப்படுகிறது…';
-
-  @override
-  String get loginContinuePhone => 'ஃபோன் எண்ணுடன் தொடர்';
-
-  @override
-  String get otpVerifying => 'சரிபார்க்கப்படுகிறது…';
-
-  @override
-  String get otpVerifyContinue => 'சரிபார்த்துத் தொடர்';
-
-  @override
-  String get otpResend => 'குறியீட்டை மீண்டும் அனுப்பு';
-
-  @override
-  String otpResendIn(int seconds) {
-    return '$seconds வினாடிகளில் குறியீட்டை மீண்டும் அனுப்பலாம்';
-  }
-
-  @override
-  String get otpResent => 'புதிய குறியீடு அனுப்பப்பட்டது.';
 
   @override
   String get routeFallbackTitle => 'இந்தப் பக்கத்தைத் தனியாகத் திறக்க முடியாது';
@@ -3244,10 +3287,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get frmFileEmpty => 'இந்தக் கோப்பு காலியாக உள்ளது.';
 
   @override
-  String get authErrInvalidPhone =>
-      'இந்த மொபைல் எண் சரியில்லை. சரிபார்த்து மீண்டும் முயலவும்.';
-
-  @override
   String get authErrTooMany =>
       'அதிக முயற்சிகள். சில நிமிடங்கள் கழித்து மீண்டும் முயலவும்.';
 
@@ -3257,4 +3296,21 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get scoringBowlerNameHint => 'பந்துவீச்சாளர் பெயர்';
+
+  @override
+  String get noInternetTitle => 'இணைய இணைப்பு இல்லை';
+
+  @override
+  String get noInternetBody =>
+      'போட்டிகள், முன்பதிவுகள், ஸ்கோர்களைக் காட்ட CricketHub-க்கு இணையம் தேவை. மொபைல் டேட்டா அல்லது வைஃபையை இயக்கி, மீண்டும் முயலவும்.';
+
+  @override
+  String get noInternetChecking => 'சரிபார்க்கிறது…';
+
+  @override
+  String get noInternetStillOffline =>
+      'இன்னும் ஆஃப்லைன். உங்கள் இணைப்பைச் சரிபார்க்கவும்.';
+
+  @override
+  String get backOnline => 'மீண்டும் ஆன்லைன்';
 }

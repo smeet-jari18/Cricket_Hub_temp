@@ -335,7 +335,9 @@ class _StepLabel extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 9),
-        Text(label, style: Theme.of(context).textTheme.titleMedium),
+        Expanded(
+          child: Text(label, style: Theme.of(context).textTheme.titleMedium),
+        ),
       ],
     );
   }
