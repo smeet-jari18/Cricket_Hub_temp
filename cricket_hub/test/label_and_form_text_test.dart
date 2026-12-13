@@ -4,7 +4,7 @@ import 'package:cricket_hub/l10n/generated/app_localizations.dart';
 import 'package:cricket_hub/screens/owner/owner_edit_ground_screen.dart';
 import 'package:cricket_hub/screens/umpire/umpire_edit_screen.dart';
 import 'package:cricket_hub/services/storage_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Regression cover for the language bugs found in the tester pass (L1, N2):

@@ -1,10 +1,11 @@
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:cricket_hub/core/app_localization_delegates.dart';
 import 'package:cricket_hub/l10n/generated/app_localizations.dart';
 import 'package:cricket_hub/services/connectivity_service.dart';
 import 'package:cricket_hub/widgets/no_internet_gate.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -65,7 +66,7 @@ Widget _app(
       value: service,
       child: MaterialApp(
         locale: locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => NoInternetGate(child: child!),
         home: home,
@@ -262,7 +263,7 @@ void main() {
         lazy: false,
         create: (_) => service..start(),
         child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => NoInternetGate(child: child!),
           home: Builder(

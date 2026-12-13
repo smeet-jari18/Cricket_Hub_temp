@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cricket_hub/core/app_localization_delegates.dart';
 import 'package:cricket_hub/core/app_theme.dart';
 import 'package:cricket_hub/l10n/generated/app_localizations.dart';
 import 'package:cricket_hub/models/app_user.dart';
@@ -8,7 +9,7 @@ import 'package:cricket_hub/providers/auth_provider.dart';
 import 'package:cricket_hub/screens/match/create_match_screen.dart';
 import 'package:cricket_hub/services/team_service.dart';
 import 'package:firebase_auth/firebase_auth.dart' show User;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -114,7 +115,7 @@ Widget _screen(StreamController<List<Team>> controller) => MultiProvider(
       child: MaterialApp(
         theme: AppTheme.light,
         locale: const Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const CreateMatchScreen(),
       ),

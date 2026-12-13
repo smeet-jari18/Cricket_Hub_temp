@@ -1,8 +1,9 @@
+import 'package:cricket_hub/core/app_localization_delegates.dart';
 import 'package:cricket_hub/core/app_theme.dart';
 import 'package:cricket_hub/l10n/generated/app_localizations.dart';
 import 'package:cricket_hub/models/team_model.dart';
 import 'package:cricket_hub/widgets/team_dropdown.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The crash this widget removes:
@@ -31,7 +32,7 @@ Widget _app({
     MaterialApp(
       theme: AppTheme.light,
       locale: const Locale('en'),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: Padding(
@@ -204,7 +205,7 @@ void main() {
           MaterialApp(
             theme: AppTheme.light,
             locale: Locale(code),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: TeamDropdown(

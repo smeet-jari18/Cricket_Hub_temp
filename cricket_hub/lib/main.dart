@@ -3,9 +3,10 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'core/app_localization_delegates.dart';
 import 'core/app_navigator.dart';
 import 'core/firebase_bootstrap.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -235,7 +236,7 @@ class CricketHubApp extends StatelessWidget {
         // Phase 4 — localization. `locale == null` means "follow the device",
         // which is why the provider stores null instead of the resolved value.
         locale: localeProvider.locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         localeResolutionCallback: (device, supported) =>
             LocaleProvider.resolve(device ?? const Locale('en')),

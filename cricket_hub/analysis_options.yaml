@@ -7,6 +7,9 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    # Written by `flutter gen-l10n`, not by hand. Flutter 3.50.0 and 3.50.1
+    # still generate it with the deprecated Material delegates.
+    - lib/l10n/generated/**
 include: package:flutter_lints/flutter.yaml
 
 linter:

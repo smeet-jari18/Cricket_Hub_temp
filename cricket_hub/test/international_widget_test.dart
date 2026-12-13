@@ -1,9 +1,10 @@
 import 'dart:convert';
 
+import 'package:cricket_hub/core/app_localization_delegates.dart';
 import 'package:cricket_hub/l10n/generated/app_localizations.dart';
 import 'package:cricket_hub/screens/international/international_screen.dart';
 import 'package:cricket_hub/services/cric_api_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -22,7 +23,7 @@ CricApiService _service({
 
 Widget _app(Widget child, {Locale locale = const Locale('en')}) => MaterialApp(
       locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: child,
     );

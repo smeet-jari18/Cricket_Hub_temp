@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:cricket_hub/core/app_localization_delegates.dart';
 import 'package:cricket_hub/core/app_theme.dart';
 import 'package:cricket_hub/l10n/generated/app_localizations.dart';
 import 'package:cricket_hub/models/app_user.dart';
@@ -78,7 +79,7 @@ import 'package:cricket_hub/services/umpire_service.dart';
 import 'package:cricket_hub/widgets/no_internet_gate.dart';
 import 'package:cricket_hub/widgets/route_fallback_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart' show User;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -1125,7 +1126,7 @@ Widget _app(_Case c) => MultiProvider(
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         locale: const Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: c.offline
             ? (context, child) => NoInternetGate(child: child!)

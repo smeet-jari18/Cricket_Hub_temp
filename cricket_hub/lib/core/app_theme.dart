@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// CricketHub's calm, daylight-first design system.
 /// Palette, type and component shapes follow the attached DESIGN.md.

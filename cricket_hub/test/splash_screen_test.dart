@@ -1,3 +1,4 @@
+import 'package:cricket_hub/core/app_localization_delegates.dart';
 import 'package:cricket_hub/core/app_theme.dart';
 import 'package:cricket_hub/l10n/generated/app_localizations.dart';
 import 'package:cricket_hub/providers/auth_provider.dart';
@@ -5,7 +6,7 @@ import 'package:cricket_hub/screens/auth/login_screen.dart';
 import 'package:cricket_hub/screens/auth/profile_setup_screen.dart';
 import 'package:cricket_hub/screens/home/main_shell.dart';
 import 'package:cricket_hub/screens/splash_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -49,7 +50,7 @@ Widget _app(_FakeAuth auth, {String initialRoute = SplashScreen.route}) =>
     ChangeNotifierProvider<AuthProvider>.value(
       value: auth,
       child: MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.light,
         initialRoute: initialRoute,

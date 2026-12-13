@@ -1,8 +1,9 @@
+import 'package:cricket_hub/core/app_localization_delegates.dart';
 import 'package:cricket_hub/core/app_theme.dart';
 import 'package:cricket_hub/l10n/generated/app_localizations.dart';
 import 'package:cricket_hub/providers/scoring_engine.dart';
 import 'package:cricket_hub/widgets/over_strip.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Regression cover for the "THIS OVER" strip.
@@ -178,7 +179,7 @@ void main() {
         MaterialApp(
           theme: AppTheme.light,
           locale: locale,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SizedBox(width: 360, child: OverStrip(state: state)),
@@ -320,7 +321,7 @@ void main() {
       await tester.pumpWidget(MaterialApp(
         theme: AppTheme.light,
         locale: const Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SizedBox(width: 360, child: OverStrip(state: e.state)),

@@ -1,3 +1,4 @@
+import 'package:cricket_hub/core/app_localization_delegates.dart';
 import 'package:cricket_hub/core/app_theme.dart';
 import 'package:cricket_hub/l10n/generated/app_localizations.dart';
 import 'package:cricket_hub/models/app_user.dart';
@@ -8,7 +9,7 @@ import 'package:cricket_hub/screens/umpire/umpire_dashboard.dart';
 import 'package:cricket_hub/screens/umpire/umpire_onboarding_screen.dart';
 import 'package:cricket_hub/services/umpire_service.dart';
 import 'package:firebase_auth/firebase_auth.dart' show User;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -110,7 +111,7 @@ Widget _app(AuthProvider auth, {Locale locale = const Locale('en')}) =>
       child: MaterialApp(
         theme: AppTheme.light,
         locale: locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const UmpireOnboardingScreen(),
       ),
@@ -139,7 +140,7 @@ void main() {
         child: MaterialApp(
           theme: AppTheme.light,
           locale: const Locale('en'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           routes: {
             UmpireDashboard.route: (_) => const UmpireDashboard(),
